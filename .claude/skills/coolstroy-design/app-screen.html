@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coolstroy: App Screen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@500;600;700&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/lucide-static@0.469.0/font/lucide.css">
+<style>
+:root {
+  color-scheme: light;
+  --background: #FAF8F4; --bg: var(--background);
+  --surface1: #F3EFE8; --surface2: #E7E1D6; --surface3: #D6CEC0;
+  --border: #E7E1D6; --border-visible: #D6CEC0;
+  --text1: #1F1C17; --text2: #6B6458; --text3: #857C6C; --text4: #ADA493;
+  --accent: #FEB101; --accent-hover: #E59F00; --accent-ink: #8A5C00; --on-accent: #1F1C17; --accent-subtle: #FFF8E6;
+  --inverse-bg: #1F1C17; --inverse-text: #FAF8F4;
+  --success: #2F9E5B; --success-bg: #ECF7F0; --success-ink: #134D2B;
+  --warning: #E0701A; --warning-bg: #FFF1E6; --warning-ink: #6B3208;
+  --error: #D64535; --error-bg: #FDEEEC; --error-ink: #6E1F17;
+  --font-display: "Roboto Condensed", "Arial Narrow", Arial, sans-serif;
+  --font-body: "Golos Text", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --space-xs: 4px; --space-sm: 8px; --space-md: 16px; --space-lg: 24px; --space-xl: 32px; --space-2xl: 48px;
+  --radius-element: 4px; --radius-control: 4px; --radius-component: 8px; --radius-container: 8px; --radius-pill: 999px;
+  --shadow-2: 0 8px 24px rgba(31, 28, 23, 0.12);
+  --shadow-3: 0 24px 64px rgba(31, 28, 23, 0.20);
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--surface2); color: var(--text1); font: 400 16px/1.55 var(--font-body); -webkit-font-smoothing: antialiased; min-height: 100vh; padding: var(--space-2xl) var(--space-lg) 120px; }
+.stage { max-width: 1120px; margin: 0 auto; display: flex; gap: var(--space-2xl); justify-content: center; align-items: flex-start; flex-wrap: wrap; }
+.stage-intro { flex: 1 1 100%; max-width: 828px; }
+.eyebrow { display: flex; align-items: center; gap: var(--space-sm); font: 500 13px/1.2 var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text2); margin-bottom: var(--space-md); }
+.eyebrow::before { content: ""; width: 24px; height: 2px; background: var(--accent); flex: none; }
+.stage-intro h1 { font: 600 40px/1 var(--font-display); text-transform: uppercase; margin-bottom: var(--space-md); }
+.stage-intro p { color: var(--text2); font-size: 15px; max-width: 60ch; }
+
+/* phone frame */
+.phone { width: 390px; height: 844px; border-radius: 54px; background: var(--inverse-bg); padding: 12px; box-shadow: var(--shadow-3); flex: none; }
+.screen { position: relative; width: 100%; height: 100%; border-radius: 44px; overflow: hidden; background: var(--background); display: flex; flex-direction: column; }
+.status { height: 50px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 30px; font: 600 15px/1 var(--font-body); position: relative; }
+.island { position: absolute; left: 50%; top: 11px; transform: translateX(-50%); width: 120px; height: 34px; border-radius: 20px; background: var(--inverse-bg); }
+.status-icons { display: flex; gap: 6px; font-size: 16px; }
+.home-ind { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); width: 134px; height: 5px; border-radius: 3px; background: var(--text1); z-index: 20; }
+
+/* app bar */
+.appbar { height: 52px; flex: none; display: flex; align-items: center; gap: 12px; padding: 0 var(--space-md); border-bottom: 1px solid var(--border); }
+.appbar h2 { font: 600 22px/1 var(--font-display); text-transform: uppercase; flex: 1; }
+.icon-btn { width: 40px; height: 40px; border: none; background: transparent; border-radius: var(--radius-control); display: grid; place-items: center; font-size: 22px; color: var(--text1); }
+.saved { font-size: 12px; color: var(--success-ink); display: flex; align-items: center; gap: 4px; }
+.saved i { color: var(--success); font-size: 14px; }
+
+.scroll { flex: 1; overflow: hidden; padding: var(--space-md); display: flex; flex-direction: column; gap: var(--space-md); }
+
+/* object card */
+.obj { background: var(--surface1); border: 1px solid var(--border); border-radius: var(--radius-component); padding: var(--space-md); }
+.obj-top { display: flex; justify-content: space-between; align-items: baseline; }
+.obj-title { font: 600 17px/1.3 var(--font-body); }
+.obj-sub { font-size: 13px; color: var(--text2); }
+.area { font: 600 28px/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.area small { font: 400 13px/1 var(--font-body); color: var(--text2); margin-left: 2px; }
+.slider { position: relative; height: 20px; margin: 12px 0 2px; }
+.slider .track { position: absolute; left: 0; right: 0; top: 8px; height: 4px; border-radius: 2px; background: var(--surface3); }
+.slider .fill { position: absolute; left: 0; top: 8px; height: 4px; width: 38%; border-radius: 2px; background: var(--text1); }
+.slider .thumb { position: absolute; left: 38%; top: 50%; transform: translate(-50%, -50%); width: 20px; height: 20px; border-radius: 50%; background: #FFFFFF; border: 2px solid var(--text1); }
+.scale { display: flex; justify-content: space-between; font-size: 12px; color: var(--text3); }
+
+.segmented { display: flex; background: var(--surface1); border-radius: var(--radius-control); padding: 4px; gap: 4px; }
+.seg { flex: 1; height: 36px; border: 1px solid transparent; background: transparent; border-radius: var(--radius-element); font: 600 13px/1 var(--font-display); letter-spacing: 0.04em; text-transform: uppercase; color: var(--text2); }
+.seg.is-active { background: var(--background); border-color: var(--border-visible); color: var(--text1); }
+
+.search { position: relative; }
+.search input { width: 100%; height: 44px; border: 1.5px solid var(--border-visible); border-radius: var(--radius-control); background: #FFFFFF; padding: 0 12px 0 40px; font: 400 15px/1 var(--font-body); color: var(--text1); }
+.search input::placeholder { color: var(--text3); }
+.search i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 18px; color: var(--text3); }
+
+.group-label { display: flex; justify-content: space-between; align-items: center; font: 500 12px/1.2 var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text2); margin-bottom: -8px; }
+.group-label span:last-child { color: var(--text3); letter-spacing: 0; text-transform: none; font-family: var(--font-body); font-weight: 400; }
+
+/* work list */
+.works { list-style: none; border-top: 1px solid var(--border); }
+.work { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); position: relative; }
+.cb { width: 20px; height: 20px; border-radius: var(--radius-element); border: 1.5px solid var(--border-visible); background: #FFFFFF; flex: none; position: relative; }
+.cb.is-checked { background: var(--text1); border-color: var(--text1); }
+.cb.is-checked::after { content: ""; position: absolute; left: 5px; top: 3px; width: 8px; height: 5px; border-left: 2px solid var(--inverse-text); border-bottom: 2px solid var(--inverse-text); transform: rotate(-45deg); }
+.work-main { flex: 1; min-width: 0; }
+.work-name { font-size: 14px; line-height: 1.3; }
+.work-qty { font-size: 12px; color: var(--text2); }
+.work-sum { font: 600 15px/1 var(--font-display); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.work.is-off .work-name, .work.is-off .work-sum { color: var(--text4); }
+.work.is-off .work-qty { color: var(--text4); }
+.work.is-selected { background: var(--surface2); margin: 0 -16px; padding: 10px 16px; border-left: 3px solid var(--accent); padding-left: 13px; }
+.badge { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 8px; border-radius: var(--radius-pill); font: 500 11px/1 var(--font-body); }
+.badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; }
+.badge-warning { background: var(--warning-bg); color: var(--warning-ink); }
+.badge-warning::before { background: var(--warning); }
+
+.detail { background: var(--surface2); margin: 0 -16px; padding: 0 16px 12px 13px; border-left: 3px solid var(--accent); display: flex; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--border); }
+.detail-note { font-size: 12px; color: var(--text2); }
+.stepper { display: flex; align-items: center; height: 36px; border: 1.5px solid var(--border-visible); border-radius: var(--radius-control); background: #FFFFFF; }
+.stepper button { width: 36px; height: 100%; border: none; background: transparent; font-size: 16px; color: var(--text1); display: grid; place-items: center; }
+.stepper button.is-hover { background: var(--surface1); }
+.stepper span { min-width: 56px; text-align: center; font: 600 15px/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.stepper small { font: 400 11px/1 var(--font-body); color: var(--text2); margin-left: 2px; }
+
+/* total bar */
+.totalbar { flex: none; background: var(--background); border-top: 1px solid var(--border); padding: 12px var(--space-md) 8px; display: flex; flex-direction: column; gap: 10px; }
+.total-row { display: flex; justify-content: space-between; align-items: baseline; }
+.total-row > span:first-child { font-size: 13px; color: var(--text2); }
+.total { font: 600 28px/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.total small { font: 400 14px/1 var(--font-body); color: var(--text2); }
+.btn { height: 52px; border-radius: var(--radius-control); border: none; background: transparent; display: flex; align-items: center; justify-content: center; gap: var(--space-sm); font: 600 15px/1 var(--font-display); letter-spacing: 0.04em; text-transform: uppercase; color: var(--text1); width: 100%; position: relative; }
+.btn i { font-size: 18px; }
+.btn-primary { background: var(--accent); color: var(--on-accent); }
+.btn-primary.is-hover { background: var(--accent-hover); }
+.cursor { position: absolute; right: 64px; top: 30px; width: 22px; height: 22px; pointer-events: none; }
+
+/* tab bar */
+.tabbar { flex: none; height: 76px; display: flex; border-top: 1px solid var(--border); background: var(--background); padding-bottom: 18px; }
+.tab { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; color: var(--text3); position: relative; }
+.tab i { font-size: 22px; }
+.tab.is-active { color: var(--text1); }
+.tab.is-active::before { content: ""; position: absolute; top: 0; width: 24px; height: 3px; background: var(--accent); }
+
+/* second screen: sheet */
+.dim { position: absolute; inset: 0; background: rgba(31, 28, 23, 0.5); z-index: 5; }
+.bg-blur { flex: 1; padding: var(--space-md); display: flex; flex-direction: column; gap: 12px; }
+.ghost-line { height: 14px; border-radius: 4px; background: var(--surface2); }
+.sheet { position: absolute; left: 0; right: 0; bottom: 0; z-index: 10; background: var(--background); border-radius: var(--radius-container) var(--radius-container) 0 0; box-shadow: var(--shadow-3); padding: 10px var(--space-md) 28px; display: flex; flex-direction: column; gap: 14px; }
+.grabber { width: 36px; height: 4px; border-radius: 2px; background: var(--surface3); margin: 0 auto 4px; }
+.sheet h3 { font: 600 24px/1.05 var(--font-display); text-transform: uppercase; }
+.sheet-sub { font-size: 13px; color: var(--text2); margin-top: -8px; }
+.summary { background: var(--surface1); border: 1px solid var(--border); border-radius: var(--radius-component); padding: 12px; display: flex; justify-content: space-between; align-items: center; }
+.summary span { font-size: 13px; color: var(--text2); }
+.summary b { font: 600 20px/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.field label { display: block; font: 500 13px/1.2 var(--font-body); margin-bottom: 6px; }
+.field .input { height: 48px; border: 1.5px solid var(--border-visible); border-radius: var(--radius-control); background: #FFFFFF; display: flex; align-items: center; padding: 0 12px; font-size: 15px; gap: 6px; }
+.field .input .pre { color: var(--text2); }
+.field.is-focused .input { border-color: var(--text1); box-shadow: 0 0 0 3px var(--accent-subtle); }
+.field.is-error .input { border-color: var(--error); }
+.help { font-size: 12px; margin-top: 6px; display: flex; gap: 4px; align-items: center; }
+.field.is-error .help { color: var(--error-ink); }
+.field.is-error .help i { color: var(--error); }
+.caret { width: 1.5px; height: 18px; background: var(--text1); }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip { height: 32px; padding: 0 12px; border-radius: var(--radius-pill); border: 1px solid var(--border-visible); background: var(--surface1); font: 500 13px/1 var(--font-body); display: inline-flex; align-items: center; gap: 6px; }
+.chip.is-selected { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.fine { font-size: 12px; color: var(--text3); text-align: center; }
+
+/* view bar */
+.view-bar { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 100; display: flex; gap: 4px; padding: 4px; border-radius: var(--radius-pill); background: var(--background); border: 1px solid var(--border-visible); box-shadow: var(--shadow-2); }
+.view-link { height: 32px; display: flex; align-items: center; padding: 0 14px; border-radius: var(--radius-pill); font: 500 13px/1 var(--font-body); color: var(--text2); text-decoration: none; white-space: nowrap; }
+.view-link:hover { color: var(--text1); background: var(--surface1); }
+.view-link.active { background: var(--text1); color: var(--inverse-text); }
+@media (max-width: 560px) {
+  body { padding: var(--space-md) 0 120px; }
+  .phone { transform: scale(0.9); transform-origin: top center; margin-bottom: -84px; }
+  .view-bar { left: 16px; right: 16px; transform: none; overflow-x: auto; }
+}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="stage-intro">
+    <div class="eyebrow">App screen · list-detail</div>
+    <h1>Калькулятор сметы</h1>
+    <p>Калькулятор для клиента: отмечает работы, двигает площадь, видит итог «от» и отправляет смету в WhatsApp. Цены из прайса компании.</p>
+  </div>
+
+  <div class="phone">
+    <div class="screen">
+      <div class="status"><span>9:41</span><span class="island"></span><span class="status-icons"><i class="icon icon-signal"></i><i class="icon icon-wifi"></i><i class="icon icon-battery-full"></i></span></div>
+      <div class="appbar">
+        <button class="icon-btn" aria-label="Назад"><i class="icon icon-chevron-left"></i></button>
+        <h2>Смета</h2>
+        <span class="saved"><i class="icon icon-circle-check"></i>Сохранено</span>
+      </div>
+      <div class="scroll">
+        <div class="obj">
+          <div class="obj-top">
+            <div><div class="obj-title">Абая, 2-комнатная</div><div class="obj-sub">Вторичка, черновая отделка</div></div>
+            <div class="area">64<small>м²</small></div>
+          </div>
+          <div class="slider"><span class="track"></span><span class="fill"></span><span class="thumb"></span></div>
+          <div class="scale"><span>20 м²</span><span>150 м²</span></div>
+        </div>
+        <div class="segmented">
+          <button class="seg">Черновой</button><button class="seg">Чистовой</button><button class="seg is-active">Под ключ</button>
+        </div>
+        <div class="search"><i class="icon icon-search"></i><input type="text" placeholder="Найти работу: обои, ГКЛ, плинтус"></div>
+        <div class="group-label"><span>Работы</span><span>9 из 12</span></div>
+        <ul class="works">
+          <li class="work"><span class="cb is-checked"></span><div class="work-main"><div class="work-name">Стяжка до 6 см</div><div class="work-qty">64 м² × 3 500 тг</div></div><span class="work-sum">224 000</span></li>
+          <li class="work is-selected"><span class="cb is-checked"></span><div class="work-main"><div class="work-name">Наливной пол</div><div class="work-qty">64 м² × 1 500 тг</div></div><span class="work-sum">96 000</span></li>
+          <li class="detail"><span class="detail-note">Площадь пола</span><span class="stepper"><button aria-label="Меньше"><i class="icon icon-minus"></i></button><span>64<small>м²</small></span><button class="is-hover" aria-label="Больше"><i class="icon icon-plus"></i></button></span></li>
+          <li class="work"><span class="cb is-checked"></span><div class="work-main"><div class="work-name">Кварцвинил на клей, ёлочка</div><div class="work-qty">48 м² × 5 000 тг</div></div><span class="work-sum">240 000</span></li>
+          <li class="work"><span class="cb is-checked"></span><div class="work-main"><div class="work-name">Плинтус из полиуретана</div><div class="work-qty">72 п.м. × 2 000 тг</div></div><span class="work-sum">144 000</span></li>
+          <li class="work"><span class="cb is-checked"></span><div class="work-main"><div class="work-name">Штукатурка гипсовая</div><div class="work-qty">180 м² × 2 000 тг</div></div><span class="work-sum">360 000</span></li>
+          <li class="work"><span class="cb is-checked"></span><div class="work-main"><div class="work-name">Левкас полимерный под покраску</div><div class="work-qty">180 м² × 3 000 тг</div></div><span class="work-sum">540 000</span></li>
+          <li class="work"><span class="cb is-checked"></span><div class="work-main"><div class="work-name">Электрика</div><div class="work-qty"><span class="badge badge-warning">Цена после замера</span></div></div><span class="work-sum">договор.</span></li>
+          <li class="work is-off"><span class="cb"></span><div class="work-main"><div class="work-name">Потолок ГКЛ</div><div class="work-qty">40 м² × 3 000 тг</div></div><span class="work-sum">120 000</span></li>
+        </ul>
+      </div>
+      <div class="totalbar">
+        <div class="total-row"><span>Итого за работу</span><span class="total"><small>от </small>1&#8239;874&#8239;000<small> тг</small></span></div>
+        <button class="btn btn-primary is-hover"><i class="icon icon-message-circle"></i>Отправить в WhatsApp
+          <svg class="cursor" viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L10 19z" fill="#1F1C17" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <nav class="tabbar">
+        <span class="tab is-active"><i class="icon icon-calculator"></i>Смета</span>
+        <span class="tab"><i class="icon icon-image"></i>Работы</span>
+        <span class="tab"><i class="icon icon-file-text"></i>Прайс</span>
+        <span class="tab"><i class="icon icon-phone"></i>Связь</span>
+      </nav>
+      <span class="home-ind"></span>
+    </div>
+  </div>
+
+  <div class="phone">
+    <div class="screen">
+      <div class="status"><span>9:42</span><span class="island"></span><span class="status-icons"><i class="icon icon-signal"></i><i class="icon icon-wifi"></i><i class="icon icon-battery-full"></i></span></div>
+      <div class="appbar"><button class="icon-btn" aria-label="Назад"><i class="icon icon-chevron-left"></i></button><h2>Смета</h2></div>
+      <div class="bg-blur">
+        <div class="ghost-line" style="width: 70%"></div><div class="ghost-line"></div><div class="ghost-line" style="width: 85%"></div><div class="ghost-line" style="width: 60%"></div>
+      </div>
+      <div class="dim"></div>
+      <div class="sheet">
+        <div class="grabber"></div>
+        <h3>Отправить смету</h3>
+        <p class="sheet-sub">Пришлём в WhatsApp и договоримся о замере.</p>
+        <div class="summary"><span>9 работ · 64 м²</span><b>от 1&#8239;874&#8239;000 тг</b></div>
+        <div class="field is-focused"><label>Как к вам обращаться</label><div class="input">Айгерим<span class="caret"></span></div></div>
+        <div class="field is-error"><label>Телефон</label><div class="input"><span class="pre">+7</span>(701) 555-12</div><div class="help"><i class="icon icon-circle-alert"></i>Не хватает двух цифр</div></div>
+        <div class="field"><label>Когда удобно на замер</label>
+          <div class="chips"><span class="chip">Сегодня</span><span class="chip is-selected"><i class="icon icon-check"></i>Завтра</span><span class="chip">На выходных</span></div>
+        </div>
+        <button class="btn btn-primary"><i class="icon icon-send"></i>Отправить</button>
+        <p class="fine">Работаем по договору, ИП, с гарантией</p>
+      </div>
+      <span class="home-ind"></span>
+    </div>
+  </div>
+</div>
+
+<nav class="view-bar">
+  <a class="view-link" href="preview.html">Preview</a>
+  <a class="view-link" href="component-library.html">Компоненты</a>
+  <a class="view-link" href="landing-page.html">Лендинг</a>
+  <a class="view-link" href="landing-v2.html">Лендинг v2</a>
+  <a class="view-link active" href="app-screen.html">Смета</a>
+</nav>
+<script>
+document.querySelectorAll('a:not(.view-link)').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+</script>
+</body>
+</html>

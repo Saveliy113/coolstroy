@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coolstroy: Landing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@500;600;700&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/lucide-static@0.469.0/font/lucide.css">
+<style>
+:root {
+  color-scheme: light;
+  --background: #FAF8F4; --bg: var(--background);
+  --surface1: #F3EFE8; --surface2: #E7E1D6; --surface3: #D6CEC0;
+  --border: #E7E1D6; --border-visible: #D6CEC0;
+  --text1: #1F1C17; --text2: #6B6458; --text3: #857C6C; --text4: #ADA493;
+  --accent: #FEB101; --accent-hover: #E59F00; --accent-ink: #8A5C00; --on-accent: #1F1C17; --accent-subtle: #FFF8E6;
+  --inverse-bg: #1F1C17; --inverse-text: #FAF8F4;
+  --font-display: "Roboto Condensed", "Arial Narrow", Arial, sans-serif;
+  --font-body: "Golos Text", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --space-xs: 4px; --space-sm: 8px; --space-md: 16px; --space-lg: 24px;
+  --space-xl: 32px; --space-2xl: 48px; --space-3xl: 64px; --space-4xl: 96px;
+  --radius-control: 4px; --radius-component: 8px; --radius-pill: 999px;
+  --shadow-2: 0 8px 24px rgba(31, 28, 23, 0.12);
+  --ease: cubic-bezier(0.2, 0, 0, 1); --duration-fast: 150ms;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--background); color: var(--text1); font: 400 16px/1.55 var(--font-body); -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+.container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 var(--space-xl); }
+
+.eyebrow { display: flex; align-items: center; gap: var(--space-sm); font: 500 13px/1.2 var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text2); margin-bottom: var(--space-md); }
+.eyebrow::before { content: ""; width: 24px; height: 2px; background: var(--accent); flex: none; }
+.h2 { font: 600 36px/1.05 var(--font-display); text-transform: uppercase; }
+.lead { font-size: 18px; line-height: 1.55; color: var(--text2); max-width: 56ch; }
+
+.btn { height: 48px; border-radius: var(--radius-control); border: none; background: transparent; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-sm); padding: 0 var(--space-lg); font: 600 15px/1 var(--font-display); letter-spacing: 0.04em; text-transform: uppercase; color: var(--text1); cursor: pointer; text-decoration: none; white-space: nowrap; transition: background var(--duration-fast) var(--ease), color var(--duration-fast) var(--ease); }
+.btn i { font-size: 18px; }
+.btn-primary { background: var(--accent); color: var(--on-accent); }
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-secondary { border: 1.5px solid var(--text1); }
+.btn-secondary:hover { background: var(--text1); color: var(--inverse-text); }
+.btn-lg { height: 56px; padding: 0 var(--space-xl); font-size: 16px; }
+
+/* header */
+.lp-header { position: sticky; top: 0; z-index: 50; background: var(--background); border-bottom: 1px solid var(--border); }
+.lp-header .container { height: 72px; display: flex; align-items: center; gap: var(--space-xl); }
+.logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text1); }
+.logo img { width: 40px; height: 40px; border-radius: 50%; }
+.logo span { font: 600 22px/1 var(--font-display); letter-spacing: 0.01em; }
+.nav { display: flex; gap: var(--space-lg); margin-left: var(--space-md); }
+.nav a { font: 500 15px/1 var(--font-body); color: var(--text1); text-decoration: none; padding: 8px 0; border-bottom: 2px solid transparent; transition: border-color var(--duration-fast) var(--ease); }
+.nav a:hover { border-bottom-color: var(--accent); }
+.head-right { margin-left: auto; display: flex; align-items: center; gap: var(--space-lg); }
+.phone { font: 600 17px/1 var(--font-display); color: var(--text1); text-decoration: none; font-variant-numeric: tabular-nums; }
+.menu-btn { display: none; border: none; background: transparent; font-size: 24px; color: var(--text1); }
+
+/* hero */
+.lp-hero { padding: var(--space-3xl) 0 var(--space-4xl); }
+.hero-grid { display: grid; grid-template-columns: 7fr 5fr; gap: var(--space-2xl); align-items: center; }
+.lp-hero h1 { font: 600 clamp(44px, 7vw, 88px)/1.0 var(--font-display); text-transform: uppercase; margin-bottom: var(--space-lg); }
+.lp-hero .lead { margin-bottom: var(--space-xl); }
+.hero-cta { display: flex; gap: var(--space-md); flex-wrap: wrap; margin-bottom: var(--space-2xl); }
+.facts { display: flex; gap: var(--space-sm) var(--space-lg); list-style: none; padding-top: var(--space-lg); border-top: 1px solid var(--border); flex-wrap: wrap; }
+.facts li { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--text2); }
+.facts i { font-size: 22px; color: var(--text1); }
+.facts b { font: 600 16px/1 var(--font-display); text-transform: uppercase; color: var(--text1); margin-right: 4px; }
+.hero-photo { position: relative; border-radius: var(--radius-component); overflow: hidden; aspect-ratio: 4 / 5; background: var(--surface2); }
+.hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+.tape { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: var(--accent); }
+.photo-cap { position: absolute; left: 0; right: 0; bottom: 6px; padding: 56px var(--space-md) var(--space-md); background: linear-gradient(transparent, rgba(31, 28, 23, 0.6)); color: var(--inverse-text); font-size: 13px; }
+.photo-cap b { display: block; font: 500 13px/1.2 var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 2px; }
+
+/* features */
+.lp-feature { padding: var(--space-4xl) 0; border-top: 1px solid var(--border); }
+.feature-grid { display: grid; grid-template-columns: 7fr 5fr; gap: var(--space-2xl); align-items: center; }
+.lp-feature.reverse .feature-grid { grid-template-columns: 5fr 7fr; }
+.lp-feature.reverse .feature-text { order: 2; }
+.feature-text .h2 { margin-bottom: var(--space-lg); }
+.feature-text p { color: var(--text2); max-width: 56ch; }
+.points { list-style: none; margin-top: var(--space-xl); display: flex; flex-direction: column; }
+.points li { display: flex; gap: 12px; padding: 14px 0; border-top: 1px solid var(--border); }
+.points li:last-child { border-bottom: 1px solid var(--border); }
+.points i { font-size: 20px; color: var(--text1); margin-top: 2px; }
+.points b { font-weight: 600; }
+.feature-visual { display: grid; gap: var(--space-md); }
+.feature-visual.two { grid-template-columns: 1fr 1fr; }
+.feature-visual figure { position: relative; border-radius: var(--radius-component); overflow: hidden; background: var(--surface2); aspect-ratio: 4 / 5; }
+.feature-visual.two figure:nth-child(2) { margin-top: var(--space-2xl); }
+.feature-visual.wide figure { aspect-ratio: 4 / 3; }
+.feature-visual img { width: 100%; height: 100%; object-fit: cover; }
+
+/* works */
+.lp-works { background: var(--surface1); padding: var(--space-4xl) 0; }
+.works-head { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-lg); margin-bottom: var(--space-xl); }
+.works-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-md); }
+.works-grid figure { position: relative; border-radius: var(--radius-component); overflow: hidden; aspect-ratio: 4 / 5; background: var(--surface2); }
+.works-grid img { width: 100%; height: 100%; object-fit: cover; }
+.works-grid .photo-cap { bottom: 0; }
+.link { font: 600 15px/1 var(--font-display); letter-spacing: 0.04em; text-transform: uppercase; color: var(--text1); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; border-bottom: 2px solid var(--accent); padding-bottom: 4px; }
+
+/* quote */
+.lp-quote { padding: var(--space-4xl) 0; text-align: center; }
+.lp-quote blockquote { font: 600 clamp(36px, 5vw, 64px)/1.0 var(--font-display); text-transform: uppercase; max-width: 900px; margin: 0 auto var(--space-lg); }
+.lp-quote cite { font-style: normal; color: var(--text2); font-size: 15px; }
+.lp-quote p { color: var(--text2); max-width: 60ch; margin: 0 auto var(--space-lg); }
+
+/* pricing */
+.lp-pricing { padding: var(--space-4xl) 0; border-top: 1px solid var(--border); }
+.pricing-head { margin-bottom: var(--space-2xl); }
+.pricing-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--space-lg); }
+.price-card { background: var(--surface1); border: 1px solid var(--border); border-radius: var(--radius-component); padding: var(--space-lg); display: flex; flex-direction: column; }
+.price-card h3 { font: 600 20px/1.3 var(--font-body); margin-bottom: var(--space-md); display: flex; align-items: center; gap: 10px; }
+.price-card h3 i { font-size: 22px; }
+.price-row { display: flex; align-items: baseline; padding: 11px 0; border-bottom: 1px solid var(--border); font-size: 15px; }
+.price-row:last-child { border-bottom: none; }
+.leader { flex: 1; border-bottom: 1px dotted var(--border-visible); margin: 0 var(--space-sm) 5px; min-width: 12px; }
+.from { font-size: 14px; color: var(--text2); margin-right: var(--space-xs); }
+.num { font: 600 18px/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.unit { font-size: 13px; color: var(--text2); margin-left: var(--space-xs); white-space: nowrap; }
+.price-card.featured { position: relative; background: var(--background); border-color: var(--border-visible); }
+.price-card.featured .tape { border-radius: 0 0 var(--radius-component) var(--radius-component); }
+.turnkey-n { font: 600 56px/1 var(--font-display); text-transform: uppercase; margin: var(--space-sm) 0 var(--space-md); }
+.price-card.featured p { color: var(--text2); font-size: 15px; margin-bottom: var(--space-lg); }
+.price-card.featured .btn { margin-top: auto; margin-bottom: var(--space-md); }
+.pricing-note { margin-top: var(--space-lg); font-size: 13px; color: var(--text3); }
+
+/* final cta */
+.lp-cta-block { background: var(--inverse-bg); color: var(--inverse-text); padding: var(--space-4xl) 0; }
+.cta-grid { display: grid; grid-template-columns: 7fr 5fr; gap: var(--space-2xl); align-items: end; }
+.lp-cta-block h2 { font: 600 clamp(40px, 6vw, 72px)/1.0 var(--font-display); text-transform: uppercase; }
+.lp-cta-block p { color: var(--text4); margin-bottom: var(--space-lg); }
+.cta-actions { display: flex; flex-direction: column; gap: var(--space-md); align-items: flex-start; }
+.cta-phone { font: 600 28px/1 var(--font-display); color: var(--inverse-text); text-decoration: none; font-variant-numeric: tabular-nums; }
+.cta-meta { font-size: 14px; color: var(--text4); }
+
+/* footer */
+.lp-footer { padding: var(--space-3xl) 0 var(--space-xl); }
+.foot-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: var(--space-xl); padding-bottom: var(--space-2xl); border-bottom: 1px solid var(--border); }
+.foot-grid p { color: var(--text2); font-size: 14px; margin-top: var(--space-md); max-width: 36ch; }
+.foot-col h4 { font: 500 13px/1.2 var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text2); margin-bottom: var(--space-md); }
+.foot-col a { display: block; color: var(--text1); text-decoration: none; font-size: 14px; padding: 5px 0; }
+.foot-col a:hover { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.legal { display: flex; justify-content: space-between; gap: var(--space-md); padding-top: var(--space-lg); font-size: 13px; color: var(--text3); flex-wrap: wrap; }
+
+/* mobile sticky */
+.mobile-cta { display: none; }
+
+/* view bar */
+.view-bar { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 100; display: flex; gap: 4px; padding: 4px; border-radius: var(--radius-pill); background: var(--background); border: 1px solid var(--border-visible); box-shadow: var(--shadow-2); }
+.view-link { height: 32px; display: flex; align-items: center; padding: 0 14px; border-radius: var(--radius-pill); font: 500 13px/1 var(--font-body); color: var(--text2); text-decoration: none; white-space: nowrap; }
+.view-link:hover { color: var(--text1); background: var(--surface1); }
+.view-link.active { background: var(--text1); color: var(--inverse-text); }
+
+@media (max-width: 900px) {
+  .nav, .phone { display: none; }
+  .menu-btn { display: block; }
+  .hero-grid, .feature-grid, .lp-feature.reverse .feature-grid, .cta-grid { grid-template-columns: 1fr; }
+  .lp-feature.reverse .feature-text { order: 0; }
+  .pricing-grid { grid-template-columns: 1fr; }
+  .works-grid { grid-template-columns: 1fr 1fr; }
+  .foot-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 639px) {
+  .container { padding: 0 var(--space-md); }
+  .lp-header .container { height: 60px; }
+  .head-right .btn { display: none; }
+  .lp-hero { padding: var(--space-xl) 0 var(--space-3xl); }
+  .lp-feature, .lp-works, .lp-quote, .lp-pricing, .lp-cta-block { padding: var(--space-3xl) 0; }
+  .h2 { font-size: 28px; }
+  .hero-cta .btn { width: 100%; height: 56px; }
+  .works-head { flex-direction: column; align-items: flex-start; }
+  .mobile-cta { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; padding: 12px var(--space-md) calc(12px + env(safe-area-inset-bottom)); background: var(--background); box-shadow: var(--shadow-2); }
+  .mobile-cta .btn { width: 100%; height: 52px; }
+  .view-bar { bottom: 84px; left: 16px; right: 16px; transform: none; overflow-x: auto; }
+  body { padding-bottom: 76px; }
+}
+</style>
+</head>
+<body>
+<header class="lp-header">
+  <div class="container">
+    <a class="logo" href="#"><img src="assets/logo-avatar.jpg" alt=""><span>COOLSTROY</span></a>
+    <nav class="nav">
+      <a href="#">Услуги</a><a href="#">Работы</a><a href="#">Прайс</a><a href="#">Как работаем</a>
+    </nav>
+    <div class="head-right">
+      <a class="phone" href="#">+7&nbsp;771&nbsp;981&nbsp;00&nbsp;51</a>
+      <a class="btn btn-primary" href="#"><i class="icon icon-message-circle"></i>WhatsApp</a>
+      <button class="menu-btn" aria-label="Меню"><i class="icon icon-menu"></i></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="lp-hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <div class="eyebrow">Ремонт квартир и домов · Алматы</div>
+        <h1>Ремонт под ключ.<br>Без воды<br>и халтуры.</h1>
+        <p class="lead">Квартиры, частные дома, коттеджи и коммерческие помещения. Сначала качество, потом сроки, но и сроки держим.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="#"><i class="icon icon-message-circle"></i>Написать в WhatsApp</a>
+          <a class="btn btn-secondary btn-lg" href="#">Смотреть работы</a>
+        </div>
+        <ul class="facts">
+          <li><i class="icon icon-file-text"></i><span><b>Договор</b> на каждый объект</span></li>
+          <li><i class="icon icon-user"></i><span><b>ИП</b> официально</span></li>
+          <li><i class="icon icon-shield-check"></i><span><b>Гарантия</b> на работы</span></li>
+        </ul>
+      </div>
+      <figure class="hero-photo">
+        <img src="assets/palm-wallpaper-panels.jpg" alt="Стена с обоями в пальмовые листья и белыми молдингами">
+        <figcaption class="photo-cap"><b>Наша работа</b>Обои с крупным раппортом и стеновые панели с молдингами</figcaption>
+        <div class="tape"></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="lp-feature">
+    <div class="container feature-grid">
+      <div class="feature-text">
+        <div class="eyebrow">Полы</div>
+        <h2 class="h2">Наливной пол<br>с перепадом до 2 мм</h2>
+        <p>Ламинат, кварцвинил и паркет лежат ровно, только если основание ровное. Поэтому пол мы начинаем с подготовки, а не с заливки.</p>
+        <ul class="points">
+          <li><i class="icon icon-square-dashed"></i><span><b>Демпферная лента</b> по всему периметру, чтобы стяжку не повело</span></li>
+          <li><i class="icon icon-paint-roller"></i><span><b>Грунт в 2 слоя</b> перед заливкой</span></li>
+          <li><i class="icon icon-ruler"></i><span><b>Контроль лазером</b> по всей плоскости, а не в одном углу</span></li>
+        </ul>
+      </div>
+      <div class="feature-visual two">
+        <figure><img src="assets/floor-prep.jpg" alt="Подготовка основания к наливному полу"><figcaption class="photo-cap"><b>До</b>Подготовка основания</figcaption></figure>
+        <figure><img src="assets/self-leveling-floor.jpg" alt="Залитый наливной пол"><figcaption class="photo-cap"><b>После</b>Наливной пол залит</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-feature reverse">
+    <div class="container feature-grid">
+      <div class="feature-text">
+        <div class="eyebrow">Стены</div>
+        <h2 class="h2">Фрески, обои<br>и декор без стыков</h2>
+        <p>Фреска не прощает кривой стены. Выводим левкас под покраску, клеим бесшовные обои и фотообои, делаем шёлк, песок, арт-бетон и травертин.</p>
+        <ul class="points">
+          <li><i class="icon icon-layers"></i><span><b>Левкас полимерный</b> чистовой, под покраску и фрески</span></li>
+          <li><i class="icon icon-image"></i><span><b>Фрески и фотообои</b> со стыковкой рисунка</span></li>
+          <li><i class="icon icon-paintbrush"></i><span><b>Декоративные покрытия</b>: шёлк, песок, арт-бетон, травертин</span></li>
+        </ul>
+      </div>
+      <div class="feature-visual wide">
+        <figure><img src="assets/mountain-fresco.jpg" alt="Гостиная с фреской: горный пейзаж"><figcaption class="photo-cap"><b>Фреска</b>Горный пейзаж в гостиной</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-feature">
+    <div class="container feature-grid">
+      <div class="feature-text">
+        <div class="eyebrow">Инженерка</div>
+        <h2 class="h2">То, что спрячут стены,<br>делаем так же аккуратно</h2>
+        <p>Электрика и сантехника, черновая и чистовая. Трассы ведём по уровню и разметке, пока их не закрыли стены и потолок.</p>
+        <ul class="points">
+          <li><i class="icon icon-plug-zap"></i><span><b>Электрика</b>: разводка, щиток, подготовка под трековый свет</span></li>
+          <li><i class="icon icon-droplet"></i><span><b>Сантехника</b> черновая и чистовая</span></li>
+          <li><i class="icon icon-ruler"></i><span><b>ГКЛ и потолки</b>, в том числе под парящий профиль</span></li>
+        </ul>
+      </div>
+      <div class="feature-visual two">
+        <figure><img src="assets/wiring.jpg" alt="Разводка электрики под потолком"><figcaption class="photo-cap"><b>Процесс</b>Разводка электрики</figcaption></figure>
+        <figure><img src="assets/herringbone-install.jpg" alt="Укладка ёлочки"><figcaption class="photo-cap"><b>Процесс</b>Укладка ёлочкой</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-works">
+    <div class="container">
+      <div class="works-head">
+        <div><div class="eyebrow">Готовые работы</div><h2 class="h2">Здесь только наши объекты</h2></div>
+        <a class="link" href="#">Все работы в Instagram <i class="icon icon-arrow-up-right"></i></a>
+      </div>
+      <div class="works-grid">
+        <figure><img src="assets/kitchen.jpg" alt="Кухня с графитовыми фасадами"><figcaption class="photo-cap"><b>Кухня</b>Графит и дерево</figcaption></figure>
+        <figure><img src="assets/kids-room-moldings.jpg" alt="Детская с молдингами"><figcaption class="photo-cap"><b>Детская</b>Молдинги и покраска</figcaption></figure>
+        <figure><img src="assets/plaid-study.jpg" alt="Кабинет с обоями в клетку"><figcaption class="photo-cap"><b>Кабинет</b>Обои в клетку</figcaption></figure>
+        <figure><img src="assets/gold-bathtub.jpg" alt="Отдельностоящая ванна"><figcaption class="photo-cap"><b>Ванная</b>Отдельностоящая ванна</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-quote">
+    <div class="container">
+      <blockquote>«Мы не обещаем,<br>мы делаем!»</blockquote>
+      <p>Главное для меня и моей команды это качество. Сроки тоже важны, но не в ущерб первому пункту.</p>
+      <cite>Эммануил, Coolstroy</cite>
+    </div>
+  </section>
+
+  <section class="lp-pricing">
+    <div class="container">
+      <div class="pricing-head"><div class="eyebrow">Прайс</div><h2 class="h2">Цены за работу, без материалов</h2></div>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <h3><i class="icon icon-layers"></i>Полы</h3>
+          <div class="price-row"><span>Наливной пол</span><span class="leader"></span><span class="from">от</span><span class="num">1&#8239;500</span><span class="unit">тг/м²</span></div>
+          <div class="price-row"><span>Стяжка до 6 см</span><span class="leader"></span><span class="from">от</span><span class="num">3&#8239;500</span><span class="unit">тг/м²</span></div>
+          <div class="price-row"><span>Кварцвинил на клей</span><span class="leader"></span><span class="from">от</span><span class="num">5&#8239;000</span><span class="unit">тг/м²</span></div>
+          <div class="price-row"><span>Ламинат</span><span class="leader"></span><span class="from">от</span><span class="num">2&#8239;000</span><span class="unit">тг/м²</span></div>
+        </div>
+        <div class="price-card">
+          <h3><i class="icon icon-paint-roller"></i>Стены</h3>
+          <div class="price-row"><span>Штукатурка гипсовая</span><span class="leader"></span><span class="from">от</span><span class="num">2&#8239;000</span><span class="unit">тг/м²</span></div>
+          <div class="price-row"><span>Левкас чистовой</span><span class="leader"></span><span class="from">от</span><span class="num">3&#8239;000</span><span class="unit">тг/м²</span></div>
+          <div class="price-row"><span>Монтаж фрески</span><span class="leader"></span><span class="from">от</span><span class="num">6&#8239;000</span><span class="unit">тг/м²</span></div>
+          <div class="price-row"><span>Перегородка ГКЛ</span><span class="leader"></span><span class="from">от</span><span class="num">3&#8239;000</span><span class="unit">тг/м²</span></div>
+        </div>
+        <div class="price-card featured">
+          <h3><i class="icon icon-house"></i>Под ключ</h3>
+          <div class="turnkey-n">После замера</div>
+          <p>Приедем, замерим, составим смету по пунктам. Работаем по договору.</p>
+          <a class="btn btn-primary" href="#"><i class="icon icon-message-circle"></i>Вызвать на замер</a>
+          <div class="tape"></div>
+        </div>
+      </div>
+      <p class="pricing-note">Цены указаны «от» по прайсу компании. Итоговая стоимость после замера, зависит от состояния объекта.</p>
+    </div>
+  </section>
+
+  <section class="lp-cta-block">
+    <div class="container cta-grid">
+      <h2>Напишите.<br>Приедем<br>на замер.</h2>
+      <div class="cta-actions">
+        <p>Пришлите фото или планировку в WhatsApp. Обсудим задачу и договоримся о замере.</p>
+        <a class="btn btn-primary btn-lg" href="#"><i class="icon icon-message-circle"></i>Написать в WhatsApp</a>
+        <a class="cta-phone" href="#">+7&nbsp;771&nbsp;981&nbsp;00&nbsp;51</a>
+        <span class="cta-meta">Работаем по Алматы</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="lp-footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div><a class="logo" href="#"><img src="assets/logo-avatar.jpg" alt=""><span>COOLSTROY</span></a><p>Строительная компания. Ремонт квартир, домов и коммерческих помещений в Алматы.</p></div>
+      <div class="foot-col"><h4>Услуги</h4><a href="#">Ремонт под ключ</a><a href="#">Полы</a><a href="#">Стены и декор</a><a href="#">Электрика и сантехника</a><a href="#">Кровля</a></div>
+      <div class="foot-col"><h4>Компания</h4><a href="#">Готовые работы</a><a href="#">Прайс</a><a href="#">Оборудование</a><a href="#">Как работаем</a></div>
+      <div class="foot-col"><h4>Связь</h4><a href="#">WhatsApp</a><a href="#">Instagram</a><a href="#">+7 771 981 00 51</a></div>
+    </div>
+    <div class="legal"><span>© 2026 Coolstroy, ИП</span><span>Алматы, Казахстан</span></div>
+  </div>
+</footer>
+
+<div class="mobile-cta"><a class="btn btn-primary" href="#"><i class="icon icon-message-circle"></i>Написать в WhatsApp</a></div>
+
+<nav class="view-bar">
+  <a class="view-link" href="preview.html">Preview</a>
+  <a class="view-link" href="component-library.html">Компоненты</a>
+  <a class="view-link active" href="landing-page.html">Лендинг</a>
+  <a class="view-link" href="landing-v2.html">Лендинг v2</a>
+  <a class="view-link" href="app-screen.html">Смета</a>
+</nav>
+
+<script>
+document.querySelectorAll('a:not(.view-link)').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+</script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+name: "Coolstroy"
+philosophy: "Честная стройка. Тёплая штукатурка под ногами, графитовый текст, один жёлтый сигнал, как каска на объекте. Фотографии готовых работ говорят громче любого интерфейса."
+primary_mode: "light"
+modes: ["light"]          # Dark mode intentionally NOT provided (decision by brand owner, 2026-12-10)
+brand_domain: "renovation and construction company in Almaty (apartments, houses, cottages, commercial), lead generation via WhatsApp"
+brand_type: "content-rich"
+language: "ru"            # All UI copy in Russian; tenge prices formatted as 'от 1 500 тг/м²'
+mono_for_code: true
+mono_for_metrics: false   # Prices, areas, dates are set in Roboto Condensed (tabular-nums), never mono
+
+sources:
+  - "instagram/avatar.jpg: logo. Yellow #FEB101 field, white circle, wordmark COOLSTROY in condensed grotesque caps (Roboto Condensed-like), tagline 'Строительная компания' in Roboto Slab Bold"
+  - "instagram/highlights/3-prais: price stories, gold frame on light grey, rounded sans. Treated as legacy, NOT adopted (owner chose the logo yellow)"
+  - "instagram/posts + highlights: warm interior photography (herringbone, moldings, frescos, plaid wallpaper), process shots (wiring, laser level, self-leveling floor)"
+  - "instagram/posts.md: voice. Direct, colloquial, 'без воды и халтуры', 'Мы не обещаем, мы делаем!', '#нормальноделайнормальнобудет'"
+
+# ── PRIMITIVES ──
+primitives:
+  colors:
+    neutral:        # warm plaster / graphite
+      50: "#FAF8F4"
+      100: "#F3EFE8"
+      200: "#E7E1D6"
+      300: "#D6CEC0"
+      400: "#ADA493"
+      500: "#857C6C"
+      600: "#6B6458"
+      700: "#4F4A41"
+      800: "#36322C"
+      900: "#2A2621"
+      950: "#1F1C17"
+    brand:          # logo yellow, 500 sampled from avatar.jpg (254,177,1)
+      50: "#FFF8E6"
+      100: "#FFEDBF"
+      200: "#FFDD85"
+      300: "#FFCB47"
+      400: "#FFBD1F"
+      500: "#FEB101"
+      600: "#E59F00"
+      700: "#B87C00"
+      800: "#8A5C00"
+      900: "#5C3D00"
+      950: "#3D2800"
+    red:   { 50: "#FDEEEC", 500: "#D64535", 900: "#6E1F17" }
+    green: { 50: "#ECF7F0", 500: "#2F9E5B", 900: "#134D2B" }
+    amber: { 50: "#FFF1E6", 500: "#E0701A", 900: "#6B3208" }   # deliberately orange, so warnings never read as the brand yellow
+  spacing: [0, 2, 4, 8, 12, 16, 24, 32, 48, 64, 96]
+  radii: [0, 4, 8, 999]
+
+# ── SEMANTIC TOKENS ──
+tokens:
+  colors:
+    light:
+      background: "{neutral.50}"
+      surface1: "{neutral.100}"
+      surface2: "{neutral.200}"
+      surface3: "{neutral.300}"
+      border: "{neutral.200}"
+      border_visible: "{neutral.300}"
+      text1: "{neutral.950}"
+      text2: "{neutral.600}"
+      text3: "{neutral.500}"
+      text4: "{neutral.400}"
+      accent: "{brand.500}"
+      accent_hover: "{brand.600}"
+      accent_ink: "{brand.800}"       # the ONLY colored text allowed on light surfaces (links, highlighted numbers)
+      on_accent: "{neutral.950}"      # text and icons on a yellow fill. Never white.
+      accent_subtle: "{brand.50}"
+      inverse_bg: "{neutral.950}"     # graphite sections (footer, final CTA)
+      inverse_text: "{neutral.50}"
+    success: "{green.500}"
+    warning: "{amber.500}"
+    error: "{red.500}"
+    success_bg: { light: "{green.50}" }
+    warning_bg: { light: "{amber.50}" }
+    error_bg:   { light: "{red.50}" }
+
+  spacing:
+    2xs: 2
+    xs: 4
+    sm: 8
+    md: 16
+    lg: 24
+    xl: 32
+    2xl: 48
+    3xl: 64
+    4xl: 96
+
+  radii:
+    element: 4      # checkboxes, small chips inside inputs
+    control: 4      # buttons, inputs, selects
+    component: 8    # cards, photo tiles, panels
+    container: 8    # modals, sheets, popovers
+    pill: 999       # service tags, status badges
+
+  typography:
+    display: { family: "Roboto Condensed", size: "56px", weight: 600, line_height: 1.0, letter_spacing: "0", transform: "uppercase" }
+    heading: { family: "Roboto Condensed", size: "36px", weight: 600, line_height: 1.05, letter_spacing: "0", transform: "uppercase" }
+    subheading: { family: "Golos Text", size: "20px", weight: 600, line_height: 1.3, letter_spacing: "-0.005em" }
+    body: { family: "Golos Text", size: "16px", weight: 400, line_height: 1.55, letter_spacing: "0" }
+    body_sm: { family: "Golos Text", size: "14px", weight: 400, line_height: 1.5, letter_spacing: "0" }
+    caption: { family: "Golos Text", size: "13px", weight: 400, line_height: 1.4, letter_spacing: "0" }
+    label: { family: "Roboto Condensed", size: "13px", weight: 500, line_height: 1.2, letter_spacing: "0.06em", transform: "uppercase" }
+    price: { family: "Roboto Condensed", weight: 600, features: "tabular-nums" }
+    mono: { family: "JetBrains Mono", size: "13px", weight: 400 }
+    hero_display_fluid: "clamp(44px, 7vw, 88px)"
+    fallbacks:
+      display: "'Arial Narrow', 'Helvetica Neue', Arial, sans-serif"
+      body: "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+      mono: "ui-monospace, 'SF Mono', Menlo, monospace"
+    google_fonts: "family=Roboto+Condensed:wght@500;600;700&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400"
+
+  elevation:
+    strategy: "flat"
+    level1: "none"                                    # cards: surface change + 1px border
+    level2: "0 8px 24px rgba(31, 28, 23, 0.12)"       # dropdowns, popovers, toasts only
+    level3: "0 24px 64px rgba(31, 28, 23, 0.20)"      # modals, bottom sheets only
+
+  motion:
+    personality: "mechanical"
+    easing: "cubic-bezier(0.2, 0, 0, 1)"
+    duration_fast: "150ms"
+    duration_normal: "200ms"
+    duration_slow: "280ms"
+
+  hero_stage:
+    preset: "editorial-photo"
+    observed_style:
+      description: "Brand has no marketing site. Every visual is a vertical phone photo of a finished or in-progress interior: warm daylight, herringbone floors, moldings, frescos. The logo is a flat yellow field with a white circle. No illustrations, no gradients, no 3D."
+      where_used: ["instagram feed", "highlights"]
+    background:
+      medium: "photo"
+      color_mode: "brand-tinted-neutral"
+      saturation: "muted"
+      light_source: "ambient"
+      falloff: "hard"
+      vignette: "off"
+      texture: "clean"
+      motion: "static"
+      intensity: "subtle"
+      safe_zone: "edge-only"         # photo lives in its own column; headline sits on plain --background
+      color_palette: ["#FEB101", "#FAF8F4", "#E7E1D6", "#857C6C", "#1F1C17"]
+    hero:
+      subject: "none"
+    relation:
+      type: "flat"
+      bleed: 0
+    rendering_note: "Use the brand's OWN photos from assets/ (copied from instagram/). Never stock, never AI renders. Photo sits in a hard-edged 8px-radius frame with a 6px yellow bar along its bottom edge (the 'tape' motif)."
+    disclaimer: "Photos in assets/ are the company's own Instagram work photos. Replace with higher-resolution originals before production."
+
+  iconography:
+    observed_style:
+      description: "No proprietary icon set. Instagram captions use emoji (🔑 🔥 🏠 ☎️) as icons. Highlight covers are plain text tiles ('ПРАЙС', 'Услуги')."
+      stroke_weight: "medium"
+      corner_treatment: "soft"
+      fill_style: "outline"
+      form_language: "geometric"
+      visual_density: "minimal"
+    fallback_kit:
+      name: "Lucide"
+      weight: "regular"
+      match_score: "medium"
+      match_reasoning: "There are no brand icons to match, so the kit must stay out of the way of photography and condensed caps. Lucide's 2px geometric outline is plain and tool-like, and covers the construction glyphs we need (hammer, ruler, paint-roller, drill, plug-zap, layers). Tabler was second choice but its thinner 1.5px stroke disappears next to 600-weight condensed headings."
+      cdn: "https://unpkg.com/lucide-static@0.469.0/font/lucide.css"
+      icon_class_prefix: "icon icon-"
+    disclaimer: "Icons are a best-match fallback from Lucide. The brand has no proprietary icon set; emoji stay allowed only in Instagram captions, never in UI."
+
+components:
+  button_primary:
+    source: "derived"
+    justified_by: "Logo yellow as the single action color; dark ink because white on #FEB101 is 1.9:1"
+    background: "{brand.500}"
+    color: "{neutral.950}"
+    height: 48
+    padding: "0 24px"
+    radius: "{radii.control}"
+    font: "Roboto Condensed 600 15px uppercase, letter-spacing 0.04em"
+    hover: { background: "{brand.600}" }
+    active: { transform: "translateY(1px)" }
+    focus: "0 0 0 3px {neutral.950} outline offset 2px"
+  button_secondary:
+    source: "derived"
+    background: "transparent"
+    color: "{neutral.950}"
+    border: "1.5px solid {neutral.950}"
+    hover: { background: "{neutral.950}", color: "{neutral.50}" }
+  button_ghost:
+    source: "derived"
+    color: "{neutral.950}"
+    hover: { background: "{neutral.100}" }
+  button_whatsapp:
+    source: "observed"
+    note: "Every Instagram caption funnels to WhatsApp ('Пишите на WhatsApp, ссылка в шапке'). WhatsApp is the primary conversion, rendered as button_primary with the message-circle icon. No WhatsApp green."
+  card:
+    source: "derived"
+    background: "{neutral.100}"
+    border: "1px solid {neutral.200}"
+    radius: "{radii.component}"
+    padding: 24
+  photo_tile:
+    source: "observed"
+    radius: "{radii.component}"
+    aspect: "4 / 5 (feed) or 9 / 16 (stories)"
+    caption: "label token over a graphite 60% gradient at the bottom, text in neutral.50"
+    tape_bar: "6px {brand.500} bar on the bottom edge for the hero / featured photo only"
+  input:
+    source: "derived"
+    background: "#FFFFFF"
+    border: "1.5px solid {neutral.300}"
+    height: 48
+    radius: "{radii.control}"
+    focus: { border: "1.5px solid {neutral.950}", ring: "0 0 0 3px {brand.200}" }
+  tag:
+    source: "derived"
+    background: "{neutral.100}"
+    border: "1px solid {neutral.300}"
+    radius: "{radii.pill}"
+    font: "Golos Text 500 13px"
+    selected: { background: "{brand.500}", border: "{brand.500}", color: "{neutral.950}" }
+  price_row:
+    source: "observed"
+    note: "From the price highlight: 'Наливной пол от 1 500 тг/м²'. Name left in body, dotted leader, price right in Roboto Condensed 600 tabular-nums, unit in caption text2."
+
+app_screen:
+  archetype: "list-detail"
+  frame: "phone"
+  frame_params:
+    title: "Смета"
+  content_seed: "Client-facing estimate calculator for a 2-room apartment, 64 m² on Abaya. List of 11 work items with areas and 'from' prices from the real price list, one item expanded (self-leveling floor) with quantity stepper, running total, and a primary 'Отправить смету в WhatsApp' button."
+  required_tokens_checklist:
+    - "background, surface1, surface2, surface3, border, border_visible"
+    - "text1, text2, text3, text4"
+    - "accent, accent_subtle, accent_ink, on_accent, success, warning, error"
+    - "display, heading, subheading, body, body_sm, caption, label, price"
+    - "radii.control, radii.component, radii.pill"
+    - "mono intentionally absent: mono_for_metrics is false and the screen shows no code"

@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coolstroy: Components</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@500;600;700&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/lucide-static@0.469.0/font/lucide.css">
+<style>
+:root {
+  color-scheme: light;
+  --background: #FAF8F4; --bg: var(--background);
+  --surface1: #F3EFE8; --surface2: #E7E1D6; --surface3: #D6CEC0;
+  --border: #E7E1D6; --border-visible: #D6CEC0;
+  --text1: #1F1C17; --text2: #6B6458; --text3: #857C6C; --text4: #ADA493;
+  --accent: #FEB101; --accent-hover: #E59F00; --accent-ink: #8A5C00; --on-accent: #1F1C17; --accent-subtle: #FFF8E6;
+  --inverse-bg: #1F1C17; --inverse-text: #FAF8F4;
+  --success: #2F9E5B; --success-bg: #ECF7F0; --success-ink: #134D2B;
+  --warning: #E0701A; --warning-bg: #FFF1E6; --warning-ink: #6B3208;
+  --error: #D64535; --error-bg: #FDEEEC; --error-ink: #6E1F17;
+  --font-display: "Roboto Condensed", "Arial Narrow", Arial, sans-serif;
+  --font-body: "Golos Text", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --space-2xs: 2px; --space-xs: 4px; --space-sm: 8px; --space-md: 16px; --space-lg: 24px;
+  --space-xl: 32px; --space-2xl: 48px; --space-3xl: 64px; --space-4xl: 96px;
+  --radius-element: 4px; --radius-control: 4px; --radius-component: 8px; --radius-container: 8px; --radius-pill: 999px;
+  --shadow-2: 0 8px 24px rgba(31, 28, 23, 0.12);
+  --shadow-3: 0 24px 64px rgba(31, 28, 23, 0.20);
+  --ease: cubic-bezier(0.2, 0, 0, 1); --duration-fast: 150ms; --duration-medium: 200ms;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--background); color: var(--text1); font: 400 16px/1.55 var(--font-body); -webkit-font-smoothing: antialiased; }
+button { font: inherit; background: transparent; border: none; color: inherit; cursor: pointer; }
+
+/* layout */
+.cl { display: flex; height: 100vh; }
+.cl-toc { width: 248px; flex: none; border-right: 1px solid var(--border); padding: var(--space-lg) var(--space-md); overflow-y: auto; background: var(--background); }
+.cl-brand { display: flex; align-items: center; gap: 10px; margin-bottom: var(--space-lg); }
+.cl-brand img { width: 32px; height: 32px; border-radius: 50%; }
+.cl-brand span { font: 600 18px/1 var(--font-display); }
+.cl-cat { display: block; width: 100%; text-align: left; font: 600 12px/1.2 var(--font-display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text2); padding: 10px 8px; border-radius: var(--radius-control); margin-top: 4px; }
+.cl-cat:hover { background: var(--surface1); color: var(--text1); }
+.cl-cat.active { color: var(--text1); background: var(--surface1); box-shadow: inset 3px 0 0 var(--accent); }
+.cl-sub { display: none; flex-direction: column; padding: 2px 0 6px 16px; }
+.cl-sub.open { display: flex; }
+.cl-sub a { font-size: 13px; color: var(--text2); text-decoration: none; padding: 4px 8px; border-radius: var(--radius-control); }
+.cl-sub a:hover { color: var(--text1); background: var(--surface1); }
+.cl-views { margin-top: var(--space-lg); padding-top: var(--space-md); border-top: 1px solid var(--border); display: flex; flex-direction: column; }
+.cl-views a { font-size: 13px; color: var(--text1); text-decoration: none; padding: 6px 8px; border-radius: var(--radius-control); display: flex; gap: 8px; align-items: center; }
+.cl-views a:hover { background: var(--surface1); }
+.cl-views a.current { font-weight: 600; }
+.cl-main { flex: 1; overflow-y: auto; padding: var(--space-2xl); }
+.cl-inner { max-width: 960px; margin: 0 auto; }
+.cl-panel { display: none; }
+.cl-panel.active { display: block; }
+.cl-panel > h1 { font: 600 48px/1 var(--font-display); text-transform: uppercase; margin-bottom: var(--space-sm); }
+.cl-panel > .cl-intro { color: var(--text2); margin-bottom: var(--space-2xl); max-width: 60ch; }
+.cl-component-group { margin-bottom: var(--space-3xl); scroll-margin-top: 24px; }
+.cl-component-group > h3 { font: 600 24px/1.1 var(--font-display); text-transform: uppercase; margin-bottom: 4px; }
+.cl-desc { color: var(--text2); font-size: 14px; margin-bottom: var(--space-md); }
+.cl-canvas { background: var(--surface1); border: 1px solid var(--border); border-radius: var(--radius-component); padding: var(--space-xl); display: flex; flex-wrap: wrap; gap: var(--space-lg); align-items: flex-start; margin-bottom: var(--space-md); }
+.cl-canvas.on-bg { background: var(--background); }
+.cl-canvas.col { flex-direction: column; }
+.cl-item { display: flex; flex-direction: column; gap: 8px; }
+.cl-meta { font: 500 11px/1.2 var(--font-body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text3); }
+.cl-spec { width: 100%; border-collapse: collapse; font-size: 13px; }
+.cl-spec th { text-align: left; font: 500 12px/1.2 var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text2); padding: 8px 12px 8px 0; border-bottom: 1px solid var(--border-visible); }
+.cl-spec td { padding: 8px 12px 8px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+.cl-spec code { font: 400 12px/1.4 var(--font-mono); color: var(--text1); background: var(--surface1); padding: 1px 5px; border-radius: var(--radius-element); }
+
+/* foundations */
+.ramp { display: flex; width: 100%; border-radius: var(--radius-component); overflow: hidden; border: 1px solid var(--border); }
+.ramp div { flex: 1; height: 64px; padding: 6px; font-size: 11px; display: flex; flex-direction: column; justify-content: flex-end; }
+.ramp .dk { color: var(--inverse-text); }
+.ramp-title { font: 500 12px/1 var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text2); }
+.sem-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-md); width: 100%; }
+.sem { display: flex; gap: 10px; align-items: center; font-size: 12px; }
+.sem span { width: 36px; height: 36px; border-radius: var(--radius-control); border: 1px solid var(--border); flex: none; }
+.sem b { display: block; font-weight: 600; font-size: 13px; }
+.type-row { display: flex; align-items: baseline; gap: var(--space-lg); padding: 12px 0; border-bottom: 1px solid var(--border); width: 100%; }
+.type-row .cl-meta { width: 120px; flex: none; }
+.t-display { font: 600 56px/1 var(--font-display); text-transform: uppercase; }
+.t-heading { font: 600 36px/1.05 var(--font-display); text-transform: uppercase; }
+.t-sub { font: 600 20px/1.3 var(--font-body); letter-spacing: -0.005em; }
+.t-body { font: 400 16px/1.55 var(--font-body); }
+.t-bodysm { font: 400 14px/1.5 var(--font-body); }
+.t-caption { font: 400 13px/1.4 var(--font-body); color: var(--text2); }
+.t-label { font: 500 13px/1.2 var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; }
+.t-price { font: 600 24px/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.t-mono { font: 400 13px/1.4 var(--font-mono); }
+.radius-box { width: 96px; height: 72px; background: var(--background); border: 1.5px solid var(--text1); }
+.elev-box { width: 180px; height: 100px; background: var(--background); border-radius: var(--radius-component); padding: 12px; font-size: 13px; color: var(--text2); }
+.elev-0 { border: 1px solid var(--border); }
+.elev-2 { box-shadow: var(--shadow-2); }
+.elev-3 { box-shadow: var(--shadow-3); }
+.space-row { display: flex; align-items: center; gap: var(--space-md); font-size: 13px; width: 100%; }
+.space-row .cl-meta { width: 90px; }
+.space-bar { height: 12px; background: var(--text1); border-radius: 2px; }
+.icon-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--space-md); width: 100%; }
+.icon-cell { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px; color: var(--text2); }
+.icon-cell i { font-size: 24px; color: var(--text1); }
+.icon-sizes { display: flex; gap: var(--space-lg); align-items: center; }
+.icon-sizes i:nth-child(1) { font-size: 16px; }
+.icon-sizes i:nth-child(2) { font-size: 18px; }
+.icon-sizes i:nth-child(3) { font-size: 24px; }
+
+/* buttons */
+.btn { height: 48px; border-radius: var(--radius-control); display: inline-flex; align-items: center; justify-content: center; gap: var(--space-sm); padding: 0 var(--space-lg); font: 600 15px/1 var(--font-display); letter-spacing: 0.04em; text-transform: uppercase; color: var(--text1); text-decoration: none; white-space: nowrap; transition: background var(--duration-fast) var(--ease), color var(--duration-fast) var(--ease); }
+.btn i { font-size: 18px; }
+.btn-sm { height: 36px; padding: 0 var(--space-md); font-size: 13px; }
+.btn-lg { height: 56px; padding: 0 var(--space-xl); font-size: 16px; }
+.btn-primary { background: var(--accent); color: var(--on-accent); }
+.btn-primary:hover, .btn-primary.is-hover { background: var(--accent-hover); }
+.btn-secondary { border: 1.5px solid var(--text1); }
+.btn-secondary:hover, .btn-secondary.is-hover { background: var(--text1); color: var(--inverse-text); }
+.btn-ghost { height: 40px; }
+.btn-ghost:hover, .btn-ghost.is-hover { background: var(--surface2); }
+.btn-destructive { background: var(--error); color: #FFFFFF; }
+.btn.is-focused { outline: 2px solid var(--text1); outline-offset: 2px; }
+.btn.is-active { transform: translateY(1px); }
+.btn.is-disabled { background: var(--surface2); color: var(--text4); border-color: transparent; cursor: not-allowed; }
+.spin { width: 18px; height: 18px; border-radius: 50%; border: 2px solid rgba(31, 28, 23, 0.2); border-top-color: var(--on-accent); animation: rot 700ms linear infinite; }
+@keyframes rot { to { transform: rotate(360deg); } }
+.icon-button { width: 48px; height: 48px; border-radius: var(--radius-control); display: inline-grid; place-items: center; font-size: 20px; color: var(--text1); }
+.icon-button.btn-primary { background: var(--accent); }
+.icon-button.btn-secondary { border: 1.5px solid var(--text1); }
+.icon-button.small { width: 36px; height: 36px; font-size: 16px; }
+.toggle-btn { height: 40px; padding: 0 14px; border: 1.5px solid var(--border-visible); border-radius: var(--radius-control); display: inline-flex; align-items: center; gap: 8px; font: 500 14px/1 var(--font-body); }
+.toggle-btn.is-on { background: var(--text1); border-color: var(--text1); color: var(--inverse-text); }
+.segmented { display: inline-flex; background: var(--background); border-radius: var(--radius-control); padding: 4px; gap: 4px; border: 1px solid var(--border); }
+.seg { height: 36px; padding: 0 16px; border: 1px solid transparent; border-radius: var(--radius-element); font: 600 13px/1 var(--font-display); letter-spacing: 0.04em; text-transform: uppercase; color: var(--text2); }
+.seg.is-active { background: var(--surface1); border-color: var(--border-visible); color: var(--text1); }
+.seg.is-disabled { color: var(--text4); }
+.menu { width: 240px; background: var(--background); border: 1px solid var(--border); border-radius: var(--radius-container); box-shadow: var(--shadow-2); padding: 4px; }
+.menu-item { height: 40px; display: flex; align-items: center; gap: 10px; padding: 0 12px; border-radius: var(--radius-control); font-size: 14px; }
+.menu-item i { font-size: 18px; color: var(--text2); }
+.menu-item.is-hover { background: var(--surface1); }
+.menu-item.is-disabled { color: var(--text4); }
+.menu-item.is-disabled i { color: var(--text4); }
+.menu-item .trail { margin-left: auto; color: var(--text1); }
+.menu-sep { height: 1px; background: var(--border); margin: 4px 0; }
+
+/* inputs */
+.field { width: 260px; }
+.field label { display: block; font: 500 14px/1.2 var(--font-body); margin-bottom: 8px; }
+.input { height: 48px; width: 100%; border: 1.5px solid var(--border-visible); border-radius: var(--radius-control); background: #FFFFFF; display: flex; align-items: center; gap: 8px; padding: 0 14px; font-size: 16px; color: var(--text1); position: relative; }
+.input .ph { color: var(--text3); }
+.input .pre { color: var(--text2); }
+.input i { font-size: 18px; color: var(--text3); }
+.input .trail { margin-left: auto; }
+.field.is-hover .input { border-color: var(--text3); }
+.field.is-focused .input { border-color: var(--text1); box-shadow: 0 0 0 3px var(--accent-subtle), 0 0 0 4px #FFDD85; }
+.field.is-error .input { border-color: var(--error); }
+.field.is-success .input { border-color: var(--success); }
+.field.is-disabled .input { background: var(--surface1); color: var(--text4); }
+.field.is-readonly .input { background: var(--surface1); border-style: dashed; }
+.help { font-size: 13px; color: var(--text2); margin-top: 6px; display: flex; align-items: center; gap: 4px; }
+.field.is-error .help { color: var(--error-ink); }
+.field.is-error .help i { color: var(--error); }
+.field.is-success .help { color: var(--success-ink); }
+.textarea { height: 120px; align-items: flex-start; padding-top: 12px; }
+.counter { position: absolute; right: 12px; bottom: 8px; font-size: 12px; color: var(--text3); }
+.input.is-open { border-color: var(--text1); }
+.input.is-open .trail { transform: rotate(180deg); color: var(--text1); }
+.cb-row { display: flex; align-items: center; gap: 10px; font-size: 15px; }
+.cb { width: 20px; height: 20px; border-radius: var(--radius-element); border: 1.5px solid var(--border-visible); background: #FFFFFF; position: relative; flex: none; }
+.cb.is-checked { background: var(--text1); border-color: var(--text1); }
+.cb.is-checked::after { content: ""; position: absolute; left: 5px; top: 3px; width: 8px; height: 5px; border-left: 2px solid var(--inverse-text); border-bottom: 2px solid var(--inverse-text); transform: rotate(-45deg); }
+.cb.is-indeterminate { background: var(--text1); border-color: var(--text1); }
+.cb.is-indeterminate::after { content: ""; position: absolute; left: 4px; top: 8px; width: 9px; height: 2px; background: var(--inverse-text); }
+.cb.is-hover { border-color: var(--text2); }
+.cb.is-focused { outline: 2px solid var(--text1); outline-offset: 2px; }
+.cb-row.is-disabled { color: var(--text4); }
+.cb-row.is-disabled .cb { background: var(--surface2); border-color: var(--surface3); }
+.radio { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--border-visible); background: #FFFFFF; flex: none; }
+.radio.is-checked { border: 6px solid var(--text1); }
+.radio.is-hover { border-color: var(--text2); }
+.radio-card { width: 200px; border: 1.5px solid var(--border-visible); border-radius: var(--radius-component); padding: 14px; display: flex; gap: 10px; background: var(--background); }
+.radio-card b { display: block; font-size: 15px; }
+.radio-card span { font-size: 13px; color: var(--text2); }
+.radio-card.is-checked { border-color: var(--text1); background: var(--surface1); }
+.switch { width: 44px; height: 24px; border-radius: var(--radius-pill); background: var(--surface3); position: relative; flex: none; }
+.switch::after { content: ""; position: absolute; left: 2px; top: 2px; width: 20px; height: 20px; border-radius: 50%; background: #FFFFFF; transition: left var(--duration-fast) var(--ease); }
+.switch.is-on { background: var(--text1); }
+.switch.is-on::after { left: 22px; }
+.switch.is-disabled { background: var(--surface2); }
+.switch.is-disabled::after { background: var(--surface1); }
+.slider { position: relative; width: 280px; height: 20px; }
+.slider .track { position: absolute; left: 0; right: 0; top: 8px; height: 4px; border-radius: 2px; background: var(--surface3); }
+.slider .fill { position: absolute; top: 8px; height: 4px; border-radius: 2px; background: var(--text1); }
+.slider .thumb { position: absolute; top: 50%; transform: translate(-50%, -50%); width: 20px; height: 20px; border-radius: 50%; background: #FFFFFF; border: 2px solid var(--text1); }
+.slider .thumb.is-active { transform: translate(-50%, -50%) scale(1.15); box-shadow: 0 0 0 6px var(--accent-subtle); }
+.slider.is-disabled .fill { background: var(--text4); }
+.slider.is-disabled .thumb { border-color: var(--text4); }
+.slider-val { font: 600 20px/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.cal { width: 280px; background: var(--background); border: 1px solid var(--border); border-radius: var(--radius-component); padding: 12px; }
+.cal-head { display: flex; justify-content: space-between; align-items: center; font: 600 15px/1 var(--font-display); text-transform: uppercase; margin-bottom: 8px; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; font-size: 13px; }
+.cal-grid .dow { color: var(--text3); font-size: 11px; padding: 4px 0; }
+.day { height: 34px; display: grid; place-items: center; border-radius: var(--radius-control); font-variant-numeric: tabular-nums; }
+.day.is-muted { color: var(--text4); }
+.day.is-today { box-shadow: inset 0 0 0 1.5px var(--text1); }
+.day.is-range { background: var(--surface2); border-radius: 0; }
+.day.is-selected { background: var(--text1); color: var(--inverse-text); }
+.combo-list { margin-top: 4px; }
+.stepper { display: inline-flex; align-items: center; height: 40px; border: 1.5px solid var(--border-visible); border-radius: var(--radius-control); background: #FFFFFF; }
+.stepper button { width: 40px; height: 100%; display: grid; place-items: center; font-size: 16px; }
+.stepper button.is-hover { background: var(--surface1); }
+.stepper span { min-width: 64px; text-align: center; font: 600 16px/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.stepper small { font: 400 12px/1 var(--font-body); color: var(--text2); margin-left: 2px; }
+
+/* data display */
+.card { width: 280px; background: var(--surface1); border: 1px solid var(--border); border-radius: var(--radius-component); padding: var(--space-lg); position: relative; overflow: hidden; }
+.card h4 { font: 600 20px/1.3 var(--font-body); margin-bottom: 6px; }
+.card p { font-size: 14px; color: var(--text2); }
+.card .card-meta { font-size: 13px; color: var(--text3); margin-top: 10px; }
+.card.is-hover { background: var(--surface2); }
+.card.is-selected { border-color: var(--text1); }
+.card.featured { background: var(--background); border-color: var(--border-visible); }
+.tape { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: var(--accent); }
+.card-img { padding: 0; }
+.card-img img { width: 100%; height: 180px; object-fit: cover; display: block; }
+.card-img .card-body { padding: var(--space-md); }
+.photo-tile { width: 220px; aspect-ratio: 4 / 5; border-radius: var(--radius-component); overflow: hidden; position: relative; background: var(--surface2); }
+.photo-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 48px 14px 14px; background: linear-gradient(transparent, rgba(31, 28, 23, 0.6)); color: var(--inverse-text); font-size: 13px; }
+.photo-cap b { display: block; font: 500 12px/1.2 var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; }
+.photo-placeholder { display: grid; place-items: center; text-align: center; padding: 24px; color: var(--text3); font-size: 13px; background: var(--surface2); }
+.price-list { width: 100%; max-width: 520px; }
+.price-row { display: flex; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 16px; }
+.leader { flex: 1; border-bottom: 1px dotted var(--border-visible); margin: 0 var(--space-sm) 5px; min-width: 12px; }
+.from { font-size: 14px; color: var(--text2); margin-right: var(--space-xs); }
+.num { font: 600 18px/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.unit { font-size: 13px; color: var(--text2); margin-left: var(--space-xs); white-space: nowrap; }
+.neg { font-size: 14px; color: var(--text2); }
+.eyebrow { display: flex; align-items: center; gap: var(--space-sm); font: 500 13px/1.2 var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text2); margin-bottom: 4px; }
+.eyebrow::before { content: ""; width: 24px; height: 2px; background: var(--accent); flex: none; }
+.avatar { border-radius: 50%; display: grid; place-items: center; background: var(--surface2); font: 600 14px/1 var(--font-display); color: var(--text1); overflow: hidden; flex: none; border: 2px solid var(--background); }
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+.av-sm { width: 32px; height: 32px; font-size: 12px; }
+.av-md { width: 40px; height: 40px; }
+.av-lg { width: 56px; height: 56px; font-size: 18px; }
+.av-group { display: flex; }
+.av-group .avatar + .avatar { margin-left: -10px; }
+.badge { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: var(--radius-pill); font: 500 12px/1 var(--font-body); }
+.badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; }
+.b-success { background: var(--success-bg); color: var(--success-ink); }
+.b-success::before { background: var(--success); }
+.b-progress { background: var(--accent-subtle); color: #5C3D00; }
+.b-progress::before { background: var(--accent); }
+.b-warning { background: var(--warning-bg); color: var(--warning-ink); }
+.b-warning::before { background: var(--warning); }
+.b-error { background: var(--error-bg); color: var(--error-ink); }
+.b-error::before { background: var(--error); }
+.b-neutral { background: var(--surface2); color: var(--text2); }
+.b-neutral::before { background: var(--text3); }
+.tag { height: 32px; display: inline-flex; align-items: center; gap: 6px; padding: 0 12px; border-radius: var(--radius-pill); border: 1px solid var(--border-visible); background: var(--background); font: 500 13px/1 var(--font-body); }
+.tag i { font-size: 14px; }
+.tag.is-selected { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.tag.is-hover { background: var(--surface2); }
+.tag.is-disabled { color: var(--text4); border-color: var(--border); }
+.table { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--background); border-radius: var(--radius-component); overflow: hidden; }
+.table th { text-align: left; font: 500 12px/1.2 var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text2); background: var(--surface1); height: 40px; padding: 0 12px; border-bottom: 1px solid var(--border-visible); }
+.table th.sorted { color: var(--text1); }
+.table td { height: 52px; padding: 0 12px; border-bottom: 1px solid var(--border); }
+.table .r { text-align: right; font: 600 15px/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.table tr.is-hover td { background: var(--surface1); }
+.table tr.is-selected td { background: var(--surface2); }
+.skel { background: linear-gradient(90deg, var(--surface2) 25%, var(--surface1) 50%, var(--surface2) 75%); background-size: 200% 100%; animation: shimmer 1.2s linear infinite; border-radius: var(--radius-element); }
+@keyframes shimmer { to { background-position: -200% 0; } }
+.skel-card { width: 220px; display: flex; flex-direction: column; gap: 10px; }
+.stage-list { list-style: none; width: 320px; }
+.stage-list li { display: flex; gap: 12px; position: relative; padding-bottom: 16px; font-size: 15px; }
+.stage-list li::after { content: ""; position: absolute; left: 11px; top: 24px; bottom: 0; width: 2px; background: var(--border-visible); }
+.stage-list li.is-done::after { background: var(--text1); }
+.stage-list li:last-child::after { display: none; }
+.mark { width: 24px; height: 24px; border-radius: 50%; flex: none; display: grid; place-items: center; font: 600 12px/1 var(--font-display); border: 1.5px solid var(--border-visible); background: var(--background); color: var(--text3); }
+.is-done .mark { background: var(--text1); border-color: var(--text1); color: var(--inverse-text); font-size: 14px; }
+.is-now .mark { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.is-now .stage-name { font-weight: 600; }
+.stage-date { display: block; font-size: 13px; color: var(--text3); }
+
+/* navigation */
+.tabs { display: flex; gap: var(--space-lg); border-bottom: 1px solid var(--border); width: 100%; }
+.tab { height: 44px; font: 600 15px/1 var(--font-display); letter-spacing: 0.04em; text-transform: uppercase; color: var(--text2); border-bottom: 3px solid transparent; margin-bottom: -1px; }
+.tab.is-active { color: var(--text1); border-bottom-color: var(--accent); }
+.tab.is-hover { color: var(--text1); }
+.tab.is-disabled { color: var(--text4); }
+.crumbs { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--text2); }
+.crumbs i { font-size: 14px; color: var(--text4); }
+.crumbs a { color: var(--text2); text-decoration: none; }
+.crumbs a:hover, .crumbs a.is-hover { color: var(--text1); text-decoration: underline; }
+.crumbs .current { color: var(--text1); }
+.pager { display: flex; gap: 4px; }
+.page-btn { width: 40px; height: 40px; border-radius: var(--radius-control); display: grid; place-items: center; font: 600 15px/1 var(--font-display); font-variant-numeric: tabular-nums; border: 1px solid var(--border); background: var(--background); }
+.page-btn.is-current { background: var(--text1); border-color: var(--text1); color: var(--inverse-text); }
+.page-btn.is-hover { background: var(--surface2); }
+.page-btn.is-disabled { color: var(--text4); }
+.navbar { display: flex; align-items: center; gap: var(--space-lg); width: 100%; height: 64px; padding: 0 var(--space-md); background: var(--background); border: 1px solid var(--border); border-radius: var(--radius-component); }
+.navbar .logo { display: flex; align-items: center; gap: 8px; font: 600 18px/1 var(--font-display); }
+.navbar .logo img { width: 32px; height: 32px; border-radius: 50%; }
+.nav-link { font: 500 15px/1 var(--font-body); color: var(--text1); text-decoration: none; padding: 8px 0; border-bottom: 2px solid transparent; }
+.nav-link.is-active, .nav-link:hover { border-bottom-color: var(--accent); }
+.nav-link.is-focused { outline: 2px solid var(--text1); outline-offset: 4px; }
+.navbar .btn { margin-left: auto; }
+.text-link { color: var(--accent-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.text-link.is-hover { text-decoration-thickness: 2px; text-decoration-color: var(--accent); }
+.text-link.is-visited { color: var(--text2); }
+.cta-link { font: 600 15px/1 var(--font-display); letter-spacing: 0.04em; text-transform: uppercase; color: var(--text1); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; border-bottom: 2px solid var(--accent); padding-bottom: 4px; }
+.mobile-tabbar { display: flex; width: 375px; height: 64px; border: 1px solid var(--border); border-radius: var(--radius-component); background: var(--background); }
+.mt { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; color: var(--text3); position: relative; }
+.mt i { font-size: 22px; }
+.mt.is-active { color: var(--text1); }
+.mt.is-active::before { content: ""; position: absolute; top: 0; width: 24px; height: 3px; background: var(--accent); }
+
+/* feedback */
+.alert { width: 100%; display: flex; gap: 12px; padding: 16px; border-radius: var(--radius-component); border-left: 4px solid; font-size: 14px; }
+.alert i { font-size: 20px; flex: none; }
+.alert b { display: block; font-weight: 600; }
+.alert .x { margin-left: auto; color: inherit; font-size: 18px; }
+.a-info { background: var(--accent-subtle); border-color: var(--accent); color: #5C3D00; }
+.a-success { background: var(--success-bg); border-color: var(--success); color: var(--success-ink); }
+.a-warning { background: var(--warning-bg); border-color: var(--warning); color: var(--warning-ink); }
+.a-error { background: var(--error-bg); border-color: var(--error); color: var(--error-ink); }
+.toast { width: 340px; display: flex; gap: 10px; align-items: center; padding: 12px 16px; border-radius: var(--radius-component); background: var(--inverse-bg); color: var(--inverse-text); box-shadow: var(--shadow-2); font-size: 14px; }
+.toast i { font-size: 18px; }
+.toast .ok { color: var(--success); }
+.toast .warn { color: var(--warning); }
+.toast .bad { color: var(--error); }
+.toast .act { margin-left: auto; font: 600 13px/1 var(--font-display); letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); }
+.progress { width: 320px; }
+.progress-top { display: flex; justify-content: space-between; font-size: 14px; color: var(--text2); margin-bottom: 8px; }
+.progress-top b { font: 600 18px/1 var(--font-display); color: var(--text1); }
+.bar { height: 8px; border-radius: var(--radius-pill); background: var(--surface3); overflow: hidden; display: flex; gap: 2px; }
+.bar .done { background: var(--text1); }
+.bar .now { background: var(--accent); }
+.bar.indet { position: relative; display: block; }
+.bar.indet .done { position: absolute; top: 0; bottom: 0; width: 30%; border-radius: var(--radius-pill); animation: indet 1.4s var(--ease) infinite; }
+@keyframes indet { from { left: -30%; } to { left: 100%; } }
+.ring { width: 72px; height: 72px; }
+.ring circle { fill: none; stroke-width: 6; }
+.ring .rt { stroke: var(--surface3); }
+.ring .rf { stroke: var(--text1); stroke-linecap: round; stroke-dasharray: 188.5; stroke-dashoffset: 67.9; transform: rotate(-90deg); transform-origin: center; }
+.spinner { border-radius: 50%; border: 2px solid var(--surface3); border-top-color: var(--text1); animation: rot 700ms linear infinite; }
+.sp-sm { width: 18px; height: 18px; }
+.sp-md { width: 24px; height: 24px; }
+.sp-lg { width: 32px; height: 32px; }
+.empty { width: 100%; text-align: center; padding: var(--space-xl); display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.empty > i { font-size: 48px; color: var(--text3); }
+.empty h4 { font: 600 20px/1.3 var(--font-body); }
+.empty p { font-size: 14px; color: var(--text2); max-width: 40ch; margin-bottom: 8px; }
+
+/* overlays */
+.backdrop { width: 100%; height: 340px; border-radius: var(--radius-component); background: rgba(31, 28, 23, 0.5); display: grid; place-items: center; }
+.modal { width: 440px; background: var(--background); border-radius: var(--radius-container); box-shadow: var(--shadow-3); padding: var(--space-xl); }
+.modal h4 { font: 600 28px/1.05 var(--font-display); text-transform: uppercase; margin-bottom: 8px; }
+.modal p { color: var(--text2); font-size: 15px; margin-bottom: var(--space-lg); }
+.modal-actions { display: flex; justify-content: flex-end; gap: var(--space-sm); }
+.popover { width: 260px; background: var(--background); border: 1px solid var(--border); border-radius: var(--radius-container); box-shadow: var(--shadow-2); padding: var(--space-md); font-size: 14px; position: relative; margin-top: 10px; }
+.popover::before { content: ""; position: absolute; top: -6px; left: 24px; width: 10px; height: 10px; background: var(--background); border-left: 1px solid var(--border); border-top: 1px solid var(--border); transform: rotate(45deg); }
+.popover b { display: block; margin-bottom: 4px; }
+.popover p { color: var(--text2); }
+.tip-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.tooltip { background: var(--inverse-bg); color: var(--inverse-text); font-size: 13px; padding: 6px 10px; border-radius: var(--radius-control); white-space: nowrap; }
+.acc { width: 100%; border-top: 1px solid var(--border); }
+.acc-item { border-bottom: 1px solid var(--border); }
+.acc-trigger { width: 100%; min-height: 64px; display: flex; align-items: center; justify-content: space-between; text-align: left; font: 600 18px/1.3 var(--font-body); gap: 16px; }
+.acc-trigger i { font-size: 20px; transition: transform var(--duration-medium) var(--ease); }
+.acc-item.is-open .acc-trigger i { transform: rotate(45deg); }
+.acc-item.is-hover .acc-trigger { color: var(--text2); }
+.acc-item.is-disabled .acc-trigger { color: var(--text4); }
+.acc-body { padding: 0 0 var(--space-lg); color: var(--text2); max-width: 64ch; font-size: 15px; }
+.sheet-demo { width: 375px; background: var(--background); border-radius: var(--radius-container) var(--radius-container) 0 0; box-shadow: var(--shadow-3); padding: 10px var(--space-md) var(--space-lg); display: flex; flex-direction: column; gap: 12px; }
+.grabber { width: 36px; height: 4px; border-radius: 2px; background: var(--surface3); margin: 0 auto; }
+.sheet-demo h4 { font: 600 22px/1.1 var(--font-display); text-transform: uppercase; }
+
+@media (max-width: 860px) {
+  .cl { flex-direction: column; height: auto; }
+  .cl-toc { width: 100%; border-right: none; border-bottom: 1px solid var(--border); }
+  .cl-main { padding: var(--space-lg) var(--space-md); }
+  .sem-grid { grid-template-columns: 1fr 1fr; }
+  .icon-grid { grid-template-columns: repeat(4, 1fr); }
+}
+</style>
+</head>
+<body>
+<div class="cl">
+  <aside class="cl-toc">
+    <div class="cl-brand"><img src="assets/logo-avatar.jpg" alt=""><span>COOLSTROY</span></div>
+    <button class="cl-cat active" data-tab="foundations">Foundations</button>
+    <div class="cl-sub open" data-for="foundations"><a href="#colors">Colors</a><a href="#typography">Typography</a><a href="#radii">Radii</a><a href="#elevation">Elevation</a><a href="#spacing">Spacing</a><a href="#icons">Iconography</a></div>
+    <button class="cl-cat" data-tab="actions">Actions</button>
+    <div class="cl-sub" data-for="actions"><a href="#button">Button</a><a href="#icon-button">Icon Button</a><a href="#toggle-button">Toggle Button</a><a href="#segmented">Segmented Control</a><a href="#dropdown">Dropdown Menu</a></div>
+    <button class="cl-cat" data-tab="inputs">Inputs</button>
+    <div class="cl-sub" data-for="inputs"><a href="#text-input">Text Input</a><a href="#textarea">Textarea</a><a href="#select">Select</a><a href="#checkbox">Checkbox</a><a href="#radio">Radio Group</a><a href="#switch">Switch</a><a href="#slider">Slider</a><a href="#date">Date Picker</a><a href="#combobox">Combobox</a><a href="#stepper">Stepper</a></div>
+    <button class="cl-cat" data-tab="data">Data Display</button>
+    <div class="cl-sub" data-for="data"><a href="#card">Card</a><a href="#photo">Photo Tile</a><a href="#price">Price Row</a><a href="#avatar">Avatar</a><a href="#badge">Badge</a><a href="#tag">Tag</a><a href="#table">Data Table</a><a href="#skeleton">Skeleton</a><a href="#stages">Stage List</a></div>
+    <button class="cl-cat" data-tab="navigation">Navigation</button>
+    <div class="cl-sub" data-for="navigation"><a href="#tabs">Tabs</a><a href="#breadcrumb">Breadcrumb</a><a href="#pagination">Pagination</a><a href="#navmenu">Nav Menu</a><a href="#link">Link</a></div>
+    <button class="cl-cat" data-tab="feedback">Feedback</button>
+    <div class="cl-sub" data-for="feedback"><a href="#alert">Alert</a><a href="#toast">Toast</a><a href="#progress">Progress</a><a href="#spinner">Spinner</a><a href="#empty">Empty State</a></div>
+    <button class="cl-cat" data-tab="overlays">Overlays</button>
+    <div class="cl-sub" data-for="overlays"><a href="#modal">Modal</a><a href="#sheet">Bottom Sheet</a><a href="#popover">Popover</a><a href="#tooltip">Tooltip</a><a href="#accordion">Accordion</a></div>
+    <nav class="cl-views">
+      <a class="view-link" href="preview.html"><i class="icon icon-layout-grid"></i>Preview</a>
+      <a class="view-link current" href="component-library.html"><i class="icon icon-component"></i>Компоненты</a>
+      <a class="view-link" href="landing-page.html"><i class="icon icon-panels-top-left"></i>Лендинг</a>
+      <a class="view-link" href="landing-v2.html"><i class="icon icon-panels-top-left"></i>Лендинг v2</a>
+      <a class="view-link" href="app-screen.html"><i class="icon icon-smartphone"></i>Смета (app)</a>
+    </nav>
+  </aside>
+
+  <main class="cl-main" id="main">
+    <div class="cl-inner">
+
+      <!-- FOUNDATIONS -->
+      <section class="cl-panel active" data-panel="foundations">
+        <h1>Foundations</h1>
+        <p class="cl-intro">Тёплая штукатурка, графит и один жёлтый сигнал. Только светлая тема.</p>
+
+        <div class="cl-component-group" id="colors">
+          <h3>Colors</h3>
+          <p class="cl-desc">Примитивы и семантические токены. Жёлтый только заливкой, никогда текстом.</p>
+          <div class="cl-canvas col on-bg">
+            <span class="ramp-title">Neutral · warm</span>
+            <div class="ramp">
+              <div style="background:#FAF8F4">50</div><div style="background:#F3EFE8">100</div><div style="background:#E7E1D6">200</div><div style="background:#D6CEC0">300</div><div style="background:#ADA493">400</div><div class="dk" style="background:#857C6C">500</div><div class="dk" style="background:#6B6458">600</div><div class="dk" style="background:#4F4A41">700</div><div class="dk" style="background:#36322C">800</div><div class="dk" style="background:#2A2621">900</div><div class="dk" style="background:#1F1C17">950</div>
+            </div>
+            <span class="ramp-title">Brand · logo yellow</span>
+            <div class="ramp">
+              <div style="background:#FFF8E6">50</div><div style="background:#FFEDBF">100</div><div style="background:#FFDD85">200</div><div style="background:#FFCB47">300</div><div style="background:#FFBD1F">400</div><div style="background:#FEB101">500</div><div style="background:#E59F00">600</div><div class="dk" style="background:#B87C00">700</div><div class="dk" style="background:#8A5C00">800</div><div class="dk" style="background:#5C3D00">900</div><div class="dk" style="background:#3D2800">950</div>
+            </div>
+            <div class="sem-grid">
+              <div class="sem"><span style="background:var(--background)"></span><div><b>--background</b>#FAF8F4</div></div>
+              <div class="sem"><span style="background:var(--surface1)"></span><div><b>--surface1</b>#F3EFE8</div></div>
+              <div class="sem"><span style="background:var(--surface2)"></span><div><b>--surface2</b>#E7E1D6</div></div>
+              <div class="sem"><span style="background:var(--surface3)"></span><div><b>--surface3</b>#D6CEC0</div></div>
+              <div class="sem"><span style="background:var(--text1)"></span><div><b>--text1</b>#1F1C17</div></div>
+              <div class="sem"><span style="background:var(--text2)"></span><div><b>--text2</b>#6B6458</div></div>
+              <div class="sem"><span style="background:var(--text3)"></span><div><b>--text3</b>#857C6C</div></div>
+              <div class="sem"><span style="background:var(--text4)"></span><div><b>--text4</b>#ADA493</div></div>
+              <div class="sem"><span style="background:var(--accent)"></span><div><b>--accent</b>#FEB101</div></div>
+              <div class="sem"><span style="background:var(--accent-hover)"></span><div><b>--accent-hover</b>#E59F00</div></div>
+              <div class="sem"><span style="background:var(--accent-ink)"></span><div><b>--accent-ink</b>#8A5C00</div></div>
+              <div class="sem"><span style="background:var(--accent-subtle)"></span><div><b>--accent-subtle</b>#FFF8E6</div></div>
+              <div class="sem"><span style="background:var(--success)"></span><div><b>--success</b>#2F9E5B</div></div>
+              <div class="sem"><span style="background:var(--warning)"></span><div><b>--warning</b>#E0701A</div></div>
+              <div class="sem"><span style="background:var(--error)"></span><div><b>--error</b>#D64535</div></div>
+              <div class="sem"><span style="background:var(--inverse-bg)"></span><div><b>--inverse-bg</b>#1F1C17</div></div>
+            </div>
+          </div>
+          <table class="cl-spec">
+            <tr><th>Token</th><th>Primitive</th><th>Hex</th><th>Role</th></tr>
+            <tr><td><code>--accent</code></td><td>brand.500</td><td>#FEB101</td><td>Fills only: CTA, tape bar, selected tag</td></tr>
+            <tr><td><code>--on-accent</code></td><td>neutral.950</td><td>#1F1C17</td><td>Text on yellow, 9.3:1</td></tr>
+            <tr><td><code>--accent-ink</code></td><td>brand.800</td><td>#8A5C00</td><td>The only colored text, 5.5:1</td></tr>
+            <tr><td><code>--text1</code> / <code>--background</code></td><td>950 / 50</td><td>#1F1C17 / #FAF8F4</td><td>16.0:1</td></tr>
+          </table>
+        </div>
+
+        <div class="cl-component-group" id="typography">
+          <h3>Typography</h3>
+          <p class="cl-desc">Roboto Condensed строит, Golos Text объясняет. Капс только у узкого гротеска.</p>
+          <div class="cl-canvas col on-bg">
+            <div class="type-row"><span class="cl-meta">display 56</span><span class="t-display">Ремонт под ключ</span></div>
+            <div class="type-row"><span class="cl-meta">heading 36</span><span class="t-heading">Наливной пол до 2 мм</span></div>
+            <div class="type-row"><span class="cl-meta">subheading 20</span><span class="t-sub">Кварцвинил ёлочкой на клей</span></div>
+            <div class="type-row"><span class="cl-meta">body 16</span><span class="t-body">Подготовка к заливке: демпферная лента, грунт в 2 слоя.</span></div>
+            <div class="type-row"><span class="cl-meta">body-sm 14</span><span class="t-bodysm">Работаем с частными домами, коттеджами и коммерцией.</span></div>
+            <div class="type-row"><span class="cl-meta">caption 13</span><span class="t-caption">Точная цена после замера на объекте</span></div>
+            <div class="type-row"><span class="cl-meta">label 13</span><span class="t-label">Готовые работы</span></div>
+            <div class="type-row"><span class="cl-meta">price</span><span class="t-price">от 1&#8239;500 тг/м²</span></div>
+            <div class="type-row"><span class="cl-meta">mono 13</span><span class="t-mono">npm i lucide-react</span></div>
+          </div>
+          <table class="cl-spec">
+            <tr><th>Token</th><th>Font</th><th>Size / LH</th><th>Weight</th></tr>
+            <tr><td><code>--display</code></td><td>Roboto Condensed, caps</td><td>56 / 1.0 (hero clamp 44 to 88)</td><td>600</td></tr>
+            <tr><td><code>--heading</code></td><td>Roboto Condensed, caps</td><td>36 / 1.05</td><td>600</td></tr>
+            <tr><td><code>--subheading</code></td><td>Golos Text</td><td>20 / 1.3</td><td>600</td></tr>
+            <tr><td><code>--body</code></td><td>Golos Text</td><td>16 / 1.55</td><td>400</td></tr>
+            <tr><td><code>--body-sm</code></td><td>Golos Text</td><td>14 / 1.5</td><td>400</td></tr>
+            <tr><td><code>--caption</code></td><td>Golos Text</td><td>13 / 1.4</td><td>400</td></tr>
+            <tr><td><code>--label</code></td><td>Roboto Condensed, caps, 0.06em</td><td>13 / 1.2</td><td>500</td></tr>
+          </table>
+        </div>
+
+        <div class="cl-component-group" id="radii">
+          <h3>Radii</h3>
+          <p class="cl-desc">4px на то, что нажимают, 8px на то, на что смотрят. Пилюли для тегов.</p>
+          <div class="cl-canvas">
+            <div class="cl-item"><span class="cl-meta">0</span><div class="radius-box" style="border-radius:0"></div></div>
+            <div class="cl-item"><span class="cl-meta">control 4</span><div class="radius-box" style="border-radius:var(--radius-control)"></div></div>
+            <div class="cl-item"><span class="cl-meta">component 8</span><div class="radius-box" style="border-radius:var(--radius-component)"></div></div>
+            <div class="cl-item"><span class="cl-meta">pill 999</span><div class="radius-box" style="border-radius:var(--radius-pill); height:40px"></div></div>
+          </div>
+          <table class="cl-spec">
+            <tr><th>Token</th><th>Value</th><th>Use</th></tr>
+            <tr><td><code>--radius-element</code> / <code>--radius-control</code></td><td>4px</td><td>Checkbox, button, input</td></tr>
+            <tr><td><code>--radius-component</code> / <code>--radius-container</code></td><td>8px</td><td>Card, photo, modal, sheet</td></tr>
+            <tr><td><code>--radius-pill</code></td><td>999px</td><td>Tags, badges</td></tr>
+          </table>
+        </div>
+
+        <div class="cl-component-group" id="elevation">
+          <h3>Elevation</h3>
+          <p class="cl-desc">Плоско. Тень только у того, что парит над страницей.</p>
+          <div class="cl-canvas">
+            <div class="cl-item"><span class="cl-meta">0 / 1 card</span><div class="elev-box elev-0">Карточка: фон + 1px</div></div>
+            <div class="cl-item"><span class="cl-meta">2 float</span><div class="elev-box elev-2">Dropdown, toast</div></div>
+            <div class="cl-item"><span class="cl-meta">3 modal</span><div class="elev-box elev-3">Modal, sheet</div></div>
+          </div>
+          <table class="cl-spec">
+            <tr><th>Level</th><th>Value</th><th>Use</th></tr>
+            <tr><td>0 / 1</td><td>none, <code>1px solid var(--border)</code></td><td>Cards, photos, buttons</td></tr>
+            <tr><td>2</td><td><code>0 8px 24px rgba(31,28,23,.12)</code></td><td>Dropdown, popover, toast, sticky CTA</td></tr>
+            <tr><td>3</td><td><code>0 24px 64px rgba(31,28,23,.20)</code></td><td>Modal, bottom sheet</td></tr>
+          </table>
+        </div>
+
+        <div class="cl-component-group" id="spacing">
+          <h3>Spacing</h3>
+          <p class="cl-desc">Сетка 8px. Никаких 20 и 28.</p>
+          <div class="cl-canvas col on-bg">
+            <div class="space-row"><span class="cl-meta">2xs 2</span><span class="space-bar" style="width:2px"></span></div>
+            <div class="space-row"><span class="cl-meta">xs 4</span><span class="space-bar" style="width:4px"></span></div>
+            <div class="space-row"><span class="cl-meta">sm 8</span><span class="space-bar" style="width:8px"></span></div>
+            <div class="space-row"><span class="cl-meta">md 16</span><span class="space-bar" style="width:16px"></span></div>
+            <div class="space-row"><span class="cl-meta">lg 24</span><span class="space-bar" style="width:24px"></span></div>
+            <div class="space-row"><span class="cl-meta">xl 32</span><span class="space-bar" style="width:32px"></span></div>
+            <div class="space-row"><span class="cl-meta">2xl 48</span><span class="space-bar" style="width:48px"></span></div>
+            <div class="space-row"><span class="cl-meta">3xl 64</span><span class="space-bar" style="width:64px"></span></div>
+            <div class="space-row"><span class="cl-meta">4xl 96</span><span class="space-bar" style="width:96px"></span></div>
+          </div>
+          <table class="cl-spec">
+            <tr><th>Token</th><th>Use</th></tr>
+            <tr><td><code>--space-md</code> 16</td><td>Row padding, mobile gutter</td></tr>
+            <tr><td><code>--space-lg</code> 24</td><td>Card padding, gap between cards</td></tr>
+            <tr><td><code>--space-2xl</code> 48</td><td>Photo to text in a feature</td></tr>
+            <tr><td><code>--space-4xl</code> 96</td><td>Landing sections, desktop</td></tr>
+          </table>
+        </div>
+
+        <div class="cl-component-group" id="icons">
+          <h3>Iconography</h3>
+          <p class="cl-desc">Lucide 2px outline. Своих иконок у бренда нет, эмодзи в интерфейсе запрещены.</p>
+          <div class="cl-canvas col">
+            <div class="icon-grid">
+              <div class="icon-cell"><i class="icon icon-hammer"></i>hammer</div>
+              <div class="icon-cell"><i class="icon icon-ruler"></i>ruler</div>
+              <div class="icon-cell"><i class="icon icon-paint-roller"></i>paint-roller</div>
+              <div class="icon-cell"><i class="icon icon-drill"></i>drill</div>
+              <div class="icon-cell"><i class="icon icon-plug-zap"></i>plug-zap</div>
+              <div class="icon-cell"><i class="icon icon-layers"></i>layers</div>
+              <div class="icon-cell"><i class="icon icon-message-circle"></i>message-circle</div>
+              <div class="icon-cell"><i class="icon icon-phone"></i>phone</div>
+              <div class="icon-cell"><i class="icon icon-file-text"></i>file-text</div>
+              <div class="icon-cell"><i class="icon icon-shield-check"></i>shield-check</div>
+              <div class="icon-cell"><i class="icon icon-house"></i>house</div>
+              <div class="icon-cell"><i class="icon icon-map-pin"></i>map-pin</div>
+            </div>
+            <div class="icon-sizes"><i class="icon icon-paint-roller"></i><i class="icon icon-paint-roller"></i><i class="icon icon-paint-roller"></i><span class="cl-meta">16 inline · 18 button · 24 nav</span></div>
+          </div>
+          <table class="cl-spec">
+            <tr><th>Kit</th><th>Weight</th><th>CDN</th></tr>
+            <tr><td>Lucide (fallback)</td><td>2px stroke</td><td><code>unpkg.com/lucide-static@0.469.0/font/lucide.css</code></td></tr>
+          </table>
+        </div>
+      </section>
+
+      <!-- ACTIONS -->
+      <section class="cl-panel" data-panel="actions">
+        <h1>Actions</h1>
+        <p class="cl-intro">Жёлтая кнопка одна на экран. Всё остальное графит.</p>
+
+        <div class="cl-component-group" id="button">
+          <h3>Button</h3>
+          <p class="cl-desc">Roboto Condensed 600 капсом. WhatsApp это primary с иконкой, не зелёная кнопка.</p>
+          <div class="cl-canvas on-bg">
+            <div class="cl-item"><span class="cl-meta">Primary</span><a class="btn btn-primary" href="#"><i class="icon icon-message-circle"></i>WhatsApp</a></div>
+            <div class="cl-item"><span class="cl-meta">Secondary</span><a class="btn btn-secondary" href="#">Смотреть работы</a></div>
+            <div class="cl-item"><span class="cl-meta">Ghost</span><a class="btn btn-ghost" href="#"><i class="icon icon-ruler"></i>Рассчитать</a></div>
+            <div class="cl-item"><span class="cl-meta">Destructive</span><a class="btn btn-destructive" href="#"><i class="icon icon-trash-2"></i>Удалить</a></div>
+          </div>
+          <div class="cl-canvas on-bg">
+            <div class="cl-item"><span class="cl-meta">sm</span><a class="btn btn-primary btn-sm" href="#">Замер</a></div>
+            <div class="cl-item"><span class="cl-meta">md</span><a class="btn btn-primary" href="#">Вызвать на замер</a></div>
+            <div class="cl-item"><span class="cl-meta">lg</span><a class="btn btn-primary btn-lg" href="#">Написать в WhatsApp</a></div>
+          </div>
+          <div class="cl-canvas on-bg">
+            <div class="cl-item"><span class="cl-meta">Default</span><a class="btn btn-primary" href="#">Отправить</a></div>
+            <div class="cl-item"><span class="cl-meta">Hover</span><a class="btn btn-primary is-hover" href="#">Отправить</a></div>
+            <div class="cl-item"><span class="cl-meta">Focus</span><a class="btn btn-primary is-focused" href="#">Отправить</a></div>
+            <div class="cl-item"><span class="cl-meta">Active</span><a class="btn btn-primary is-active" href="#">Отправить</a></div>
+            <div class="cl-item"><span class="cl-meta">Disabled</span><a class="btn btn-primary is-disabled" href="#">Отправить</a></div>
+            <div class="cl-item"><span class="cl-meta">Loading</span><a class="btn btn-primary" href="#" style="width:140px"><span class="spin"></span></a></div>
+            <div class="cl-item"><span class="cl-meta">Secondary hover</span><a class="btn btn-secondary is-hover" href="#">Позвонить</a></div>
+          </div>
+          <table class="cl-spec">
+            <tr><th>Property</th><th>Value</th></tr>
+            <tr><td>Height</td><td>36 sm · 48 md · 56 lg</td></tr>
+            <tr><td>Primary</td><td><code>var(--accent)</code> fill, <code>var(--on-accent)</code> text, hover <code>var(--accent-hover)</code></td></tr>
+            <tr><td>Secondary</td><td><code>1.5px solid var(--text1)</code>, hover inverts</td></tr>
+            <tr><td>Radius</td><td><code>var(--radius-control)</code> 4px</td></tr>
+            <tr><td>Focus</td><td><code>outline: 2px solid var(--text1); outline-offset: 2px</code></td></tr>
+          </table>
+        </div>
+
+        <div class="cl-component-group" id="icon-button">
+          <h3>Icon Button</h3>
+          <p class="cl-desc">Квадрат 48 или 36, иконка 20.</p>
+          <div class="cl-canvas on-bg">
+            <div class="cl-item"><span class="cl-meta">Primary</span><button class="icon-button btn-primary" aria-label="WhatsApp"><i class="icon icon-message-circle"></i></button></div>
+            <div class="cl-item"><span class="cl-meta">Secondary</span><button class="icon-button btn-secondary" aria-label="Позвонить"><i class="icon icon-phone"></i></button></div>
+            <div class="cl-item"><span class="cl-meta">Ghost</span><button class="icon-button btn-ghost" aria-label="Меню"><i class="icon icon-menu"></i></button></div>
+            <div class="cl-item"><span class="cl-meta">Ghost hover</span><button class="icon-button btn-ghost is-hover" aria-label="Меню"><i class="icon icon-menu"></i></button></div>
+            <div class="cl-item"><span class="cl-meta">Small</span><button class="icon-button small btn-secondary" aria-label="Закрыть"><i class="icon icon-x"></i></button></div>
+            <div class="cl-item"><span class="cl-meta">Disabled</span><button class="icon-button btn-primary is-disabled" aria-label="Отправить"><i class="icon icon-send"></i></button></div>
+          </div>
+          <table class="cl-spec"><tr><th>Property</th><th>Value</th></tr><tr><td>Size</td><td>48 / 36, icon 20 / 16</td></tr><tr><td>Label</td><td>Always <code>aria-label</code> in Russian</td></tr></table>
+        </div>
+
+        <div class="cl-component-group" id="toggle-button">
+          <h3>Toggle Button</h3>
+          <p class="cl-desc">Включено: графит, не жёлтый.</p>
+          <div class="cl-canvas on-bg">
+            <div class="cl-item"><span class="cl-meta">Off</span><button class="toggle-btn"><i class="icon icon-bath"></i>Санузел</button></div>
+            <div class="cl-item"><span class="cl-meta">On</span><button class="toggle-btn is-on"><i class="icon icon-bath"></i>Санузел</button></div>
+            <div class="cl-item"><span class="cl-meta">Disabled</span><button class="toggle-btn tag is-disabled"><i class="icon icon-sofa"></i>Мебель</button></div>
+          </div>
+          <table class="cl-spec"><tr><th>State</th><th>Value</th></tr><tr><td>Off</td><td><code>1.5px solid var(--border-visible)</code></td></tr><tr><td>On</td><td><code>var(--text1)</code> fill, <code>var(--inverse-text)</code></td></tr></table>
+        </div>
+
+        <div class="cl-component-group" id="segmented">
+          <h3>Segmented Control</h3>
+          <p class="cl-desc">Выбор типа ремонта.</p>
+          <div class="cl-canvas">
+            <div class="segmented"><button class="seg">Черновой</button><button class="seg">Чистовой</button><button class="seg is-active">Под ключ</button><button class="seg is-disabled">Дизайн</button></div>
+          </div>
+          <table class="cl-spec"><tr><th>Part</th><th>Value</th></tr><tr><td>Container</td><td><code>var(--background)</code>, padding 4, radius 4</td></tr><tr><td>Active</td><td><code>var(--surface1)</code> + <code>1px var(--border-visible)</code></td></tr></table>
+        </div>
+
+        <div class="cl-component-group" id="dropdown">
+          <h3>Dropdown Menu</h3>
+          <p class="cl-desc">Парит, поэтому с тенью level 2.</p>
+          <div class="cl-canvas">
+            <div class="menu">
+              <div class="menu-item"><i class="icon icon-message-circle"></i>Написать в WhatsApp</div>
+              <div class="menu-item is-hover"><i class="icon icon-phone"></i>Позвонить</div>
+              <div class="menu-item"><i class="icon icon-file-text"></i>Скачать смету<i class="icon icon-check trail"></i></div>
+              <div class="menu-sep"></div>
+              <div class="menu-item is-disabled"><i class="icon icon-calendar"></i>Записаться онлайн</div>
+            </div>
+          </div>
+          <table class="cl-spec"><tr><th>Property</th><th>Value</th></tr><tr><td>Item</td><td>40px, radius 4, hover <code>var(--surface1)</code></td></tr><tr><td>Shadow</td><td><code>var(--shadow-2)</code></td></tr></table>
+        </div>
+      </section>
+
+      <!-- INPUTS -->
+      <section class="cl-panel" data-panel="inputs">
+        <h1>Inputs</h1>
+        <p class="cl-intro">Белое поле на штукатурке, 16px текст, чтобы iOS не зумил.</p>
+
+        <div class="cl-component-group" id="text-input">
+          <h3>Text Input</h3>
+          <p class="cl-desc">Главное поле сайта это телефон.</p>
+          <div class="cl-canvas">
+            <div class="field"><label>Default</label><div class="input"><span class="ph">Ваше имя</span></div></div>
+            <div class="field is-hover"><label>Hover</label><div class="input"><span class="ph">Ваше имя</span></div></div>
+            <div class="field is-focused"><label>Focus</label><div class="input">Айгерим</div></div>
+            <div class="field"><label>Phone, filled</label><div class="input"><span class="pre">+7</span>(701) 555-12-34</div></div>
+            <div class="field"><label>With icon</label><div class="input"><i class="icon icon-search"></i><span class="ph">Найти работу</span><i class="icon icon-x trail"></i></div></div>
+            <div class="field is-error"><label>Error</label><div class="input"><span class="pre">+7</span>(701) 555-12</div><div class="help"><i class="icon icon-circle-alert"></i>Не хватает двух цифр</div></div>
+            <div class="field is-success"><label>Success</label><div class="input"><span class="pre">+7</span>(701) 555-12-34</div><div class="help"><i class="icon icon-circle-check"></i>Номер принят</div></div>
+            <div class="field is-disabled"><label>Disabled</label><div class="input">Алматы</div></div>
+            <div class="field is-readonly"><label>Readonly</label><div class="input">64 м²</div></div>
+          </div>
+          <table class="cl-spec"><tr><th>Property</th><th>Value</th></tr><tr><td>Box</td><td>48px, <code>#FFFFFF</code>, <code>1.5px solid var(--border-visible)</code>, radius 4</td></tr><tr><td>Focus</td><td>border <code>var(--text1)</code>, ring <code>var(--accent-subtle)</code> + brand.200</td></tr><tr><td>Error text</td><td><code>var(--error-ink)</code> #6E1F17</td></tr></table>
+        </div>
+
+        <div class="cl-component-group" id="textarea">
+          <h3>Textarea</h3>
+          <p class="cl-desc">Описание задачи.</p>
+          <div class="cl-canvas">
+            <div class="field"><label>Default</label><div class="input textarea"><span class="ph">Что нужно сделать?</span><span class="counter">0 / 500</span></div></div>
+            <div class="field is-focused"><label>Focus</label><div class="input textarea">Ремонт ванной 4 м², плитка уже куплена<span class="counter">38 / 500</span></div></div>
+            <div class="field is-error"><label>Error</label><div class="input textarea"><span class="ph">Что нужно сделать?</span></div><div class="help"><i class="icon icon-circle-alert"></i>Опишите задачу хотя бы парой слов</div></div>
+            <div class="field is-disabled"><label>Disabled</label><div class="input textarea">Заявка отправлена</div></div>
+          </div>
+          <table class="cl-spec"><tr><th>Property</th><th>Value</th></tr><tr><td>Min height</td><td>120px, padding 12 14</td></tr></table>
+        </div>
+
+        <div class="cl-component-group" id="select">
+          <h3>Select</h3>
+          <p class="cl-desc">Тип объекта.</p>
+          <div class="cl-canvas">
+            <div class="field"><label>Default</label><div class="input">Квартира<i class="icon icon-chevron-down trail"></i></div></div>
+            <div class="field"><label>Open</label><div class="input is-open">Квартира<i class="icon icon-chevron-down trail"></i></div>
+              <div class="menu combo-list"><div class="menu-item is-hover">Квартира<i class="icon icon-check trail"></i></div><div class="menu-item">Частный дом</div><div class="menu-item">Коттедж</div><div class="menu-item">Коммерческое помещение</div></div></div>
+            <div class="field is-error"><label>Error</label><div class="input"><span class="ph">Выберите</span><i class="icon icon-chevron-down trail"></i></div><div class="help"><i class="icon icon-circle-alert"></i>Выберите тип объекта</div></div>
+            <div class="field is-disabled"><label>Disabled</label><div class="input">Квартира<i class="icon icon-chevron-down trail"></i></div></div>
+          </div>
+          <table class="cl-spec"><tr><th>Property</th><th>Value</th></tr><tr><td>Trigger</td><td>Same as input, chevron 18 <code>var(--text2)</code></td></tr><tr><td>Open</td><td>border <code>var(--text1)</code>, chevron rotated</td></tr></table>
+        </div>
+
+        <div class="cl-component-group" id="checkbox">
+          <h3>Checkbox</h3>
+          <p class="cl-desc">Отмечено графитом.</p>
+          <div class="cl-canvas">
+            <div class="cl-item"><span class="cl-meta">States</span>
+              <div class="cb-row"><span class="cb"></span>Демонтаж</div>
+              <div class="cb-row"><span class="cb is-checked"></span>Наливной пол</div>
+              <div class="cb-row"><span class="cb is-indeterminate"></span>Полы (2 из 4)</div>
+              <div class="cb-row"><span class="cb is-hover"></span>Плинтус (hover)</div>
+              <div class="cb-row"><span class="cb is-checked is-focused"></span>Стяжка (focus)</div>
+              <div class="cb-row is-disabled"><span class="cb"></span>Кровля (недоступно)</div>
+            </div>
+          </div>
+          <table class="cl-spec"><tr><th>Property</th><th>Value</th></tr><tr><td>Box</td><td>20px, radius 4, border 1.5 <code>var(--border-visible)</code></td></tr><tr><td>Checked</td><td><code>var(--text1)</code> fill, CSS checkmark</td></tr></table>
+        </div>
+
+        <div class="cl-component-group" id="radio">
+          <h3>Radio Group</h3>
+          <p class="cl-desc">Список и карточки.</p>
+          <div class="cl-canvas">
+            <div class="cl-item"><span class="cl-meta">List</span>
+              <div class="cb-row"><span class="radio"></span>Новостройка</div>
+              <div class="cb-row"><span class="radio is-checked"></span>Вторичка</div>
+              <div class="cb-row"><span class="radio is-hover"></span>Дом (hover)</div>
+              <div class="cb-row is-disabled"><span class="radio"></span>Офис</div>
+            </div>
+            <div class="radio-card is-checked"><span class="radio is-checked"></span><div><b>Под ключ</b><span>от черновой до уборки</span></div></div>
+            <div class="radio-card"><span class="radio"></span><div><b>Отдельные работы</b><span>полы, стены, ГКЛ</span></div></div>
+          </div>
+          <table class="cl-spec"><tr><th>Property</th><th>Value</th></tr><tr><td>Selected</td><td>6px <code>var(--text1)</code> ring</td></tr><tr><td>Card selected</td><td>border <code>var(--text1)</code>, <code>var(--surface1)</code></td></tr></table>
+        </div>
+
+        <div class="cl-component-group" id="switch">
+          <h3>Switch</h3>
+          <p class="cl-desc">Без жёлтого: жёлтый занят под CTA.</p>
+          <div class="cl-canvas">
+            <div class="cb-row"><span class="switch"></span>Off</div>
+            <div class="cb-row"><span class="switch is-on"></span>On: с материалами</div>
+            <div class="cb-row"><span class="switch is-hover"></span>Hover</div>
+            <div class="cb-row is-disabled"><span class="switch is-disabled"></span>Disabled</div>
+          </div>
+          <table class="cl-spec"><tr><th>Property</th><th>Value</th></tr><tr><td>Track</td><td>44 x 24, off <code>var(--surface3)</code>, on <code>var(--text1)</code></td></tr></table>
+        </div>
+
+        <div class="cl-component-group" id="slider">
+          <h3>Slider</h3>
+          <p class="cl-desc">Площадь в калькуляторе.</p>
+          <div class="cl-canvas col">
+            <div class="cl-item"><span class="cl-meta">Default · <span class="slider-val">64 м²</span></span><div class="slider"><span class="track"></span><span class="fill" style="left:0; width:34%"></span><span class="thumb" style="left:34%"></span></div></div>
+            <div class="cl-item"><span class="cl-meta">Active</span><div class="slider"><span class="track"></span><span class="fill" style="left:0; width:58%"></span><span class="thumb is-active" style="left:58%"></span></div></div>
+            <div class="cl-item"><span class="cl-meta">Range · бюджет</span><div class="slider"><span class="track"></span><span class="fill" style="left:20%; width:45%"></span><span class="thumb" style="left:20%"></span><span class="thumb" style="left:65%"></span></div></div>
+            <div class="cl-item"><span class="cl-meta">Disabled</span><div class="slider is-disabled"><span class="track"></span><span class="fill" style="left:0; width:40%"></span><span class="thumb" style="left:40%"></span></div></div>
+          </div>
+          <table class="cl-spec"><tr><th>Part</th><th>Value</th></tr><tr><td>Track / fill</td><td>4px <code>var(--surface3)</code> / <code>var(--text1)</code></td></tr><tr><td>Thumb</td><td>20px white, 2px <code>var(--text1)</code>, active ring <code>var(--accent-subtle)</code></td></tr></table>
+        </div>
+
+        <div class="cl-component-group" id="date">
+          <h3>Date Picker</h3>
+          <p class="cl-desc">Дата замера.</p>
+          <div class="cl-canvas">
+            <div class="cal">
+              <div class="cal-head"><i class="icon icon-chevron-left"></i>Декабрь 2026<i class="icon icon-chevron-right"></i></div>
+              <div class="cal-grid">
+                <span class="dow">пн</span><span class="dow">вт</span><span class="dow">ср</span><span class="dow">чт</span><span class="dow">пт</span><span class="dow">сб</span><span class="dow">вс</span>
+                <span class="day is-muted">30</span><span class="day">1</span><span class="day">2</span><span class="day">3</span><span class="day">4</span><span class="day">5</span><span class="day">6</span>
+                <span class="day">7</span><span class="day">8</span><span class="day">9</span><span class="day is-today">10</span><span class="day is-selected">11</span><span class="day is-range">12</span><span class="day is-range">13</span>
+                <span class="day is-selected">14</span><span class="day">15</span><span class="day">16</span><span class="day">17</span><span class="day">18</span><span class="day">19</span><span class="day">20</span>
+              </div>
+            </div>
+          </div>
+          <table class="cl-spec"><tr><th>State</th><th>Value</th></tr><tr><td>Today</td><td>inset 1.5px <code>var(--text1)</code></td></tr><tr><td>Selected / range</td><td><code>var(--text1)</code> / <code>var(--surface2)</code></td></tr></table>
+        </div>
+
+        <div class="cl-component-group" id="combobox">
+          <h3>Combobox</h3>
+          <p class="cl-desc">Поиск по прайсу.</p>
+          <div class="cl-canvas">
+            <div class="field is-focused"><label>Filtering</label><div class="input"><i class="icon icon-search"></i>плин<span class="trail"></span></div>
+              <div class="menu combo-list"><div class="menu-item is-hover">Плинтус МДФ</div><div class="menu-item">Плинтус из полиуретана</div><div class="menu-item">Плинтус пластиковый</div></div></div>
+            <div class="field"><label>Empty</label><div class="input"><i class="icon icon-search"></i>мозаика</div>
+              <div class="menu combo-list"><div class="menu-item is-disabled">Ничего не нашли. Спросите в WhatsApp</div></div></div>
+          </div>
+          <table class="cl-spec"><tr><th>Property</th><th>Value</th></tr><tr><td>List</td><td>Dropdown menu, 4px gap below input</td></tr></table>
+        </div>
+
+        <div class="cl-component-group" id="stepper">
+          <h3>Stepper</h3>
+          <p class="cl-desc">Количество в смете.</p>
+          <div class="cl-canvas">
+            <div class="stepper"><button aria-label="Меньше"><i class="icon icon-minus"></i></button><span>64<small>м²</small></span><button aria-label="Больше"><i class="icon icon-plus"></i></button></div>
+            <div class="stepper"><button aria-label="Меньше"><i class="icon icon-minus"></i></button><span>4<small>шт</small></span><button class="is-hover" aria-label="Больше"><i class="icon icon-plus"></i></button></div>
+          </div>
+          <table class="cl-spec"><tr><th>Property</th><th>Value</th></tr><tr><td>Box</td><td>40px, <code>1.5px var(--border-visible)</code>, value Roboto Condensed 600</td></tr></table>
+        </div>
+      </section>
+
+      <!-- DATA DISPLAY -->
+      <section class="cl-panel" data-panel="data">
+        <h1>Data Display</h1>
+        <p class="cl-intro">Фото доказывает, прайс объясняет.</p>
+
+        <div class="cl-component-group" id="card">
+          <h3>Card</h3>
+          <p class="cl-desc">Без тени. Featured: жёлтая лента снизу.</p>
+          <div class="cl-canvas on-bg">
+            <div class="card"><h4>Наливной пол</h4><p>Демпферная лента, грунт в 2 слоя, перепад до 2 мм.</p><div class="card-meta">от 1 500 тг/м²</div></div>
+            <div class="card is-hover"><h4>Hover</h4><p>Фон уходит в surface2.</p></div>
+            <div class="card is-selected"><h4>Selected</h4><p>Рамка графитом.</p></div>
+            <div class="card featured"><h4>Под ключ</h4><p>Цена после замера.</p><span class="tape"></span></div>
+            <div class="card card-img"><img src="assets/kitchen.jpg" alt="Кухня"><div class="card-body"><h4>Кухня</h4><p>Графитовые фасады, дерево.</p></div></div>
+          </div>
+          <table class="cl-spec"><tr><th>Property</th><th>Value</th></tr><tr><td>Base</td><td><code>var(--surface1)</code>, <code>1px var(--border)</code>, radius 8, padding 24</td></tr><tr><td>Tape</td><td>6px <code>var(--accent)</code>, once per page</td></tr></table>
+        </div>
+
+        <div class="cl-component-group" id="photo">
+          <h3>Photo Tile</h3>
+          <p class="cl-desc">Только свои фото. Нет фото: честная заглушка.</p>
+          <div class="cl-canvas on-bg">
+            <div class="photo-tile"><img src="assets/herringbone-floor.jpg" alt="Ёлочка"><div class="photo-cap"><b>Полы</b>Кварцвинил ёлочкой</div></div>
+            <div class="photo-tile"><img src="assets/plaid-study.jpg" alt="Кабинет"><div class="photo-cap"><b>Стены</b>Обои в клетку</div><span class="tape"></span></div>
+            <div class="photo-tile photo-placeholder">Здесь будет фото готового санузла с объекта на Абая</div>
+          </div>
+          <table class="cl-spec"><tr><th>Property</th><th>Value</th></tr><tr><td>Aspect</td><td>4:5 feed, 9:16 stories</td></tr><tr><td>Caption</td><td>label + caption on <code>rgba(31,28,23,.6)</code> gradient</td></tr></table>
+        </div>
+
+        <div class="cl-component-group" id="price">
+          <h3>Price Row</h3>
+          <p class="cl-desc">Как в прайсе из сторис, только читаемо.</p>
+          <div class="cl-canvas col on-bg">
+            <div class="price-list">
+              <div class="eyebrow">Монтаж обоев</div>
+              <div class="price-row"><span>Бесшовные обои</span><span class="leader"></span><span class="from">от</span><span class="num">1&#8239;000</span><span class="unit">тг/м²</span></div>
+              <div class="price-row"><span>Монтаж фрески</span><span class="leader"></span><span class="from">от</span><span class="num">6&#8239;000</span><span class="unit">тг/м²</span></div>
+              <div class="price-row"><span>Установка дверей</span><span class="leader"></span><span class="from">от</span><span class="num">18&#8239;000</span><span class="unit">тг</span></div>
+              <div class="price-row"><span>Монтаж стен из газоблока</span><span class="leader"></span><span class="neg">договорная</span></div>
+            </div>
+          </div>
+          <table class="cl-spec"><tr><th>Part</th><th>Value</th></tr><tr><td>Number</td><td>Roboto Condensed 600 18, tabular-nums, U+202F separator</td></tr><tr><td>Leader</td><td><code>1px dotted var(--border-visible)</code></td></tr></table>
+        </div>
+
+        <div class="cl-component-group" id="avatar">
+          <h3>Avatar</h3>
+          <p class="cl-desc">Логотип как аватар компании, инициалы для людей.</p>
+          <div class="cl-canvas">
+            <div class="cl-item"><span class="cl-meta">Logo sm / md / lg</span><div class="av-group"><span class="avatar av-sm"><img src="assets/logo-avatar.jpg" alt=""></span></div><span class="avatar av-md"><img src="assets/logo-avatar.jpg" alt=""></span><span class="avatar av-lg"><img src="assets/logo-avatar.jpg" alt=""></span></div>
+            <div class="cl-item"><span class="cl-meta">Initials</span><span class="avatar av-lg">ЭА</span></div>
+            <div class="cl-item"><span class="cl-meta">Icon</span><span class="avatar av-lg"><i class="icon icon-user"></i></span></div>
+            <div class="cl-item"><span class="cl-meta">Group · бригада</span><div class="av-group"><span class="avatar av-md">ЭА</span><span class="avatar av-md">ДА</span><span class="avatar av-md">РК</span><span class="avatar av-md">+3</span></div></div>
+          </div>
+          <table class="cl-spec"><tr><th>Property</th><th>Value</th></tr><tr><td>Sizes</td><td>32 / 40 / 56, circle, 2px <code>var(--background)</code> ring in groups</td></tr></table>
+        </div>
+
+        <div class="cl-component-group" id="badge">
+          <h3>Badge</h3>
+          <p class="cl-desc">Одна метка, один цвет, везде.</p>
+          <div class="cl-canvas">
+            <span class="badge b-success">Готово</span><span class="badge b-progress">В работе</span><span class="badge b-warning">Ждёт решения</span><span class="badge b-error">Проблема</span><span class="badge b-neutral">Запланировано</span>
+          </div>
+          <table class="cl-spec"><tr><th>Label</th><th>Variant</th></tr><tr><td>Готово</td><td><code>--success-bg</code> / #134D2B</td></tr><tr><td>В работе</td><td><code>--accent-subtle</code> / #5C3D00</td></tr><tr><td>Ждёт решения</td><td><code>--warning-bg</code> / #6B3208</td></tr><tr><td>Проблема</td><td><code>--error-bg</code> / #6E1F17</td></tr></table>
+        </div>
+
+        <div class="cl-component-group" id="tag">
+          <h3>Tag</h3>
+          <p class="cl-desc">Услуги и фильтры работ.</p>
+          <div class="cl-canvas on-bg">
+            <span class="tag">Наливной пол</span><span class="tag is-selected"><i class="icon icon-check"></i>Под ключ</span><span class="tag is-hover">Фрески (hover)</span><span class="tag">Кварцвинил<i class="icon icon-x"></i></span><span class="tag is-disabled">Кровля</span>
+          </div>
+          <table class="cl-spec"><tr><th>Property</th><th>Value</th></tr><tr><td>Base</td><td>32px, pill, <code>1px var(--border-visible)</code>, Golos 500 13</td></tr><tr><td>Selected</td><td><code>var(--accent)</code> + <code>var(--on-accent)</code></td></tr></table>
+        </div>
+
+        <div class="cl-component-group" id="table">
+          <h3>Data Table</h3>
+          <p class="cl-desc">Смета по позициям.</p>
+          <div class="cl-canvas on-bg">
+            <table class="table">
+              <thead><tr><th><span class="cb is-indeterminate" style="display:inline-block; vertical-align:middle"></span></th><th class="sorted">Работа <i class="icon icon-chevron-down"></i></th><th>Объём</th><th>Статус</th><th style="text-align:right">Сумма, тг</th></tr></thead>
+              <tbody>
+                <tr><td><span class="cb is-checked" style="display:inline-block"></span></td><td>Демонтаж</td><td>64 м²</td><td><span class="badge b-success">Готово</span></td><td class="r">договор.</td></tr>
+                <tr><td><span class="cb is-checked" style="display:inline-block"></span></td><td>Штукатурка гипсовая</td><td>180 м²</td><td><span class="badge b-success">Готово</span></td><td class="r">360 000</td></tr>
+                <tr class="is-selected"><td><span class="cb is-checked" style="display:inline-block"></span></td><td>Наливной пол</td><td>64 м²</td><td><span class="badge b-progress">В работе</span></td><td class="r">96 000</td></tr>
+                <tr class="is-hover"><td><span class="cb" style="display:inline-block"></span></td><td>Кварцвинил на клей</td><td>48 м²</td><td><span class="badge b-neutral">Запланировано</span></td><td class="r">240 000</td></tr>
+                <tr><td><span class="cb" style="display:inline-block"></span></td><td>Электрика</td><td>2 комн.</td><td><span class="badge b-warning">Ждёт решения</span></td><td class="r">договор.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <table class="cl-spec"><tr><th>Part</th><th>Value</th></tr><tr><td>Header</td><td>40px, label style, <code>var(--surface1)</code></td></tr><tr><td>Row</td><td>52px, hover <code>var(--surface1)</code>, selected <code>var(--surface2)</code></td></tr></table>
+        </div>
+
+        <div class="cl-component-group" id="skeleton">
+          <h3>Skeleton</h3>
+          <p class="cl-desc">Пока грузятся фото и прайс.</p>
+          <div class="cl-canvas">
+            <div class="skel-card"><div class="skel" style="height:200px; border-radius:var(--radius-component)"></div><div class="skel" style="height:14px; width:70%"></div><div class="skel" style="height:14px; width:45%"></div></div>
+            <div class="skel-card"><div class="skel" style="height:40px; width:40px; border-radius:50%"></div><div class="skel" style="height:14px"></div><div class="skel" style="height:14px; width:80%"></div><div class="skel" style="height:14px; width:60%"></div></div>
+          </div>
+          <table class="cl-spec"><tr><th>Property</th><th>Value</th></tr><tr><td>Fill</td><td><code>var(--surface2)</code> to <code>var(--surface1)</code>, 1.2s linear</td></tr></table>
+        </div>
+
+        <div class="cl-component-group" id="stages">
+          <h3>Stage List</h3>
+          <p class="cl-desc">Этапы объекта, как в постах про наливной пол.</p>
+          <div class="cl-canvas on-bg">
+            <ol class="stage-list">
+              <li class="is-done"><span class="mark"><i class="icon icon-check"></i></span><span><span class="stage-name">Демпферная лента</span><span class="stage-date">1 ноября</span></span></li>
+              <li class="is-done"><span class="mark"><i class="icon icon-check"></i></span><span><span class="stage-name">Грунт в 2 слоя</span><span class="stage-date">2 ноября</span></span></li>
+              <li class="is-now"><span class="mark">3</span><span><span class="stage-name">Заливка наливного пола</span><span class="stage-date">3 ноября, сегодня</span></span></li>
+              <li><span class="mark">4</span><span><span class="stage-name">Кварцвинил ёлочкой</span><span class="stage-date">после высыхания</span></span></li>
+            </ol>
+          </div>
+          <table class="cl-spec"><tr><th>State</th><th>Marker</th></tr><tr><td>Done</td><td><code>var(--text1)</code> + check</td></tr><tr><td>Current</td><td><code>var(--accent)</code> + number</td></tr><tr><td>Upcoming</td><td>1.5px <code>var(--border-visible)</code></td></tr></table>
+        </div>
+      </section>
+
+      <!-- NAVIGATION -->
+      <section class="cl-panel" data-panel="navigation">
+        <h1>Navigation</h1>
+        <p class="cl-intro">До WhatsApp не больше одного скролла.</p>
+
+        <div class="cl-component-group" id="tabs">
+          <h3>Tabs</h3>
+          <p class="cl-desc">Жёлтая черта под активной вкладкой.</p>
+          <div class="cl-canvas col on-bg">
+            <div class="tabs"><button class="tab is-active">Полы</button><button class="tab is-hover">Стены</button><button class="tab">Потолки</button><button class="tab is-disabled">Кровля</button></div>
+          </div>
+          <table class="cl-spec"><tr><th>State</th><th>Value</th></tr><tr><td>Active</td><td><code>var(--text1)</code>, 3px <code>var(--accent)</code> underline</td></tr><tr><td>Inactive</td><td><code>var(--text2)</code></td></tr></table>
+        </div>
+
+        <div class="cl-component-group" id="breadcrumb">
+          <h3>Breadcrumb</h3>
+          <p class="cl-desc">Для страниц услуг.</p>
+          <div class="cl-canvas on-bg">
+            <nav class="crumbs"><a href="#">Главная</a><i class="icon icon-chevron-right"></i><a class="is-hover" href="#">Услуги</a><i class="icon icon-chevron-right"></i><span class="current">Наливной пол</span></nav>
+          </div>
+          <table class="cl-spec"><tr><th>Part</th><th>Value</th></tr><tr><td>Separator</td><td>chevron-right 14 <code>var(--text4)</code></td></tr></table>
+        </div>
+
+        <div class="cl-component-group" id="pagination">
+          <h3>Pagination</h3>
+          <p class="cl-desc">Галерея работ.</p>
+          <div class="cl-canvas on-bg">
+            <div class="pager"><span class="page-btn is-disabled"><i class="icon icon-chevron-left"></i></span><span class="page-btn is-current">1</span><span class="page-btn is-hover">2</span><span class="page-btn">3</span><span class="page-btn">4</span><span class="page-btn"><i class="icon icon-chevron-right"></i></span></div>
+          </div>
+          <table class="cl-spec"><tr><th>State</th><th>Value</th></tr><tr><td>Current</td><td><code>var(--text1)</code> fill</td></tr><tr><td>Hover</td><td><code>var(--surface2)</code></td></tr></table>
+        </div>
+
+        <div class="cl-component-group" id="navmenu">
+          <h3>Nav Menu</h3>
+          <p class="cl-desc">Шапка сайта и таб-бар приложения.</p>
+          <div class="cl-canvas col">
+            <div class="navbar"><span class="logo"><img src="assets/logo-avatar.jpg" alt="">COOLSTROY</span><a class="nav-link is-active" href="#">Услуги</a><a class="nav-link" href="#">Работы</a><a class="nav-link is-focused" href="#">Прайс</a><a class="btn btn-primary btn-sm" href="#"><i class="icon icon-message-circle"></i>WhatsApp</a></div>
+            <div class="mobile-tabbar"><span class="mt is-active"><i class="icon icon-calculator"></i>Смета</span><span class="mt"><i class="icon icon-image"></i>Работы</span><span class="mt"><i class="icon icon-file-text"></i>Прайс</span><span class="mt"><i class="icon icon-phone"></i>Связь</span></div>
+          </div>
+          <table class="cl-spec"><tr><th>Part</th><th>Value</th></tr><tr><td>Header</td><td>72px desktop / 60px mobile, sticky, bottom <code>1px var(--border)</code></td></tr><tr><td>Active link</td><td>2px <code>var(--accent)</code> underline</td></tr></table>
+        </div>
+
+        <div class="cl-component-group" id="link">
+          <h3>Link</h3>
+          <p class="cl-desc">Текстовая ссылка цвета accent-ink, не жёлтая.</p>
+          <div class="cl-canvas on-bg">
+            <div class="cl-item"><span class="cl-meta">Inline</span><p>Подробнее в <a class="text-link" href="#">прайсе на полы</a>.</p></div>
+            <div class="cl-item"><span class="cl-meta">Hover</span><a class="text-link is-hover" href="#">прайс на полы</a></div>
+            <div class="cl-item"><span class="cl-meta">Visited</span><a class="text-link is-visited" href="#">прайс на полы</a></div>
+            <div class="cl-item"><span class="cl-meta">Standalone</span><a class="cta-link" href="#">Все работы <i class="icon icon-arrow-up-right"></i></a></div>
+          </div>
+          <table class="cl-spec"><tr><th>Variant</th><th>Value</th></tr><tr><td>Inline</td><td><code>var(--accent-ink)</code> #8A5C00, underline 1px</td></tr><tr><td>Standalone</td><td>Roboto Condensed caps, 2px <code>var(--accent)</code> underline</td></tr></table>
+        </div>
+      </section>
+
+      <!-- FEEDBACK -->
+      <section class="cl-panel" data-panel="feedback">
+        <h1>Feedback</h1>
+        <p class="cl-intro">Говорим как есть и что делать дальше.</p>
+
+        <div class="cl-component-group" id="alert">
+          <h3>Alert</h3>
+          <p class="cl-desc">Текст в 900-м шаге статуса.</p>
+          <div class="cl-canvas col on-bg">
+            <div class="alert a-info"><i class="icon icon-info"></i><div><b>Цены «от»</b>Точная стоимость после замера на объекте.</div></div>
+            <div class="alert a-success"><i class="icon icon-circle-check"></i><div><b>Заявка отправлена</b>Напишем в WhatsApp на номер +7 701 555-12-34.</div><button class="x" aria-label="Закрыть"><i class="icon icon-x"></i></button></div>
+            <div class="alert a-warning"><i class="icon icon-triangle-alert"></i><div><b>Электрика: цена договорная</b>Посчитаем после осмотра щитка и трасс.</div></div>
+            <div class="alert a-error"><i class="icon icon-circle-alert"></i><div><b>Не получилось отправить</b>Проверьте номер или напишите нам в WhatsApp.</div></div>
+          </div>
+          <table class="cl-spec"><tr><th>Part</th><th>Value</th></tr><tr><td>Bar</td><td>4px left, status 500</td></tr><tr><td>Bg / text</td><td>status <code>-bg</code> / status 900</td></tr></table>
+        </div>
+
+        <div class="cl-component-group" id="toast">
+          <h3>Toast</h3>
+          <p class="cl-desc">Графитовая плашка, снизу по центру.</p>
+          <div class="cl-canvas col">
+            <div class="toast"><i class="icon icon-circle-check ok"></i>Смета сохранена</div>
+            <div class="toast"><i class="icon icon-triangle-alert warn"></i>Нет фото для этой работы<span class="act">Добавить</span></div>
+            <div class="toast"><i class="icon icon-circle-alert bad"></i>Нет сети<span class="act">Повторить</span></div>
+            <div class="toast"><i class="icon icon-info"></i>Ссылка скопирована</div>
+          </div>
+          <table class="cl-spec"><tr><th>Property</th><th>Value</th></tr><tr><td>Base</td><td><code>var(--inverse-bg)</code>, radius 8, <code>var(--shadow-2)</code></td></tr><tr><td>Action</td><td>Roboto Condensed caps <code>var(--accent)</code> on graphite</td></tr></table>
+        </div>
+
+        <div class="cl-component-group" id="progress">
+          <h3>Progress</h3>
+          <p class="cl-desc">Готовность объекта: сделанное графитом, текущий этап жёлтым.</p>
+          <div class="cl-canvas">
+            <div class="progress"><div class="progress-top"><span>Готовность</span><b>64 %</b></div><div class="bar"><i class="done" style="width:56%"></i><i class="now" style="width:8%"></i></div></div>
+            <div class="progress"><div class="progress-top"><span>Загружаем фото</span></div><div class="bar indet"><i class="done"></i></div></div>
+            <svg class="ring" viewBox="0 0 72 72"><circle class="rt" cx="36" cy="36" r="30"/><circle class="rf" cx="36" cy="36" r="30"/></svg>
+          </div>
+          <table class="cl-spec"><tr><th>Part</th><th>Value</th></tr><tr><td>Bar</td><td>8px, pill, track <code>var(--surface3)</code></td></tr><tr><td>Ring</td><td>6px stroke, <code>stroke-linecap: round</code></td></tr></table>
+        </div>
+
+        <div class="cl-component-group" id="spinner">
+          <h3>Spinner</h3>
+          <p class="cl-desc">Линейно, 700ms.</p>
+          <div class="cl-canvas"><span class="spinner sp-sm"></span><span class="spinner sp-md"></span><span class="spinner sp-lg"></span></div>
+          <table class="cl-spec"><tr><th>Sizes</th><th>Value</th></tr><tr><td>18 / 24 / 32</td><td>2px, track <code>var(--surface3)</code>, arc <code>var(--text1)</code></td></tr></table>
+        </div>
+
+        <div class="cl-component-group" id="empty">
+          <h3>Empty State</h3>
+          <p class="cl-desc">Коротко и с действием.</p>
+          <div class="cl-canvas on-bg">
+            <div class="empty"><i class="icon icon-clipboard-list"></i><h4>Смета пока пустая</h4><p>Отметьте работы из прайса или пришлите фото объекта, посчитаем сами.</p><a class="btn btn-secondary btn-sm" href="#">Открыть прайс</a></div>
+          </div>
+          <table class="cl-spec"><tr><th>Part</th><th>Value</th></tr><tr><td>Icon</td><td>48 <code>var(--text3)</code></td></tr><tr><td>Action</td><td>Secondary button (yellow stays for the main CTA)</td></tr></table>
+        </div>
+      </section>
+
+      <!-- OVERLAYS -->
+      <section class="cl-panel" data-panel="overlays">
+        <h1>Overlays</h1>
+        <p class="cl-intro">Всё, что парит, получает тень. Остальное плоское.</p>
+
+        <div class="cl-component-group" id="modal">
+          <h3>Modal</h3>
+          <p class="cl-desc">Подтверждение действия.</p>
+          <div class="cl-canvas">
+            <div class="backdrop"><div class="modal"><h4>Удалить работу?</h4><p>«Потолок ГКЛ» уберём из сметы. Итог пересчитается.</p><div class="modal-actions"><a class="btn btn-ghost" href="#">Отмена</a><a class="btn btn-destructive" href="#">Удалить</a></div></div></div>
+          </div>
+          <table class="cl-spec"><tr><th>Property</th><th>Value</th></tr><tr><td>Box</td><td>max 480, radius 8, padding 32, <code>var(--shadow-3)</code></td></tr><tr><td>Backdrop</td><td><code>rgba(31,28,23,.5)</code></td></tr></table>
+        </div>
+
+        <div class="cl-component-group" id="sheet">
+          <h3>Bottom Sheet</h3>
+          <p class="cl-desc">Только мобайл: отправка сметы.</p>
+          <div class="cl-canvas">
+            <div class="sheet-demo"><div class="grabber"></div><h4>Как с вами связаться?</h4><a class="btn btn-primary" href="#"><i class="icon icon-message-circle"></i>WhatsApp</a><a class="btn btn-secondary" href="#"><i class="icon icon-phone"></i>Позвонить</a></div>
+          </div>
+          <table class="cl-spec"><tr><th>Property</th><th>Value</th></tr><tr><td>Box</td><td>top radius 8, grabber 36x4 <code>var(--surface3)</code></td></tr></table>
+        </div>
+
+        <div class="cl-component-group" id="popover">
+          <h3>Popover</h3>
+          <p class="cl-desc">Пояснение к пункту сметы.</p>
+          <div class="cl-canvas">
+            <div class="popover"><b>Парящий потолок</b><p>Углы и скрытые трековые системы считаются отдельно.</p></div>
+          </div>
+          <table class="cl-spec"><tr><th>Property</th><th>Value</th></tr><tr><td>Box</td><td>260, radius 8, <code>var(--shadow-2)</code>, arrow</td></tr></table>
+        </div>
+
+        <div class="cl-component-group" id="tooltip">
+          <h3>Tooltip</h3>
+          <p class="cl-desc">Графит, без стрелки.</p>
+          <div class="cl-canvas">
+            <div class="tip-wrap"><span class="tooltip">Цена за м² без материалов</span><button class="icon-button small btn-secondary" aria-label="Подсказка"><i class="icon icon-info"></i></button></div>
+            <div class="tip-wrap"><button class="icon-button small btn-secondary" aria-label="Подсказка"><i class="icon icon-phone"></i></button><span class="tooltip">+7 771 981 00 51</span></div>
+          </div>
+          <table class="cl-spec"><tr><th>Property</th><th>Value</th></tr><tr><td>Box</td><td><code>var(--inverse-bg)</code>, caption, padding 6 10, radius 4</td></tr></table>
+        </div>
+
+        <div class="cl-component-group" id="accordion">
+          <h3>Accordion</h3>
+          <p class="cl-desc">FAQ на лендинге.</p>
+          <div class="cl-canvas on-bg">
+            <div class="acc">
+              <div class="acc-item is-open"><button class="acc-trigger">Вы работаете по договору?<i class="icon icon-plus"></i></button><div class="acc-body">Да. Работаем официально как ИП, на каждый объект заключаем договор и даём гарантию на работы.</div></div>
+              <div class="acc-item is-hover"><button class="acc-trigger">Материалы входят в цену?<i class="icon icon-plus"></i></button></div>
+              <div class="acc-item"><button class="acc-trigger">Где вы работаете?<i class="icon icon-plus"></i></button></div>
+              <div class="acc-item is-disabled"><button class="acc-trigger">Рассрочка<i class="icon icon-plus"></i></button></div>
+            </div>
+          </div>
+          <table class="cl-spec"><tr><th>Part</th><th>Value</th></tr><tr><td>Trigger</td><td>64px min, subheading, plus rotates 45deg</td></tr><tr><td>Body</td><td>body <code>var(--text2)</code>, max 64ch</td></tr></table>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<script>
+const cats = document.querySelectorAll('.cl-cat');
+const subs = document.querySelectorAll('.cl-sub');
+const panels = document.querySelectorAll('.cl-panel');
+function show(tab) {
+  cats.forEach(c => c.classList.toggle('active', c.dataset.tab === tab));
+  subs.forEach(s => s.classList.toggle('open', s.dataset.for === tab));
+  panels.forEach(p => p.classList.toggle('active', p.dataset.panel === tab));
+}
+cats.forEach(c => c.addEventListener('click', () => { show(c.dataset.tab); document.getElementById('main').scrollTop = 0; }));
+document.querySelectorAll('.cl-sub a').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault();
+  show(a.closest('.cl-sub').dataset.for);
+  document.querySelector(a.getAttribute('href')).scrollIntoView({ block: 'start' });
+}));
+document.querySelectorAll('.cl-main a').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+</script>
+</body>
+</html>

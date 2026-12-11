@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coolstroy: Landing v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@500;600;700;800&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/lucide-static@0.469.0/font/lucide.css">
+<style>
+:root {
+  color-scheme: light;
+  --background: #FAF8F4;
+  --surface1: #F3EFE8; --surface2: #E7E1D6; --surface3: #D6CEC0;
+  --border: #E7E1D6; --border-visible: #D6CEC0;
+  --text1: #1F1C17; --text2: #6B6458; --text3: #857C6C; --text4: #ADA493;
+  --accent: #FEB101; --accent-hover: #E59F00; --accent-ink: #8A5C00; --on-accent: #1F1C17; --accent-subtle: #FFF8E6;
+  --inverse-bg: #1F1C17; --inverse-raised: #2A2621; --inverse-line: #36322C; --inverse-text: #FAF8F4;
+  --font-display: "Roboto Condensed", "Arial Narrow", Arial, sans-serif;
+  --font-body: "Golos Text", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --space-xs: 4px; --space-sm: 8px; --space-md: 16px; --space-lg: 24px;
+  --space-xl: 32px; --space-2xl: 48px; --space-3xl: 64px; --space-4xl: 96px;
+  --radius-control: 4px; --radius-component: 8px; --radius-panel: 16px; --radius-pill: 999px;
+  --shadow-2: 0 8px 24px rgba(31, 28, 23, 0.12);
+  --ease: cubic-bezier(0.2, 0, 0, 1); --duration-fast: 150ms; --duration-base: 200ms;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--background); color: var(--text1); font: 400 16px/1.55 var(--font-body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img { display: block; max-width: 100%; }
+.shell { max-width: 1360px; margin: 0 auto; padding: 0 var(--space-md); }
+.container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 var(--space-xl); }
+
+/* shared type */
+.eyebrow { display: flex; align-items: center; gap: var(--space-sm); font: 500 13px/1.2 var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text2); margin-bottom: var(--space-md); }
+.eyebrow::before { content: ""; width: 24px; height: 2px; background: var(--accent); flex: none; }
+.eyebrow.center { justify-content: center; }
+.on-dark .eyebrow { color: var(--text4); }
+.h2 { font: 700 clamp(32px, 4vw, 44px)/1.02 var(--font-display); text-transform: uppercase; }
+.lead { font-size: 17px; color: var(--text2); max-width: 54ch; }
+.on-dark .lead { color: var(--text4); }
+.outline { color: transparent; -webkit-text-stroke: 1.5px var(--text1); }
+
+/* arrow-chip button: the yellow pill of the reference, translated to 4px corners + graphite chip */
+.btn { height: 52px; border: none; border-radius: var(--radius-control); display: inline-flex; align-items: center; gap: var(--space-md); padding: 0 6px 0 var(--space-lg); font: 600 15px/1 var(--font-display); letter-spacing: 0.05em; text-transform: uppercase; text-decoration: none; cursor: pointer; white-space: nowrap; transition: background var(--duration-fast) var(--ease); }
+.btn .chip { width: 40px; height: 40px; border-radius: var(--radius-control); display: grid; place-items: center; font-size: 18px; transition: transform var(--duration-base) var(--ease); }
+.btn:hover .chip { transform: translateX(3px); }
+.btn-primary { background: var(--accent); color: var(--on-accent); }
+.btn-primary .chip { background: var(--on-accent); color: var(--accent); }
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-ghost { background: transparent; color: var(--text1); box-shadow: inset 0 0 0 1.5px var(--text1); }
+.btn-ghost .chip { background: var(--text1); color: var(--background); }
+.on-dark .btn-ghost { color: var(--inverse-text); box-shadow: inset 0 0 0 1.5px var(--inverse-text); }
+.on-dark .btn-ghost .chip { background: var(--inverse-text); color: var(--text1); }
+.link { font: 600 15px/1 var(--font-display); letter-spacing: 0.04em; text-transform: uppercase; color: var(--text1); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; border-bottom: 2px solid var(--accent); padding-bottom: 4px; }
+
+/* ── HERO PANEL ─────────────────────────────── */
+.hero { position: relative; margin-top: var(--space-md); border-radius: var(--radius-panel); overflow: hidden; background: var(--inverse-bg); color: var(--inverse-text); min-height: 680px; display: flex; flex-direction: column; }
+.hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 60%; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(31, 28, 23, 0.92) 0%, rgba(31, 28, 23, 0.72) 42%, rgba(31, 28, 23, 0.15) 100%); }
+.hero > .topbar, .hero > .hero-body { position: relative; z-index: 1; }
+.hero > .hero-word, .hero > .hero-tag { z-index: 1; }
+.topbar { margin: var(--space-md) var(--space-md) 0; height: 80px; background: var(--background); color: var(--text1); border-radius: var(--radius-pill); display: flex; align-items: center; gap: var(--space-lg); padding: 0 8px 0 var(--space-xl); }
+.logo { flex: none; display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
+.logo img { width: 40px; height: 40px; border-radius: 50%; }
+.logo span { font: 700 22px/1 var(--font-display); letter-spacing: 0.01em; }
+.tb-divider { flex: none; align-self: stretch; width: 1px; background: var(--border); margin-left: var(--space-sm); }
+.socials { flex: none; display: flex; gap: var(--space-xs); }
+.socials a { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; color: var(--text1); text-decoration: none; font-size: 18px; transition: background var(--duration-fast) var(--ease); }
+.socials a:hover { background: var(--surface1); }
+.nav { display: flex; gap: var(--space-lg); margin-left: auto; }
+.nav a { white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; font: 500 15px/1 var(--font-body); color: var(--text1); text-decoration: none; padding: 8px 0; border-bottom: 2px solid transparent; transition: border-color var(--duration-fast) var(--ease); }
+.nav a i { font-size: 14px; color: var(--text2); }
+.nav a:hover { border-bottom-color: var(--accent); }
+.topbar-right { display: flex; align-items: center; gap: 12px; margin-left: var(--space-sm); }
+.tb-icon { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: var(--text1); text-decoration: none; font-size: 20px; transition: background var(--duration-fast) var(--ease); }
+.tb-icon:hover { background: var(--surface1); }
+.btn-pill { border-radius: var(--radius-pill); height: 52px; padding-left: var(--space-lg); }
+.btn-pill .chip { border-radius: 50%; }
+.menu-btn { width: 64px; height: 64px; flex: none; border: none; border-radius: 50%; background: var(--text1); color: var(--background); font-size: 24px; display: grid; place-items: center; cursor: pointer; transition: background var(--duration-fast) var(--ease); }
+.menu-btn:hover { background: var(--inverse-line); }
+.hero-word { position: absolute; left: 0; right: 0; top: 104px; text-align: center; font: 800 clamp(96px, 17vw, 236px)/0.9 var(--font-display); text-transform: uppercase; letter-spacing: 0.02em; color: transparent; -webkit-text-stroke: 1px rgba(250, 248, 244, 0.16); pointer-events: none; white-space: nowrap; }
+.hero-body { flex: 1; display: flex; align-items: flex-end; padding: var(--space-3xl) var(--space-3xl) var(--space-3xl); }
+.hero-copy { max-width: 640px; }
+.hero h1 { font: 700 clamp(48px, 7vw, 96px)/0.95 var(--font-display); text-transform: uppercase; margin-bottom: var(--space-lg); }
+.hero h1 .mark { position: relative; display: inline-block; }
+.hero h1 .mark::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0.04em; height: 0.12em; background: var(--accent); }
+.hero p { font-size: 18px; color: var(--surface2); max-width: 46ch; margin-bottom: var(--space-xl); }
+.hero-cta { display: flex; gap: var(--space-md); flex-wrap: wrap; }
+.hero-tag { position: absolute; right: var(--space-xl); bottom: var(--space-xl); background: var(--background); color: var(--text1); border-radius: var(--radius-component); padding: 12px var(--space-md); max-width: 260px; font-size: 13px; color: var(--text2); }
+.hero-tag b { display: block; font: 500 13px/1.2 var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text1); margin-bottom: 2px; }
+
+/* ── STATS ─────────────────────────────── */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-xl); padding: var(--space-3xl) 0 var(--space-4xl); }
+.stat-n { font: 700 clamp(48px, 5.5vw, 72px)/1 var(--font-display); text-transform: uppercase; font-variant-numeric: tabular-nums; color: transparent; -webkit-text-stroke: 1.5px var(--text4); padding-bottom: var(--space-md); border-bottom: 2px solid var(--border); margin-bottom: var(--space-md); white-space: nowrap; }
+.stat-n small { font-size: 0.42em; letter-spacing: 0.02em; }
+.stat:first-child .stat-n { color: var(--text1); -webkit-text-stroke: 0; border-bottom-color: var(--accent); }
+.stat h3 { font: 600 17px/1.3 var(--font-body); margin-bottom: 4px; }
+.stat p { font-size: 14px; color: var(--text2); }
+
+/* ── ABOUT ─────────────────────────────── */
+.about { display: grid; grid-template-columns: 72px 1fr 1fr; gap: var(--space-2xl); padding-bottom: var(--space-4xl); align-items: center; }
+.side-word { writing-mode: vertical-rl; transform: rotate(180deg); font: 800 112px/1 var(--font-display); text-transform: uppercase; color: transparent; -webkit-text-stroke: 1.5px var(--surface3); letter-spacing: 0.02em; justify-self: center; }
+.about .h2 { margin-bottom: var(--space-lg); }
+.about .lead { margin-bottom: var(--space-lg); }
+.checks { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: var(--space-xl); }
+.checks li { display: flex; gap: 12px; align-items: flex-start; font-weight: 500; }
+.checks i { width: 22px; height: 22px; flex: none; border-radius: var(--radius-control); background: var(--accent); color: var(--on-accent); display: grid; place-items: center; font-size: 14px; margin-top: 1px; }
+.quote-card { border: 1.5px solid var(--text1); border-radius: var(--radius-component); padding: var(--space-lg); display: flex; gap: var(--space-lg); align-items: center; margin-bottom: var(--space-xl); }
+.quote-card p { font: 600 20px/1.2 var(--font-display); text-transform: uppercase; flex: 1; }
+.quote-card .who { display: flex; align-items: center; gap: 10px; flex: none; }
+.quote-card .who img { width: 44px; height: 44px; border-radius: 50%; }
+.quote-card .who b { display: block; font: 600 14px/1.2 var(--font-body); }
+.quote-card .who span { font-size: 13px; color: var(--text2); }
+.about-actions { display: flex; align-items: center; gap: var(--space-lg); flex-wrap: wrap; }
+.call { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text1); }
+.call i { width: 48px; height: 48px; border-radius: var(--radius-control); border: 1.5px solid var(--text1); display: grid; place-items: center; font-size: 20px; }
+.call small { display: block; font-size: 12px; color: var(--text2); }
+.call b { font: 600 18px/1.2 var(--font-display); font-variant-numeric: tabular-nums; }
+.collage { display: grid; grid-template-columns: 1.15fr 1fr; grid-template-rows: 1fr 1fr; gap: var(--space-md); height: 560px; position: relative; }
+.collage figure { border-radius: var(--radius-component); overflow: hidden; background: var(--surface2); position: relative; }
+.collage figure:first-child { grid-row: 1 / 3; }
+.collage img { width: 100%; height: 100%; object-fit: cover; }
+.collage .tape { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: var(--accent); }
+.collage-badge { position: absolute; left: -28px; bottom: 32px; background: var(--background); border: 1px solid var(--border-visible); border-radius: var(--radius-component); padding: 12px var(--space-md); display: flex; gap: 12px; align-items: center; font-size: 13px; color: var(--text2); }
+.collage-badge i { font-size: 26px; color: var(--text1); }
+.collage-badge b { display: block; font: 600 15px/1.2 var(--font-display); text-transform: uppercase; color: var(--text1); }
+
+/* ── SERVICES PANEL ─────────────────────────────── */
+.panel { border-radius: var(--radius-panel); padding: var(--space-4xl) 0; }
+.panel-light { background: var(--surface1); }
+.panel-dark { background: var(--inverse-bg); color: var(--inverse-text); }
+.section-head { text-align: center; margin-bottom: var(--space-2xl); }
+.section-head .lead { margin: var(--space-md) auto 0; }
+.svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-md); }
+.svc { background: var(--background); border: 1px solid var(--border); border-radius: var(--radius-component); padding: var(--space-lg); display: flex; flex-direction: column; gap: var(--space-md); transition: background var(--duration-base) var(--ease), color var(--duration-base) var(--ease), border-color var(--duration-base) var(--ease); }
+.svc-top { display: flex; align-items: center; gap: var(--space-md); }
+.svc-ico { width: 52px; height: 52px; flex: none; border-radius: var(--radius-component); background: var(--accent-subtle); display: grid; place-items: center; font-size: 24px; color: var(--text1); transition: background var(--duration-base) var(--ease); }
+.svc h3 { font: 600 20px/1.15 var(--font-display); text-transform: uppercase; }
+.svc p { font-size: 15px; color: var(--text2); flex: 1; }
+.svc-foot { display: flex; align-items: baseline; justify-content: space-between; padding-top: var(--space-md); border-top: 1px solid var(--border); }
+.svc-price { font-size: 14px; color: var(--text2); }
+.svc-price b { font: 600 20px/1 var(--font-display); color: var(--text1); font-variant-numeric: tabular-nums; margin: 0 2px; }
+.svc-foot i { font-size: 20px; }
+.svc.is-active, .svc:hover { background: var(--inverse-bg); color: var(--inverse-text); border-color: var(--inverse-bg); }
+.svc.is-active p, .svc:hover p, .svc.is-active .svc-price, .svc:hover .svc-price { color: var(--text4); }
+.svc.is-active .svc-price b, .svc:hover .svc-price b { color: var(--inverse-text); }
+.svc.is-active .svc-foot, .svc:hover .svc-foot { border-top-color: var(--inverse-line); }
+.svc.is-active .svc-ico, .svc:hover .svc-ico { background: var(--accent); color: var(--on-accent); }
+.panel-foot { display: flex; justify-content: center; margin-top: var(--space-2xl); }
+
+/* ── WHY PANEL (dark) ─────────────────────────────── */
+.why { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--space-3xl); align-items: start; }
+.why-head { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-xl); margin-bottom: var(--space-2xl); grid-column: 1 / -1; }
+.why-head .lead { max-width: 40ch; }
+.why-photos { position: relative; height: 520px; }
+.why-photos figure { position: absolute; border-radius: var(--radius-component); overflow: hidden; background: var(--inverse-raised); border: 4px solid var(--inverse-bg); }
+.why-photos figure:nth-child(1) { left: 0; top: 0; width: 62%; height: 78%; }
+.why-photos figure:nth-child(2) { right: 0; bottom: 0; width: 52%; height: 60%; }
+.why-photos img { width: 100%; height: 100%; object-fit: cover; }
+.why-photos figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 12px 12px; background: linear-gradient(transparent, rgba(31, 28, 23, 0.75)); font: 500 12px/1.2 var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; }
+.reasons { list-style: none; }
+.reason { display: grid; grid-template-columns: 48px 1fr auto; gap: var(--space-md); padding: var(--space-lg) 0; border-top: 1px solid var(--inverse-line); align-items: start; }
+.reason:last-child { border-bottom: 1px solid var(--inverse-line); }
+.reason > i { width: 48px; height: 48px; border-radius: var(--radius-component); background: var(--inverse-raised); display: grid; place-items: center; font-size: 22px; color: var(--inverse-text); }
+.reason h3 { font: 600 19px/1.2 var(--font-display); text-transform: uppercase; margin-bottom: 4px; }
+.reason p { font-size: 14px; color: var(--text4); }
+.reason .idx { font: 800 48px/1 var(--font-display); color: transparent; -webkit-text-stroke: 1px var(--text2); font-variant-numeric: tabular-nums; }
+.reason:first-child > i { background: var(--accent); color: var(--on-accent); }
+
+/* ── PROJECTS ─────────────────────────────── */
+.projects { padding: var(--space-4xl) 0; }
+.proj-head { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-lg); margin-bottom: var(--space-2xl); }
+.proj-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-md); }
+.proj { position: relative; border-radius: var(--radius-component); overflow: hidden; aspect-ratio: 3 / 4; background: var(--surface2); }
+.proj img { width: 100%; height: 100%; object-fit: cover; transition: transform 280ms var(--ease); }
+.proj:hover img { transform: scale(1.03); }
+.proj-plate { position: absolute; left: 0; bottom: 0; right: 15%; background: var(--inverse-bg); color: var(--inverse-text); border-top-right-radius: var(--radius-component); padding: var(--space-md) var(--space-md) 14px; }
+.proj-tag { position: absolute; top: -13px; left: var(--space-md); height: 26px; padding: 0 10px; border-radius: var(--radius-pill); background: var(--accent); color: var(--on-accent); font: 600 12px/26px var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; }
+.proj-plate h3 { font: 600 18px/1.2 var(--font-display); text-transform: uppercase; padding-bottom: 10px; margin-bottom: 8px; border-bottom: 1px solid var(--inverse-line); }
+.proj-plate p { font-size: 13px; color: var(--text4); }
+
+/* ── MARQUEE ─────────────────────────────── */
+.marquee { overflow: hidden; padding: var(--space-lg) 0 var(--space-4xl); }
+.mq-row { display: flex; width: max-content; gap: var(--space-xl); align-items: center; font: 800 clamp(48px, 6vw, 84px)/1.05 var(--font-display); text-transform: uppercase; white-space: nowrap; animation: mq 48s linear infinite; }
+.mq-row.rev { animation-direction: reverse; animation-duration: 56s; }
+.mq-row span { color: transparent; -webkit-text-stroke: 1.5px var(--surface3); }
+.mq-row span.solid { color: var(--text1); -webkit-text-stroke: 0; }
+.mq-row em { width: 14px; height: 14px; background: var(--accent); flex: none; }
+@keyframes mq { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .mq-row { animation: none; } }
+
+/* ── PRICES ─────────────────────────────── */
+.prices-head { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3xl); align-items: end; margin-bottom: var(--space-2xl); }
+.prices-head .lead { margin-bottom: var(--space-lg); }
+.price-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); }
+.price-card { background: var(--background); border: 1px solid var(--border); border-radius: var(--radius-component); padding: var(--space-lg); }
+.price-card h3 { font: 600 18px/1.2 var(--font-display); text-transform: uppercase; display: flex; gap: 10px; align-items: center; margin-bottom: var(--space-sm); }
+.price-card h3 i { font-size: 20px; }
+.price-row { display: flex; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 15px; }
+.price-row:last-child { border-bottom: none; }
+.leader { flex: 1; border-bottom: 1px dotted var(--border-visible); margin: 0 var(--space-sm) 5px; min-width: 12px; }
+.from { font-size: 13px; color: var(--text2); margin-right: var(--space-xs); }
+.num { font: 600 18px/1 var(--font-display); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.unit { font-size: 13px; color: var(--text2); margin-left: var(--space-xs); white-space: nowrap; }
+.turnkey { grid-column: 1 / -1; background: var(--accent-subtle); border: 1px solid var(--accent); border-radius: var(--radius-component); padding: var(--space-lg); display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); }
+.turnkey b { display: block; font: 700 28px/1 var(--font-display); text-transform: uppercase; margin-bottom: 6px; }
+.turnkey span { font-size: 14px; color: var(--text2); }
+.turnkey .link { flex: none; }
+.note { font-size: 13px; color: var(--text3); margin-top: var(--space-md); }
+
+/* ── CONTACT PANEL ─────────────────────────────── */
+.contact { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-radius: var(--radius-panel); overflow: hidden; background: var(--inverse-bg); color: var(--inverse-text); margin-top: var(--space-4xl); }
+.contact-form { padding: var(--space-3xl); background: var(--inverse-raised); }
+.contact-form .h2 { margin-bottom: var(--space-sm); }
+.contact-form > p { color: var(--text4); margin-bottom: var(--space-xl); }
+.field { display: block; margin-bottom: var(--space-lg); }
+.field span { display: block; font: 500 12px/1.2 var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text4); margin-bottom: 6px; }
+.field input, .field select { width: 100%; height: 48px; background: transparent; border: none; border-bottom: 1.5px solid var(--text2); color: var(--inverse-text); font: 400 16px/1 var(--font-body); padding: 0; outline: none; border-radius: 0; transition: border-color var(--duration-fast) var(--ease); appearance: none; }
+.field input::placeholder { color: var(--text3); }
+.field input:focus, .field select:focus { border-bottom-color: var(--accent); }
+.field select option { color: var(--text1); }
+.contact-form .btn { margin-top: var(--space-sm); }
+.contact-info { padding: var(--space-3xl); position: relative; display: flex; flex-direction: column; }
+.contact-info .h2 { margin-bottom: var(--space-xl); }
+.ci { display: flex; gap: var(--space-md); align-items: center; padding: var(--space-md) 0; border-top: 1px solid var(--inverse-line); text-decoration: none; color: inherit; }
+.ci:last-of-type { border-bottom: 1px solid var(--inverse-line); }
+.ci i { width: 44px; height: 44px; flex: none; border-radius: var(--radius-component); background: var(--inverse-raised); display: grid; place-items: center; font-size: 20px; }
+.ci small { display: block; font: 500 12px/1.2 var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text4); margin-bottom: 2px; }
+.ci b { font: 600 18px/1.2 var(--font-display); font-variant-numeric: tabular-nums; }
+.contact-info .contact-word { margin-top: auto; padding-top: var(--space-xl); font: 800 88px/0.9 var(--font-display); text-transform: uppercase; color: transparent; -webkit-text-stroke: 1px var(--text2); }
+
+/* ── FOOTER PANEL ─────────────────────────────── */
+.footer { margin: var(--space-md) 0 var(--space-md); border-radius: var(--radius-panel); background: var(--surface1); padding: var(--space-3xl) 0 var(--space-lg); }
+.foot-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: var(--space-xl); padding-bottom: var(--space-2xl); border-bottom: 1px solid var(--border-visible); }
+.foot-grid > div > p { color: var(--text2); font-size: 14px; margin-top: var(--space-md); max-width: 36ch; }
+.foot-col h4 { font: 500 13px/1.2 var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text2); margin-bottom: var(--space-md); }
+.foot-col a { display: block; color: var(--text1); text-decoration: none; font-size: 14px; padding: 5px 0; }
+.foot-col a:hover { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.legal { display: flex; justify-content: space-between; gap: var(--space-md); padding-top: var(--space-lg); font-size: 13px; color: var(--text3); flex-wrap: wrap; }
+
+.mobile-cta { display: none; }
+
+/* view bar */
+.view-bar { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 100; display: flex; gap: 4px; padding: 4px; border-radius: var(--radius-pill); background: var(--background); border: 1px solid var(--border-visible); box-shadow: var(--shadow-2); }
+.view-link { height: 32px; display: flex; align-items: center; padding: 0 14px; border-radius: var(--radius-pill); font: 500 13px/1 var(--font-body); color: var(--text2); text-decoration: none; white-space: nowrap; }
+.view-link:hover { color: var(--text1); background: var(--surface1); }
+.view-link.active { background: var(--text1); color: var(--inverse-text); }
+
+@media (max-width: 1100px) {
+  .nav a:nth-child(4) { display: none; }
+}
+@media (max-width: 1240px) {
+  .tb-icon { display: none; }
+  .topbar { gap: var(--space-md); padding-left: var(--space-lg); }
+  .nav { gap: var(--space-md); }
+  .tb-divider { margin-left: 0; }
+}
+@media (max-width: 1000px) {
+  .nav { display: none; }
+  .topbar-right { margin-left: auto; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .about { grid-template-columns: 1fr; }
+  .side-word { display: none; }
+  .svc-grid { grid-template-columns: 1fr 1fr; }
+  .why, .prices-head, .contact { grid-template-columns: 1fr; }
+  .why { gap: var(--space-2xl); }
+  .why-head { margin-bottom: 0; }
+  .prices-head { gap: var(--space-md); }
+  .why-head { flex-direction: column; align-items: flex-start; }
+  .proj-grid { grid-template-columns: 1fr 1fr; }
+  .foot-grid { grid-template-columns: 1fr 1fr; }
+  .collage-badge { left: var(--space-md); }
+  .hero-tag { display: none; }
+}
+@media (max-width: 639px) {
+  .shell { padding: 0 8px; }
+  .container { padding: 0 var(--space-md); }
+  .hero { min-height: 640px; margin-top: 8px; }
+  .hero::after { background: linear-gradient(0deg, rgba(31, 28, 23, 0.94) 0%, rgba(31, 28, 23, 0.7) 55%, rgba(31, 28, 23, 0.3) 100%); }
+  .topbar { margin: 8px 8px 0; height: 64px; padding: 0 6px 0 var(--space-md); }
+  .topbar .btn, .tb-icon, .tb-divider { display: none; }
+  .menu-btn { width: 52px; height: 52px; font-size: 20px; }
+  .hero-word { top: 96px; font-size: 96px; }
+  .hero-body { padding: var(--space-xl) var(--space-md); }
+  .hero-cta .btn { width: 100%; justify-content: space-between; }
+  .stats { gap: var(--space-lg) var(--space-md); padding: var(--space-2xl) 0 var(--space-3xl); }
+  .stat p { display: none; }
+  .collage { height: 420px; }
+  .collage-badge { display: none; }
+  .quote-card { flex-direction: column; align-items: flex-start; }
+  .panel { padding: var(--space-3xl) 0; }
+  .svc-grid, .proj-grid, .price-tabs { grid-template-columns: 1fr; }
+  .why-photos { height: 380px; }
+  .reason { grid-template-columns: 44px 1fr; }
+  .reason .idx { display: none; }
+  .proj-head { flex-direction: column; align-items: flex-start; }
+  .proj { aspect-ratio: 4 / 5; }
+  .projects { padding: var(--space-3xl) 0; }
+  .marquee { padding: 0 0 var(--space-3xl); }
+  .turnkey { flex-direction: column; align-items: flex-start; }
+  .contact { margin-top: var(--space-3xl); }
+  .contact-form, .contact-info { padding: var(--space-xl) var(--space-md); }
+  .contact-info .contact-word { font-size: 64px; }
+  .mobile-cta { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; padding: 10px 8px calc(10px + env(safe-area-inset-bottom)); background: var(--background); box-shadow: var(--shadow-2); }
+  .mobile-cta .btn { width: 100%; justify-content: space-between; }
+  .view-bar { bottom: 84px; left: 16px; right: 16px; transform: none; overflow-x: auto; }
+  body { padding-bottom: 76px; }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- HERO -->
+  <section class="hero">
+    <img class="hero-bg" src="assets/mountain-fresco.jpg" alt="Гостиная с фреской: горный пейзаж с золотыми вершинами">
+    <header class="topbar">
+      <a class="logo" href="#"><img src="assets/logo-avatar.jpg" alt=""><span>COOLSTROY</span></a>
+      <span class="tb-divider"></span>
+      <div class="socials">
+        <a href="#" aria-label="WhatsApp"><i class="icon icon-message-circle"></i></a>
+        <a href="#" aria-label="Instagram"><i class="icon icon-instagram"></i></a>
+      </div>
+      <nav class="nav"><a href="#">Услуги<i class="icon icon-chevron-down"></i></a><a href="#">Работы</a><a href="#">Прайс</a><a href="#">О нас</a><a href="#">Контакты</a></nav>
+      <div class="topbar-right">
+        <a class="tb-icon" href="#" aria-label="Позвонить: +7 771 981 00 51" title="+7 771 981 00 51"><i class="icon icon-phone"></i></a>
+        <a class="btn btn-primary btn-pill" href="#">Вызвать на замер<span class="chip"><i class="icon icon-arrow-up-right"></i></span></a>
+        <button class="menu-btn" aria-label="Меню"><i class="icon icon-grip"></i></button>
+      </div>
+    </header>
+    <div class="hero-word" aria-hidden="true">Ремонт</div>
+    <div class="hero-body">
+      <div class="hero-copy">
+        <div class="eyebrow on-dark" style="color: var(--surface3)">Ремонт квартир и домов · Алматы</div>
+        <h1>Ремонт<br><span class="mark">под ключ</span><br>без халтуры</h1>
+        <p>Квартиры, частные дома, коттеджи и коммерческие помещения. Работаем по договору, как ИП, с гарантией.</p>
+        <div class="hero-cta on-dark">
+          <a class="btn btn-primary" href="#">Написать в WhatsApp<span class="chip"><i class="icon icon-message-circle"></i></span></a>
+          <a class="btn btn-ghost" href="#">Смотреть работы<span class="chip"><i class="icon icon-arrow-down"></i></span></a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-tag"><b>Наша работа</b>Фреска с горным пейзажем в гостиной</div>
+  </section>
+
+  <!-- STATS -->
+  <div class="container">
+    <div class="stats">
+      <div class="stat"><div class="stat-n">2&nbsp;мм</div><h3>Перепад наливного пола</h3><p>По всей плоскости, после грунта в 2 слоя и демпферной ленты</p></div>
+      <div class="stat"><div class="stat-n">2022</div><h3>Показываем объекты</h3><p>В Instagram только наши работы, без чужих фото</p></div>
+      <div class="stat"><div class="stat-n">ИП</div><h3>Договор и гарантия</h3><p>Официально, на каждый объект</p></div>
+      <div class="stat"><div class="stat-n">1&#8239;000<small> тг</small></div><h3>Цены от, за м²</h3><p>Открытый прайс по каждому виду работ</p></div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="container">
+    <section class="about">
+      <div class="side-word" aria-hidden="true">О нас</div>
+      <div>
+        <div class="eyebrow">Кто мы</div>
+        <h2 class="h2">Превращаем бетон<br>и кирпич в уют</h2>
+        <p class="lead">Строительная компания из Алматы. Делаем ремонт под ключ и отдельные работы: полы, стены, декор, электрику и сантехнику.</p>
+        <ul class="checks">
+          <li><i class="icon icon-check"></i>Качество первым пунктом, сроки не в ущерб ему</li>
+          <li><i class="icon icon-check"></i>Свой профессиональный инструмент</li>
+          <li><i class="icon icon-check"></i>Частные дома, коттеджи и коммерция</li>
+        </ul>
+        <div class="quote-card">
+          <p>«Мы не обещаем, мы делаем!»</p>
+          <div class="who"><img src="assets/logo-avatar.jpg" alt=""><div><b>Эммануил</b><span>Руководитель</span></div></div>
+        </div>
+        <div class="about-actions">
+          <a class="btn btn-ghost" href="#">Подробнее<span class="chip"><i class="icon icon-arrow-right"></i></span></a>
+          <a class="call" href="#"><i class="icon icon-phone"></i><span><small>Звоните или пишите</small><b>+7&nbsp;771&nbsp;981&nbsp;00&nbsp;51</b></span></a>
+        </div>
+      </div>
+      <div class="collage">
+        <figure><img src="assets/palm-wallpaper-panels.jpg" alt="Обои с пальмовыми листьями и стеновые панели"><div class="tape"></div></figure>
+        <figure><img src="assets/herringbone-install.jpg" alt="Укладка паркета ёлочкой"></figure>
+        <figure><img src="assets/wall-moldings.jpg" alt="Стена с молдингами в процессе отделки"></figure>
+        <div class="collage-badge"><i class="icon icon-file-check"></i><span><b>Договор и ИП</b>Гарантия на работы</span></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="panel panel-light">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow center">Услуги</div>
+        <h2 class="h2">Все виды отделочных<br>и строительных работ</h2>
+      </div>
+      <div class="svc-grid">
+        <article class="svc"><div class="svc-top"><span class="svc-ico"><i class="icon icon-house"></i></span><h3>Ремонт<br>под ключ</h3></div><p>С нуля до заселения: черновые работы, инженерка, чистовая отделка.</p><div class="svc-foot"><span class="svc-price">после замера</span><i class="icon icon-arrow-up-right"></i></div></article>
+        <article class="svc is-active"><div class="svc-top"><span class="svc-ico"><i class="icon icon-layers"></i></span><h3>Полы</h3></div><p>Стяжка, наливной пол, ламинат, паркет, кварцвинил ёлочкой на клей.</p><div class="svc-foot"><span class="svc-price">от<b>1&#8239;500</b>тг/м²</span><i class="icon icon-arrow-up-right"></i></div></article>
+        <article class="svc"><div class="svc-top"><span class="svc-ico"><i class="icon icon-paint-roller"></i></span><h3>Стены<br>и обои</h3></div><p>Гипсовая штукатурка, левкас под покраску, обои, фотообои, стеклохолст.</p><div class="svc-foot"><span class="svc-price">от<b>1&#8239;000</b>тг/м²</span><i class="icon icon-arrow-up-right"></i></div></article>
+        <article class="svc"><div class="svc-top"><span class="svc-ico"><i class="icon icon-paintbrush"></i></span><h3>Фрески<br>и декор</h3></div><p>Фрески, шёлк, песок, арт-бетон, травертин и другие покрытия.</p><div class="svc-foot"><span class="svc-price">от<b>3&#8239;500</b>тг/м²</span><i class="icon icon-arrow-up-right"></i></div></article>
+        <article class="svc"><div class="svc-top"><span class="svc-ico"><i class="icon icon-square-dashed"></i></span><h3>ГКЛ<br>и потолки</h3></div><p>Перегородки, стены, потолки, в том числе под парящий профиль.</p><div class="svc-foot"><span class="svc-price">от<b>2&#8239;700</b>тг/м²</span><i class="icon icon-arrow-up-right"></i></div></article>
+        <article class="svc"><div class="svc-top"><span class="svc-ico"><i class="icon icon-plug-zap"></i></span><h3>Электрика<br>и сантехника</h3></div><p>Черновая и чистовая. Трассы по уровню, пока их не закрыли стены.</p><div class="svc-foot"><span class="svc-price">по договорённости</span><i class="icon icon-arrow-up-right"></i></div></article>
+      </div>
+      <div class="panel-foot"><a class="btn btn-primary" href="#">Весь прайс<span class="chip"><i class="icon icon-arrow-right"></i></span></a></div>
+    </div>
+  </section>
+
+  <!-- WHY (dark) -->
+  <section class="panel panel-dark on-dark" style="margin-top: var(--space-md)">
+    <div class="container why">
+      <div class="why-head">
+        <div><div class="eyebrow">Почему мы</div><h2 class="h2">То, что скрывается<br>за красивым интерьером</h2></div>
+        <p class="lead">Ровный пол, прямые стены и аккуратная разводка. Это не видно на фото готовой комнаты, но именно это держит ремонт годами.</p>
+      </div>
+      <div class="why-photos">
+        <figure><img src="assets/heated-floor.jpg" alt="Монтаж водяного тёплого пола"><figcaption>Тёплый пол</figcaption></figure>
+        <figure><img src="assets/conduits.jpg" alt="Разводка электрики в гофре под потолком"><figcaption>Разводка электрики</figcaption></figure>
+      </div>
+      <ul class="reasons">
+        <li class="reason"><i class="icon icon-file-check"></i><div><h3>Договор и гарантия</h3><p>Работаем официально как ИП. Договор на каждый объект.</p></div><span class="idx">01</span></li>
+        <li class="reason"><i class="icon icon-ruler"></i><div><h3>Подготовка основания</h3><p>Грунт в 2 слоя, демпферная лента, контроль плоскости лазером.</p></div><span class="idx">02</span></li>
+        <li class="reason"><i class="icon icon-drill"></i><div><h3>Профинструмент</h3><p>Свой профессиональный инструмент и строительный пылесос на объекте.</p></div><span class="idx">03</span></li>
+        <li class="reason"><i class="icon icon-camera"></i><div><h3>Только наши работы</h3><p>Все фото в портфолио сняты на наших объектах.</p></div><span class="idx">04</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="projects">
+    <div class="container">
+      <div class="proj-head">
+        <div><div class="eyebrow">Готовые работы</div><h2 class="h2">Здесь только наши объекты</h2></div>
+        <a class="link" href="#">Все работы в Instagram <i class="icon icon-arrow-up-right"></i></a>
+      </div>
+      <div class="proj-grid">
+        <figure class="proj"><img src="assets/kitchen.jpg" alt="Кухня с графитовыми фасадами и деревом"><figcaption class="proj-plate"><span class="proj-tag">Кухня</span><h3>Графит и дерево</h3><p>Отделка, освещение, полы ёлочкой</p></figcaption></figure>
+        <figure class="proj"><img src="assets/kids-room-moldings.jpg" alt="Детская с молдингами"><figcaption class="proj-plate"><span class="proj-tag">Детская</span><h3>Молдинги и покраска</h3><p>Стеновые панели, покраска, паркет</p></figcaption></figure>
+        <figure class="proj"><img src="assets/plaid-study.jpg" alt="Кабинет с обоями в клетку"><figcaption class="proj-plate"><span class="proj-tag">Кабинет</span><h3>Обои в клетку</h3><p>Поклейка со стыковкой рисунка</p></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="mq-row"><span>Полы</span><em></em><span>Стены</span><em></em><span class="solid">Под ключ</span><em></em><span>Фрески</span><em></em><span>Электрика</span><em></em><span>Полы</span><em></em><span>Стены</span><em></em><span class="solid">Под ключ</span><em></em><span>Фрески</span><em></em><span>Электрика</span><em></em></div>
+    <div class="mq-row rev"><span>Сантехника</span><em></em><span class="solid">Декор</span><em></em><span>ГКЛ</span><em></em><span>Обои</span><em></em><span>Кровля</span><em></em><span>Сантехника</span><em></em><span class="solid">Декор</span><em></em><span>ГКЛ</span><em></em><span>Обои</span><em></em><span>Кровля</span><em></em></div>
+  </div>
+
+  <!-- PRICES -->
+  <section class="panel panel-light">
+    <div class="container">
+      <div class="prices-head">
+        <div><div class="eyebrow">Прайс</div><h2 class="h2">Цены за работу,<br>без материалов</h2></div>
+        <div><p class="lead">Цены «от» по прайсу компании. Итоговую стоимость считаем после замера: она зависит от состояния объекта.</p>
+        <a class="btn btn-primary" href="#">Рассчитать мой ремонт<span class="chip"><i class="icon icon-calculator"></i></span></a></div>
+      </div>
+      <div class="price-tabs">
+        <div class="price-card">
+          <h3><i class="icon icon-layers"></i>Полы</h3>
+          <div class="price-row"><span>Наливной пол</span><span class="leader"></span><span class="from">от</span><span class="num">1&#8239;500</span><span class="unit">тг/м²</span></div>
+          <div class="price-row"><span>Стяжка до 6 см</span><span class="leader"></span><span class="from">от</span><span class="num">3&#8239;500</span><span class="unit">тг/м²</span></div>
+          <div class="price-row"><span>Кварцвинил на клей</span><span class="leader"></span><span class="from">от</span><span class="num">5&#8239;000</span><span class="unit">тг/м²</span></div>
+          <div class="price-row"><span>Ламинат</span><span class="leader"></span><span class="from">от</span><span class="num">2&#8239;000</span><span class="unit">тг/м²</span></div>
+        </div>
+        <div class="price-card">
+          <h3><i class="icon icon-paint-roller"></i>Стены</h3>
+          <div class="price-row"><span>Штукатурка гипсовая</span><span class="leader"></span><span class="from">от</span><span class="num">2&#8239;000</span><span class="unit">тг/м²</span></div>
+          <div class="price-row"><span>Левкас чистовой</span><span class="leader"></span><span class="from">от</span><span class="num">3&#8239;000</span><span class="unit">тг/м²</span></div>
+          <div class="price-row"><span>Монтаж фрески</span><span class="leader"></span><span class="from">от</span><span class="num">6&#8239;000</span><span class="unit">тг/м²</span></div>
+          <div class="price-row"><span>Перегородка ГКЛ</span><span class="leader"></span><span class="from">от</span><span class="num">3&#8239;000</span><span class="unit">тг/м²</span></div>
+        </div>
+        <div class="turnkey"><div><b>Под ключ, после замера</b><span>Приедем, замерим, составим смету по пунктам.</span></div><a class="link" href="#">Как мы считаем <i class="icon icon-arrow-right"></i></a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact on-dark">
+    <form class="contact-form" onsubmit="return false">
+      <div class="eyebrow">Заявка</div>
+      <h2 class="h2">Вызвать на замер</h2>
+      <p>Оставьте телефон, перезвоним и договоримся о времени.</p>
+      <label class="field"><span>Имя</span><input type="text" placeholder="Как к вам обращаться"></label>
+      <label class="field"><span>Телефон</span><input type="tel" placeholder="+7 ___ ___ __ __"></label>
+      <label class="field"><span>Что ремонтируем</span><select><option>Квартира</option><option>Частный дом</option><option>Коммерческое помещение</option><option>Отдельные работы</option></select></label>
+      <button class="btn btn-primary" type="submit">Отправить заявку<span class="chip"><i class="icon icon-send"></i></span></button>
+    </form>
+    <div class="contact-info">
+      <div class="eyebrow">Контакты</div>
+      <h2 class="h2">Начнём<br>с замера</h2>
+      <a class="ci" href="#"><i class="icon icon-message-circle"></i><span><small>WhatsApp</small><b>Написать сейчас</b></span></a>
+      <a class="ci" href="#"><i class="icon icon-phone"></i><span><small>Телефон, Эммануил</small><b>+7&nbsp;771&nbsp;981&nbsp;00&nbsp;51</b></span></a>
+      <a class="ci" href="#"><i class="icon icon-map-pin"></i><span><small>География</small><b>Алматы</b></span></a>
+      <a class="ci" href="#"><i class="icon icon-instagram"></i><span><small>Instagram</small><b>@coolstroy_ala_kz</b></span></a>
+      <div class="contact-word" aria-hidden="true">Coolstroy</div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="foot-grid">
+        <div><a class="logo" href="#"><img src="assets/logo-avatar.jpg" alt=""><span>COOLSTROY</span></a><p>Строительная компания. Ремонт квартир, домов и коммерческих помещений в Алматы.</p></div>
+        <div class="foot-col"><h4>Услуги</h4><a href="#">Ремонт под ключ</a><a href="#">Полы</a><a href="#">Стены и декор</a><a href="#">Электрика и сантехника</a></div>
+        <div class="foot-col"><h4>Компания</h4><a href="#">Готовые работы</a><a href="#">Прайс</a><a href="#">О нас</a></div>
+        <div class="foot-col"><h4>Связь</h4><a href="#">WhatsApp</a><a href="#">Instagram</a><a href="#">+7 771 981 00 51</a></div>
+      </div>
+      <div class="legal"><span>© 2026 Coolstroy, ИП</span><span>Алматы, Казахстан</span></div>
+    </div>
+  </footer>
+</div>
+
+<div class="mobile-cta"><a class="btn btn-primary" href="#">Написать в WhatsApp<span class="chip"><i class="icon icon-message-circle"></i></span></a></div>
+
+<nav class="view-bar">
+  <a class="view-link" href="preview.html">Preview</a>
+  <a class="view-link" href="component-library.html">Компоненты</a>
+  <a class="view-link" href="landing-page.html">Лендинг</a>
+  <a class="view-link active" href="landing-v2.html">Лендинг v2</a>
+  <a class="view-link" href="app-screen.html">Смета</a>
+</nav>
+
+<script>
+document.querySelectorAll('a:not(.view-link)').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+</script>
+</body>
+</html>
