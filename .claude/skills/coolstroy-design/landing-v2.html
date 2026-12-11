@@ -61,6 +61,19 @@ img { display: block; max-width: 100%; }
 .hero > .topbar, .hero > .hero-body { position: relative; z-index: 1; }
 .hero > .hero-word, .hero > .hero-tag { z-index: 1; }
 .topbar { margin: var(--space-md) var(--space-md) 0; height: 64px; background: var(--background); color: var(--text1); border-radius: var(--radius-pill); display: flex; align-items: center; gap: var(--space-lg); padding: 0 6px 0 var(--space-lg); }
+/* liquid glass header */
+.topbar.glass { position: relative; background: rgba(250, 248, 244, 0.52); -webkit-backdrop-filter: blur(14px) saturate(170%); backdrop-filter: blur(14px) saturate(170%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 -1px 0 rgba(255, 255, 255, 0.25), inset 1px 0 0 rgba(255, 255, 255, 0.35), inset -1px 0 0 rgba(255, 255, 255, 0.35), 0 10px 30px rgba(31, 28, 23, 0.18); }
+.topbar.glass.has-lens { backdrop-filter: url(#liquid-lens) blur(10px) saturate(170%); }
+.topbar.glass::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; padding: 1px; background: linear-gradient(115deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.15) 30%, rgba(255, 255, 255, 0) 55%, rgba(255, 255, 255, 0.5) 100%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.topbar.glass::after { content: ""; position: absolute; left: 4%; width: 46%; top: 1px; height: 50%; pointer-events: none; background: radial-gradient(60% 100% at 30% 0%, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 70%); }
+.topbar.glass .tb-divider { background: rgba(31, 28, 23, 0.14); }
+.topbar.glass .socials a:hover, .topbar.glass .tb-icon:hover { background: rgba(255, 255, 255, 0.5); }
+.topbar.is-floating { position: fixed; z-index: 60; top: 12px; left: 50%; width: min(1296px, calc(100% - 32px)); margin: 0; transform: translateX(-50%); animation: bar-drop 420ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes bar-drop { from { transform: translate(-50%, -120%); } to { transform: translate(-50%, 0); } }
+.hero.has-float { padding-top: 80px; }
+@media (max-width: 639px) { .topbar.is-floating { top: 8px; width: calc(100% - 16px); } .hero.has-float { padding-top: 64px; } }
+@media (prefers-reduced-motion: reduce) { .topbar.is-floating { animation: none; } }
 .logo { flex: none; display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
 .logo img { width: 34px; height: 34px; border-radius: 50%; }
 .logo span { font: 700 20px/1 var(--font-display); letter-spacing: 0.01em; }
@@ -190,6 +203,7 @@ img { display: block; max-width: 100%; }
     linear-gradient(var(--mark), var(--mark)) top right / 12px 1.5px no-repeat, linear-gradient(var(--mark), var(--mark)) top right / 1.5px 12px no-repeat,
     linear-gradient(var(--mark), var(--mark)) bottom left / 12px 1.5px no-repeat, linear-gradient(var(--mark), var(--mark)) bottom left / 1.5px 12px no-repeat,
     linear-gradient(var(--mark), var(--mark)) bottom right / 12px 1.5px no-repeat, linear-gradient(var(--mark), var(--mark)) bottom right / 1.5px 12px no-repeat; }
+.svc-link { position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
 .svc-no { position: absolute; top: var(--space-lg); right: var(--space-lg); font: 500 12px/1 var(--font-display); letter-spacing: 0.08em; color: var(--text3); font-variant-numeric: tabular-nums; }
 .svc:hover, .svc.is-active { z-index: 2; }
 .svc:hover, .svc.is-active { --mark: var(--accent); }
@@ -236,6 +250,19 @@ img { display: block; max-width: 100%; }
 .proj-tag { position: absolute; top: -13px; left: var(--space-md); height: 26px; padding: 0 10px; border-radius: var(--radius-pill); background: var(--accent); color: var(--on-accent); font: 600 12px/26px var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; }
 .proj-plate h3 { font: 600 18px/1.2 var(--font-display); text-transform: uppercase; padding-bottom: 10px; margin-bottom: 8px; border-bottom: 1px solid var(--inverse-line); }
 .proj-plate p { font-size: 13px; color: var(--text4); }
+
+/* curved works gallery */
+.curve { position: relative; height: 460px; margin-top: var(--space-xl); perspective: 1400px; overflow: hidden; cursor: grab; touch-action: pan-y; user-select: none; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%); }
+.curve.is-drag { cursor: grabbing; }
+.curve-stage { position: absolute; inset: 0; transform-style: preserve-3d; }
+.curve .proj { position: absolute; left: 50%; top: 50%; width: 300px; aspect-ratio: 3 / 4; margin: -200px 0 0 -150px; will-change: transform; backface-visibility: hidden; }
+.curve .proj img { pointer-events: none; -webkit-user-drag: none; }
+.curve-hint { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: var(--space-md); font: 500 12px/1 var(--font-display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text3); }
+.curve-hint i { font-size: 16px; }
+/* self-drawing sketch */
+.sketch .draw { transition: stroke-dashoffset 2.4s cubic-bezier(0.6, 0, 0.2, 1); }
+.sketch .thin, .sketch text { opacity: 0; transition: opacity 1.2s var(--ease) 1.6s; }
+.sketch.is-drawn .thin, .sketch.is-drawn text { opacity: 1; }
 
 /* ── BLOG ─────────────────────────────── */
 .blog { padding: var(--space-4xl) 0; }
@@ -332,7 +359,7 @@ img { display: block; max-width: 100%; }
   repeating-linear-gradient(90deg, var(--on-accent) 0 1px, transparent 1px 4px) top left / 100% 7px no-repeat; }
 .tape-scale span { flex: none; width: 40px; padding: 22px 0 0 4px; font: 700 13px/1 var(--font-display); font-variant-numeric: tabular-nums; }
 .tape-scale span:nth-child(10n) { color: #C0392B; }
-.tape-label { position: absolute; right: var(--space-lg); top: 50%; transform: translateY(-50%); z-index: 1; padding: 6px 10px; border-radius: var(--radius-control); background: var(--text1); color: var(--accent); font: 600 12px/1 var(--font-display); letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+.tape-label { position: absolute; right: var(--space-lg); top: 22px; transform: translateY(-50%); z-index: 1; padding: 6px 10px; border-radius: var(--radius-control); background: var(--text1); color: var(--accent); font: 600 12px/1 var(--font-display); letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
 .tape-label:hover { background: var(--inverse-line); }
 .foot-main { padding-top: var(--space-3xl); }
 .foot-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: var(--space-xl); padding-bottom: var(--space-2xl); border-bottom: 1px solid var(--border-visible); }
@@ -353,8 +380,10 @@ img { display: block; max-width: 100%; }
 .vial::before, .vial::after { content: ""; position: absolute; top: 0; bottom: 0; width: 2px; background: rgba(31, 28, 23, 0.75); z-index: 2; }
 .vial::before { left: calc(50% - 26px); } .vial::after { left: calc(50% + 24px); }
 .bubble { position: absolute; left: 50%; top: 50%; width: 40px; height: 18px; margin: -9px 0 0 -20px; border-radius: 50%; background: radial-gradient(ellipse at 40% 35%, #FFFFFF 0%, #FFF6D6 45%, rgba(255, 246, 214, 0.6) 100%); box-shadow: inset 0 -2px 3px rgba(224, 154, 0, 0.5); transform: translateX(var(--bx, 0px)); transition: transform 900ms cubic-bezier(0.34, 1.56, 0.64, 1); z-index: 1; }
-.level.is-level .lvl-ok { color: var(--accent); }
-.lvl-ok { transition: color var(--duration-base) var(--ease); }
+.lvl-brand { font: 600 12px/1 var(--font-display); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text4); }
+.lvl-cta { position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: var(--radius-pill); color: var(--inverse-text); text-decoration: none; font: 600 13px/1 var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; box-shadow: inset 0 0 0 1px var(--inverse-line); transition: background var(--duration-base) var(--ease), color var(--duration-base) var(--ease), box-shadow var(--duration-base) var(--ease); }
+.lvl-cta i { font-size: 16px; }
+.level.is-level .lvl-cta, .lvl-cta:hover { background: var(--accent); color: var(--on-accent); box-shadow: none; }
 
 .mobile-cta { display: none; }
 
@@ -424,8 +453,8 @@ img { display: block; max-width: 100%; }
   .foot-main { padding-top: var(--space-2xl); }
   .foot-grid > div:first-child { grid-column: 1 / -1; }
   .level { margin: var(--space-xl) var(--space-sm) var(--space-sm); padding: 0 var(--space-md); height: 56px; }
-  .level > span:not(.vial) { display: none; }
-  .vial { width: min(240px, 70%); }
+  .lvl-brand { display: none; }
+  .vial { position: relative; left: auto; top: auto; transform: none; width: auto; flex: 1; max-width: 140px; }
   .sheet-row { grid-template-columns: 44px 1fr 44px; }
   .sheet-row .cat { display: none; }
   .sheet-foot { grid-template-columns: 1fr auto; }
@@ -444,19 +473,26 @@ img { display: block; max-width: 100%; }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="liquid-lens" x="0" y="0" width="100" height="100" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+    <feImage id="liquid-map" x="0" y="0" width="100" height="100" preserveAspectRatio="none" result="map"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="46" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
 <div class="shell">
 
   <!-- HERO -->
   <section class="hero">
     <img class="hero-bg" src="assets/mountain-fresco.jpg" alt="Гостиная с фреской: горный пейзаж с золотыми вершинами">
-    <header class="topbar">
+    <header class="topbar glass">
       <a class="logo" href="#"><img src="assets/logo-avatar.jpg" alt=""><span>COOLSTROY</span></a>
       <span class="tb-divider"></span>
       <div class="socials">
         <a href="#" aria-label="WhatsApp"><i class="icon icon-message-circle"></i></a>
         <a href="#" aria-label="Instagram"><i class="icon icon-instagram"></i></a>
       </div>
-      <nav class="nav"><a href="#">Услуги<i class="icon icon-chevron-down"></i></a><a href="#">Работы</a><a href="#">Прайс</a><a href="#">О нас</a><a href="#">Контакты</a></nav>
+      <nav class="nav"><a href="services/index.html">Услуги<i class="icon icon-chevron-down"></i></a><a href="#">Работы</a><a href="#">Прайс</a><a href="#">О нас</a><a href="#">Контакты</a></nav>
       <div class="topbar-right">
         <a class="tb-icon" href="#" aria-label="Позвонить: +7 771 981 00 51" title="+7 771 981 00 51"><i class="icon icon-phone"></i></a>
         <a class="btn btn-primary btn-pill" href="#">Вызвать на замер<span class="chip"><i class="icon icon-arrow-up-right"></i></span></a>
@@ -547,10 +583,10 @@ img { display: block; max-width: 100%; }
         <h2 class="h2">Все виды отделочных<br>и строительных работ</h2>
       </div>
       <div class="svc-grid">
-        <article class="svc"><span class="svc-no">01</span><div class="svc-top"><span class="svc-ico"><i class="icon icon-house"></i></span><h3>Ремонт<br>под ключ</h3></div><p>С нуля до заселения: черновые работы, инженерка, чистовая отделка.</p><div class="svc-foot"><span class="svc-price">после замера</span><i class="icon icon-arrow-up-right"></i></div></article>
-        <article class="svc is-active"><span class="svc-no">02</span><div class="svc-top"><span class="svc-ico"><i class="icon icon-layers"></i></span><h3>Полы</h3></div><p>Стяжка, наливной пол, ламинат, паркет, кварцвинил ёлочкой на клей.</p><div class="svc-foot"><span class="svc-price">от<b>1&#8239;500</b>тг/м²</span><i class="icon icon-arrow-up-right"></i></div></article>
-        <article class="svc"><span class="svc-no">03</span><div class="svc-top"><span class="svc-ico"><i class="icon icon-paint-roller"></i></span><h3>Стены<br>и обои</h3></div><p>Гипсовая штукатурка, левкас под покраску, обои, фотообои, стеклохолст.</p><div class="svc-foot"><span class="svc-price">от<b>1&#8239;000</b>тг/м²</span><i class="icon icon-arrow-up-right"></i></div></article>
-        <article class="svc"><span class="svc-no">04</span><div class="svc-top"><span class="svc-ico"><i class="icon icon-paintbrush"></i></span><h3>Фрески<br>и декор</h3></div><p>Фрески, шёлк, песок, арт-бетон, травертин и другие покрытия.</p><div class="svc-foot"><span class="svc-price">от<b>3&#8239;500</b>тг/м²</span><i class="icon icon-arrow-up-right"></i></div></article>
+        <article class="svc"><a class="svc-link" href="services/remont-pod-klyuch.html" aria-label="Подробнее об услуге"></a><span class="svc-no">01</span><div class="svc-top"><span class="svc-ico"><i class="icon icon-house"></i></span><h3>Ремонт<br>под ключ</h3></div><p>С нуля до заселения: черновые работы, инженерка, чистовая отделка.</p><div class="svc-foot"><span class="svc-price">после замера</span><i class="icon icon-arrow-up-right"></i></div></article>
+        <article class="svc is-active"><a class="svc-link" href="services/nalivnoy-pol.html" aria-label="Подробнее об услуге"></a><span class="svc-no">02</span><div class="svc-top"><span class="svc-ico"><i class="icon icon-layers"></i></span><h3>Полы</h3></div><p>Стяжка, наливной пол, ламинат, паркет, кварцвинил ёлочкой на клей.</p><div class="svc-foot"><span class="svc-price">от<b>1&#8239;500</b>тг/м²</span><i class="icon icon-arrow-up-right"></i></div></article>
+        <article class="svc"><a class="svc-link" href="services/poklejka-oboev.html" aria-label="Подробнее об услуге"></a><span class="svc-no">03</span><div class="svc-top"><span class="svc-ico"><i class="icon icon-paint-roller"></i></span><h3>Стены<br>и обои</h3></div><p>Гипсовая штукатурка, левкас под покраску, обои, фотообои, стеклохолст.</p><div class="svc-foot"><span class="svc-price">от<b>1&#8239;000</b>тг/м²</span><i class="icon icon-arrow-up-right"></i></div></article>
+        <article class="svc"><a class="svc-link" href="services/freski-i-dekor.html" aria-label="Подробнее об услуге"></a><span class="svc-no">04</span><div class="svc-top"><span class="svc-ico"><i class="icon icon-paintbrush"></i></span><h3>Фрески<br>и декор</h3></div><p>Фрески, шёлк, песок, арт-бетон, травертин и другие покрытия.</p><div class="svc-foot"><span class="svc-price">от<b>3&#8239;500</b>тг/м²</span><i class="icon icon-arrow-up-right"></i></div></article>
         <article class="svc"><span class="svc-no">05</span><div class="svc-top"><span class="svc-ico"><i class="icon icon-square-dashed"></i></span><h3>ГКЛ<br>и потолки</h3></div><p>Перегородки, стены, потолки, в том числе под парящий профиль.</p><div class="svc-foot"><span class="svc-price">от<b>2&#8239;700</b>тг/м²</span><i class="icon icon-arrow-up-right"></i></div></article>
         <article class="svc"><span class="svc-no">06</span><div class="svc-top"><span class="svc-ico"><i class="icon icon-plug-zap"></i></span><h3>Электрика<br>и сантехника</h3></div><p>Черновая и чистовая. Трассы по уровню, пока их не закрыли стены.</p><div class="svc-foot"><span class="svc-price">по договорённости</span><i class="icon icon-arrow-up-right"></i></div></article>
       </div>
@@ -585,11 +621,11 @@ img { display: block; max-width: 100%; }
         <div><div class="eyebrow">Готовые работы</div><h2 class="h2">Здесь только наши объекты</h2></div>
         <a class="link" href="#">Все работы в Instagram <i class="icon icon-arrow-up-right"></i></a>
       </div>
-      <div class="proj-grid">
-        <figure class="proj"><img src="assets/kitchen.jpg" alt="Кухня с графитовыми фасадами и деревом"><figcaption class="proj-plate"><span class="proj-tag">Кухня</span><h3>Графит и дерево</h3><p>Отделка, освещение, полы ёлочкой</p></figcaption></figure>
-        <figure class="proj"><img src="assets/kids-room-moldings.jpg" alt="Детская с молдингами"><figcaption class="proj-plate"><span class="proj-tag">Детская</span><h3>Молдинги и покраска</h3><p>Стеновые панели, покраска, паркет</p></figcaption></figure>
-        <figure class="proj"><img src="assets/plaid-study.jpg" alt="Кабинет с обоями в клетку"><figcaption class="proj-plate"><span class="proj-tag">Кабинет</span><h3>Обои в клетку</h3><p>Поклейка со стыковкой рисунка</p></figcaption></figure>
-      </div>
+    </div>
+    <div class="curve" aria-label="Галерея работ, можно листать">
+      <div class="curve-stage"><figure class="proj"><img src="assets/kitchen.jpg" alt="Кухня с графитовыми фасадами и деревом" loading="lazy" draggable="false"><figcaption class="proj-plate"><span class="proj-tag">Кухня</span><h3>Графит и дерево</h3><p>Отделка, освещение, полы ёлочкой</p></figcaption></figure><figure class="proj"><img src="assets/kids-room-moldings.jpg" alt="Детская с молдингами" loading="lazy" draggable="false"><figcaption class="proj-plate"><span class="proj-tag">Детская</span><h3>Молдинги и покраска</h3><p>Стеновые панели, покраска, паркет</p></figcaption></figure><figure class="proj"><img src="assets/plaid-study.jpg" alt="Кабинет с обоями в клетку" loading="lazy" draggable="false"><figcaption class="proj-plate"><span class="proj-tag">Кабинет</span><h3>Обои в клетку</h3><p>Поклейка со стыковкой рисунка</p></figcaption></figure><figure class="proj"><img src="assets/mountain-fresco.jpg" alt="Гостиная с фреской" loading="lazy" draggable="false"><figcaption class="proj-plate"><span class="proj-tag">Гостиная</span><h3>Фреска «Горы»</h3><p>Подготовка стены, монтаж фрески</p></figcaption></figure><figure class="proj"><img src="assets/gold-bathtub.jpg" alt="Ванная с золотой ванной" loading="lazy" draggable="false"><figcaption class="proj-plate"><span class="proj-tag">Ванная</span><h3>Золото и камень</h3><p>Отделка ванной комнаты</p></figcaption></figure><figure class="proj"><img src="assets/herringbone-floor.jpg" alt="Пол ёлочкой" loading="lazy" draggable="false"><figcaption class="proj-plate"><span class="proj-tag">Полы</span><h3>Ёлочка на клей</h3><p>Наливной пол и кварцвинил</p></figcaption></figure><figure class="proj"><img src="assets/palm-wallpaper-panels.jpg" alt="Обои с пальмами и панели" loading="lazy" draggable="false"><figcaption class="proj-plate"><span class="proj-tag">Спальня</span><h3>Тропики</h3><p>Фотообои и стеновые панели</p></figcaption></figure><figure class="proj"><img src="assets/living-room.jpg" alt="Гостиная после ремонта" loading="lazy" draggable="false"><figcaption class="proj-plate"><span class="proj-tag">Гостиная</span><h3>Светлая гостиная</h3><p>Ремонт под ключ</p></figcaption></figure><figure class="proj"><img src="assets/wall-moldings.jpg" alt="Стена с молдингами" loading="lazy" draggable="false"><figcaption class="proj-plate"><span class="proj-tag">Стены</span><h3>Молдинги</h3><p>Разметка и монтаж молдингов</p></figcaption></figure><figure class="proj"><img src="assets/self-leveling-floor.jpg" alt="Наливной пол" loading="lazy" draggable="false"><figcaption class="proj-plate"><span class="proj-tag">Полы</span><h3>Наливной пол</h3><p>Перепад до 2 мм</p></figcaption></figure></div>
+    </div>
+    <div class="container"><div class="curve-hint"><i class="icon icon-move-horizontal"></i>Тяните, чтобы листать</div>
     </div>
   </section>
 
@@ -693,10 +729,10 @@ img { display: block; max-width: 100%; }
         </div>
         <div class="legal"><span>© 2026 Coolstroy, ИП · Алматы, Казахстан</span><a class="to-top" href="#">Наверх<i class="icon icon-arrow-up"></i></a></div>
       </div>
-      <div class="level is-level" aria-hidden="true">
-        <span class="lvl-ok">Сделано ровно</span>
-        <span class="vial"><span class="bubble"></span></span>
-        <span><b>±2 мм</b> по всей плоскости</span>
+      <div class="level is-level">
+        <span class="lvl-brand" aria-hidden="true">Coolstroy · Алматы</span>
+        <span class="vial" aria-hidden="true"><span class="bubble"></span></span>
+        <a class="lvl-cta" href="https://wa.me/77719810051"><i class="icon icon-message-circle"></i>Написать в WhatsApp</a>
       </div>
     </div>
   </footer>
@@ -733,6 +769,114 @@ document.querySelectorAll('a:not(.view-link)').forEach(a => a.addEventListener('
     bubble.style.setProperty('--bx', '0px');
     level.classList.add('is-level');
   });
+})();
+</script>
+<script>
+(() => {
+  /* curved gallery */
+  const curve = document.querySelector('.curve');
+  if (curve) {
+    const cards = [...curve.querySelectorAll('.proj')];
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let W = 0, gap = 24, R = 900, total = 0, offset = 0, vel = 0, dragging = false, lastX = 0, lastT = 0, visible = true;
+    const measure = () => {
+      const mobile = innerWidth < 640;
+      W = mobile ? 220 : 300; gap = mobile ? 16 : 24; R = mobile ? 460 : 780;
+      curve.style.height = (mobile ? 340 : 460) + 'px';
+      cards.forEach(c => { c.style.width = W + 'px'; c.style.margin = `${-W * 2 / 3}px 0 0 ${-W / 2}px`; });
+      total = cards.length * (W + gap);
+    };
+    const render = () => {
+      cards.forEach((c, i) => {
+        let x = ((i * (W + gap) + offset) % total + total) % total;
+        if (x > total / 2) x -= total;
+        const th = x / R;
+        const tx = R * Math.sin(th), tz = R * (1 - Math.cos(th));
+        c.style.transform = `translate3d(${tx.toFixed(1)}px,0,${tz.toFixed(1)}px) rotateY(${(-th * 180 / Math.PI).toFixed(2)}deg)`;
+        c.style.zIndex = String(1000 - Math.round(Math.abs(x)));
+        c.style.visibility = Math.abs(th) > 1.45 ? 'hidden' : 'visible';
+      });
+    };
+    const tick = () => {
+      if (visible) {
+        if (!dragging) { vel *= 0.94; offset += vel + (reduce ? 0 : -0.35); }
+        render();
+      }
+      requestAnimationFrame(tick);
+    };
+    curve.addEventListener('pointerdown', e => { dragging = true; vel = 0; lastX = e.clientX; lastT = performance.now(); curve.setPointerCapture(e.pointerId); curve.classList.add('is-drag'); });
+    curve.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      const dx = e.clientX - lastX, now = performance.now();
+      offset += dx; vel = dx / Math.max(1, now - lastT) * 16; lastX = e.clientX; lastT = now;
+    });
+    const end = () => { dragging = false; curve.classList.remove('is-drag'); };
+    curve.addEventListener('pointerup', end); curve.addEventListener('pointercancel', end);
+    curve.addEventListener('wheel', e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); offset -= e.deltaX; vel = 0; } }, { passive: false });
+    new IntersectionObserver(([en]) => { visible = en.isIntersecting; }).observe(curve);
+    addEventListener('resize', () => { measure(); render(); });
+    measure(); render(); requestAnimationFrame(tick);
+  }
+  /* self-drawing sketch */
+  const sketch = document.querySelector('.sketch');
+  if (sketch) {
+    const paths = [...sketch.querySelectorAll('path:not(.thin)')];
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { sketch.classList.add('is-drawn'); return; }
+    paths.forEach((p, i) => {
+      const L = p.getTotalLength();
+      p.classList.add('draw');
+      p.style.strokeDasharray = L; p.style.strokeDashoffset = L;
+      p.style.transitionDelay = (i * 0.18) + 's';
+    });
+    new IntersectionObserver(([en], ob) => {
+      if (!en.isIntersecting) return;
+      sketch.classList.add('is-drawn');
+      paths.forEach(p => { p.style.strokeDashoffset = 0; });
+      ob.disconnect();
+    }, { threshold: 0.3 }).observe(sketch);
+  }
+})();
+</script>
+<script>
+(() => {
+  const bar = document.querySelector('.topbar.glass');
+  if (!bar) return;
+  const hero = bar.closest('.hero');
+  /* refraction map: pushes the backdrop inward near the pill edge, like a lens */
+  const filter = document.getElementById('liquid-lens');
+  const feImg = document.getElementById('liquid-map');
+  const isChromium = !!window.chrome && CSS.supports('backdrop-filter', 'blur(1px)');
+  const buildMap = () => {
+    const w = Math.round(bar.offsetWidth), h = Math.round(bar.offsetHeight);
+    if (!w || !h) return;
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const ctx = c.getContext('2d'); const img = ctx.createImageData(w, h); const d = img.data;
+    const r = h / 2, band = Math.min(22, r);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const cx = Math.min(Math.max(x, r), w - r), vx = x - cx, vy = y - r;
+      const dist = Math.hypot(vx, vy), e = r - dist;
+      let R = 128, G = 128;
+      if (e >= 0 && e < band && dist > 0) {
+        const k = Math.pow(1 - e / band, 2);
+        R = 128 + (vx / dist) * k * 127; G = 128 + (vy / dist) * k * 127;
+      }
+      const i = (y * w + x) * 4; d[i] = R; d[i + 1] = G; d[i + 2] = 128; d[i + 3] = 255;
+    }
+    ctx.putImageData(img, 0, 0);
+    feImg.setAttribute('href', c.toDataURL());
+    ['width', 'height'].forEach(a => { const v = a === 'width' ? w : h; filter.setAttribute(a, v); feImg.setAttribute(a, v); });
+  };
+  if (isChromium) { bar.classList.add('has-lens'); new ResizeObserver(buildMap).observe(bar); }
+  /* floating on scroll */
+  let floating = false;
+  const onScroll = () => {
+    const f = scrollY > 420;
+    if (f === floating) return;
+    floating = f;
+    bar.classList.toggle('is-floating', f);
+    hero && hero.classList.toggle('has-float', f);
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
 })();
 </script>
 </body>
