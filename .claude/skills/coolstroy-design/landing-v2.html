@@ -60,26 +60,28 @@ img { display: block; max-width: 100%; }
 .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(31, 28, 23, 0.92) 0%, rgba(31, 28, 23, 0.72) 42%, rgba(31, 28, 23, 0.15) 100%); }
 .hero > .topbar, .hero > .hero-body { position: relative; z-index: 1; }
 .hero > .hero-word, .hero > .hero-tag { z-index: 1; }
-.topbar { margin: var(--space-md) var(--space-md) 0; height: 80px; background: var(--background); color: var(--text1); border-radius: var(--radius-pill); display: flex; align-items: center; gap: var(--space-lg); padding: 0 8px 0 var(--space-xl); }
+.topbar { margin: var(--space-md) var(--space-md) 0; height: 64px; background: var(--background); color: var(--text1); border-radius: var(--radius-pill); display: flex; align-items: center; gap: var(--space-lg); padding: 0 6px 0 var(--space-lg); }
 .logo { flex: none; display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
-.logo img { width: 40px; height: 40px; border-radius: 50%; }
-.logo span { font: 700 22px/1 var(--font-display); letter-spacing: 0.01em; }
+.logo img { width: 34px; height: 34px; border-radius: 50%; }
+.logo span { font: 700 20px/1 var(--font-display); letter-spacing: 0.01em; }
 .tb-divider { flex: none; align-self: stretch; width: 1px; background: var(--border); margin-left: var(--space-sm); }
 .socials { flex: none; display: flex; gap: var(--space-xs); }
-.socials a { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; color: var(--text1); text-decoration: none; font-size: 18px; transition: background var(--duration-fast) var(--ease); }
+.socials a { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; color: var(--text1); text-decoration: none; font-size: 18px; transition: background var(--duration-fast) var(--ease); }
 .socials a:hover { background: var(--surface1); }
 .nav { display: flex; gap: var(--space-lg); margin-left: auto; }
 .nav a { white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; font: 500 15px/1 var(--font-body); color: var(--text1); text-decoration: none; padding: 8px 0; border-bottom: 2px solid transparent; transition: border-color var(--duration-fast) var(--ease); }
 .nav a i { font-size: 14px; color: var(--text2); }
 .nav a:hover { border-bottom-color: var(--accent); }
 .topbar-right { display: flex; align-items: center; gap: 12px; margin-left: var(--space-sm); }
-.tb-icon { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: var(--text1); text-decoration: none; font-size: 20px; transition: background var(--duration-fast) var(--ease); }
+.tb-icon { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: var(--text1); text-decoration: none; font-size: 20px; transition: background var(--duration-fast) var(--ease); }
 .tb-icon:hover { background: var(--surface1); }
 .btn-pill { border-radius: var(--radius-pill); height: 52px; padding-left: var(--space-lg); }
 .btn-pill .chip { border-radius: 50%; }
-.menu-btn { width: 64px; height: 64px; flex: none; border: none; border-radius: 50%; background: var(--text1); color: var(--background); font-size: 24px; display: grid; place-items: center; cursor: pointer; transition: background var(--duration-fast) var(--ease); }
+.topbar .btn-pill { height: 44px; padding: 0 5px 0 20px; gap: 12px; font-size: 14px; }
+.topbar .btn-pill .chip { width: 34px; height: 34px; font-size: 16px; }
+.menu-btn { width: 52px; height: 52px; flex: none; border: none; border-radius: 50%; background: var(--text1); color: var(--background); font-size: 20px; display: grid; place-items: center; cursor: pointer; transition: background var(--duration-fast) var(--ease); }
 .menu-btn:hover { background: var(--inverse-line); }
-.hero-word { position: absolute; left: 0; right: 0; top: 104px; text-align: center; font: 800 clamp(96px, 17vw, 236px)/0.9 var(--font-display); text-transform: uppercase; letter-spacing: 0.02em; color: transparent; -webkit-text-stroke: 1px rgba(250, 248, 244, 0.16); pointer-events: none; white-space: nowrap; }
+.hero-word { position: absolute; left: 0; right: 0; top: 88px; text-align: center; font: 800 clamp(96px, 17vw, 236px)/0.9 var(--font-display); text-transform: uppercase; letter-spacing: 0.02em; color: transparent; -webkit-text-stroke: 1px rgba(250, 248, 244, 0.16); pointer-events: none; white-space: nowrap; }
 .hero-body { flex: 1; display: flex; align-items: flex-end; padding: var(--space-3xl) var(--space-3xl) var(--space-3xl); }
 .hero-copy { max-width: 640px; }
 .hero h1 { font: 700 clamp(48px, 7vw, 96px)/0.95 var(--font-display); text-transform: uppercase; margin-bottom: var(--space-lg); }
@@ -117,12 +119,40 @@ img { display: block; max-width: 100%; }
 .call i { width: 48px; height: 48px; border-radius: var(--radius-control); border: 1.5px solid var(--text1); display: grid; place-items: center; font-size: 20px; }
 .call small { display: block; font-size: 12px; color: var(--text2); }
 .call b { font: 600 18px/1.2 var(--font-display); font-variant-numeric: tabular-nums; }
-.collage { display: grid; grid-template-columns: 1.15fr 1fr; grid-template-rows: 1fr 1fr; gap: var(--space-md); height: 560px; position: relative; }
-.collage figure { border-radius: var(--radius-component); overflow: hidden; background: var(--surface2); position: relative; }
-.collage figure:first-child { grid-row: 1 / 3; }
-.collage img { width: 100%; height: 100%; object-fit: cover; }
-.collage .tape { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: var(--accent); }
-.collage-badge { position: absolute; left: -28px; bottom: 32px; background: var(--background); border: 1px solid var(--border-visible); border-radius: var(--radius-component); padding: 12px var(--space-md); display: flex; gap: 12px; align-items: center; font-size: 13px; color: var(--text2); }
+.collage { position: relative; width: 100%; max-width: 480px; justify-self: end; padding: 36px 0 0 36px; isolation: isolate; }
+.collage::before { content: ""; position: absolute; inset: -24px -32px -32px 0; z-index: -1; background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px); background-size: 24px 24px; -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent); mask-image: radial-gradient(closest-side, #000 55%, transparent); }
+.plan { position: relative; aspect-ratio: 440 / 520; display: grid; grid-template-columns: 1.3fr 1fr; grid-template-rows: 1fr 0.8fr 1fr; gap: 6px; padding: 10px; background: var(--text1); border-radius: var(--radius-component); }
+.room { position: relative; margin: 0; overflow: hidden; background: var(--surface2); border-radius: 2px; }
+.room img { width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease); }
+.room:hover img { transform: scale(1.05); }
+.room figcaption { position: absolute; left: 8px; bottom: 8px; display: flex; gap: 6px; align-items: baseline; padding: 6px 8px; border-radius: var(--radius-control); background: var(--background); color: var(--text1); font: 600 12px/1 var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; transition: background var(--duration-fast) var(--ease); }
+.room figcaption span { color: var(--text3); }
+.room:hover figcaption { background: var(--accent); color: var(--on-accent); }
+.room:hover figcaption span { color: inherit; }
+.r-living { grid-column: 1; grid-row: 1 / 3; }
+.r-bath { grid-column: 2; grid-row: 1; }
+.r-kids { grid-column: 2; grid-row: 2 / 4; }
+.r-kitchen { grid-column: 1; grid-row: 3; }
+.laser { position: absolute; left: -14px; right: -14px; top: 8%; height: 2px; z-index: 3; pointer-events: none; background: var(--accent); box-shadow: 0 0 6px 1px var(--accent), 0 0 22px 3px rgba(254, 177, 1, 0.45); animation: laser-sweep 7s ease-in-out infinite alternate; }
+.laser::before { content: ""; position: absolute; left: -5px; top: -4px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--text1); }
+.laser::after { content: "±2 мм"; position: absolute; right: 0; top: -26px; padding: 4px 7px; border-radius: var(--radius-control); background: var(--text1); color: var(--accent); font: 600 11px/1 var(--font-display); letter-spacing: 0.06em; white-space: nowrap; }
+@keyframes laser-sweep { from { top: 8%; } to { top: 90%; } }
+.dim { position: absolute; display: flex; color: var(--text2); font: 500 11px/1 var(--font-display); letter-spacing: 0.06em; }
+.dim > span { position: relative; display: grid; place-items: center; }
+.dim > span::before { content: ""; position: absolute; background: var(--text3); z-index: -1; }
+.dim > span b { font-weight: 500; background: var(--background); padding: 0 6px; }
+.dim-x { left: 36px; right: 0; top: 6px; height: 14px; }
+.dim-x > span { border-left: 1px solid var(--text3); }
+.dim-x > span:last-child { border-right: 1px solid var(--text3); }
+.dim-x > span::before { left: 0; right: 0; top: 50%; height: 1px; }
+.dim-y { top: 36px; bottom: 26px; left: 6px; width: 14px; flex-direction: column; }
+.dim-y > span { border-top: 1px solid var(--text3); }
+.dim-y > span:last-child { border-bottom: 1px solid var(--text3); }
+.dim-y > span::before { top: 0; bottom: 0; left: 50%; width: 1px; }
+.dim-y > span b { writing-mode: vertical-rl; transform: rotate(180deg); padding: 6px 0; }
+.plan-note { display: flex; justify-content: space-between; gap: var(--space-md); margin-top: 10px; font: 500 11px/1 var(--font-display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text3); }
+@media (prefers-reduced-motion: reduce) { .laser { animation: none; top: 46%; } .room:hover img { transform: none; } }
+.collage-badge { position: absolute; left: -12px; bottom: 22%; z-index: 4; background: var(--background); border: 1px solid var(--border-visible); border-radius: var(--radius-component); padding: 12px var(--space-md); display: flex; gap: 12px; align-items: center; font-size: 13px; color: var(--text2); box-shadow: var(--shadow-2); }
 .collage-badge i { font-size: 26px; color: var(--text1); }
 .collage-badge b { display: block; font: 600 15px/1.2 var(--font-display); text-transform: uppercase; color: var(--text1); }
 
@@ -148,6 +178,33 @@ img { display: block; max-width: 100%; }
 .svc.is-active .svc-foot, .svc:hover .svc-foot { border-top-color: var(--inverse-line); }
 .svc.is-active .svc-ico, .svc:hover .svc-ico { background: var(--accent); color: var(--on-accent); }
 .panel-foot { display: flex; justify-content: center; margin-top: var(--space-2xl); }
+.services { position: relative; overflow: hidden; isolation: isolate; }
+.services .container { position: relative; }
+.sketch { position: absolute; top: 24px; right: -60px; width: 560px; z-index: -1; pointer-events: none; color: var(--text3); opacity: 0.55; -webkit-mask-image: radial-gradient(70% 70% at 60% 45%, #000 40%, transparent); mask-image: radial-gradient(70% 70% at 60% 45%, #000 40%, transparent); }
+.sketch .thin { stroke-width: 0.75; stroke-dasharray: 3 4; }
+.sketch text { fill: currentColor; stroke: none; font: 500 11px var(--font-display); letter-spacing: 0.08em; }
+.svc { position: relative; --mark: var(--surface3); }
+.svc::before { content: ""; position: absolute; inset: -7px; pointer-events: none; transition: inset var(--duration-base) var(--ease);
+  background:
+    linear-gradient(var(--mark), var(--mark)) top left / 12px 1.5px no-repeat, linear-gradient(var(--mark), var(--mark)) top left / 1.5px 12px no-repeat,
+    linear-gradient(var(--mark), var(--mark)) top right / 12px 1.5px no-repeat, linear-gradient(var(--mark), var(--mark)) top right / 1.5px 12px no-repeat,
+    linear-gradient(var(--mark), var(--mark)) bottom left / 12px 1.5px no-repeat, linear-gradient(var(--mark), var(--mark)) bottom left / 1.5px 12px no-repeat,
+    linear-gradient(var(--mark), var(--mark)) bottom right / 12px 1.5px no-repeat, linear-gradient(var(--mark), var(--mark)) bottom right / 1.5px 12px no-repeat; }
+.svc-no { position: absolute; top: var(--space-lg); right: var(--space-lg); font: 500 12px/1 var(--font-display); letter-spacing: 0.08em; color: var(--text3); font-variant-numeric: tabular-nums; }
+.svc:hover, .svc.is-active { z-index: 2; }
+.svc:hover, .svc.is-active { --mark: var(--accent); }
+.svc:hover::before, .svc.is-active::before { inset: -11px; }
+.svc:hover .svc-no, .svc.is-active .svc-no { color: var(--accent); }
+/* when another card is hovered, the default-active card steps back */
+.svc-grid:hover .svc.is-active:not(:hover) { background: var(--background); color: var(--text1); border-color: var(--border); z-index: 1; }
+.svc-grid:hover .svc.is-active:not(:hover) p, .svc-grid:hover .svc.is-active:not(:hover) .svc-price { color: var(--text2); }
+.svc-grid:hover .svc.is-active:not(:hover) .svc-price b { color: var(--text1); }
+.svc-grid:hover .svc.is-active:not(:hover) .svc-foot { border-top-color: var(--border); }
+.svc-grid:hover .svc.is-active:not(:hover) .svc-ico { background: var(--accent-subtle); color: var(--text1); }
+.svc-grid:hover .svc.is-active:not(:hover) .svc-no { color: var(--text3); }
+.svc-grid:hover .svc.is-active:not(:hover) { --mark: var(--surface3); }
+.svc-grid:hover .svc.is-active:not(:hover)::before { inset: -7px; }
+@media (max-width: 639px) { .sketch { width: 360px; right: -120px; } }
 
 /* ── WHY PANEL (dark) ─────────────────────────────── */
 .why { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--space-3xl); align-items: start; }
@@ -179,6 +236,41 @@ img { display: block; max-width: 100%; }
 .proj-tag { position: absolute; top: -13px; left: var(--space-md); height: 26px; padding: 0 10px; border-radius: var(--radius-pill); background: var(--accent); color: var(--on-accent); font: 600 12px/26px var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; }
 .proj-plate h3 { font: 600 18px/1.2 var(--font-display); text-transform: uppercase; padding-bottom: 10px; margin-bottom: 8px; border-bottom: 1px solid var(--inverse-line); }
 .proj-plate p { font-size: 13px; color: var(--text4); }
+
+/* ── BLOG ─────────────────────────────── */
+.blog { padding: var(--space-4xl) 0; }
+.blog-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: var(--space-xl); align-items: stretch; }
+.post-feature { position: relative; min-height: 520px; display: flex; flex-direction: column; justify-content: flex-end; border-radius: var(--radius-component); overflow: hidden; background: var(--inverse-bg); color: var(--inverse-text); text-decoration: none; }
+.post-feature img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease); }
+.post-feature::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(31, 28, 23, 0.94) 0%, rgba(31, 28, 23, 0.55) 45%, rgba(31, 28, 23, 0) 75%); }
+.post-feature:hover img { transform: scale(1.03); }
+.post-feature .post-body { position: relative; z-index: 1; padding: var(--space-xl); }
+.post-feature .tape { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: var(--accent); z-index: 1; }
+.post-tag { display: inline-block; height: 26px; padding: 0 10px; margin-bottom: var(--space-md); border-radius: var(--radius-pill); background: var(--accent); color: var(--on-accent); font: 600 12px/26px var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; }
+.post-feature h3 { font: 700 clamp(26px, 2.6vw, 34px)/1.05 var(--font-display); text-transform: uppercase; margin-bottom: var(--space-md); max-width: 18ch; }
+.post-feature p { font-size: 15px; color: var(--text4); max-width: 44ch; margin-bottom: var(--space-lg); }
+.post-feature .link { color: var(--inverse-text); }
+.post-sheet { display: flex; flex-direction: column; border: 1.5px solid var(--text1); border-radius: var(--radius-component); overflow: hidden; }
+.sheet-row { display: grid; grid-template-columns: 56px 1fr 128px 52px; text-decoration: none; color: var(--text1); }
+.sheet-row > * { display: flex; align-items: center; padding: 0 var(--space-md); }
+.sheet-row > * + * { border-left: 1px solid var(--border); }
+.sheet-head { background: var(--text1); color: var(--inverse-text); font: 500 11px/1 var(--font-display); letter-spacing: 0.08em; text-transform: uppercase; }
+.sheet-head > * { height: 36px; }
+.sheet-head > * + * { border-left-color: var(--inverse-line); }
+.post-row { flex: 1; min-height: 96px; border-top: 1px solid var(--border); transition: background var(--duration-fast) var(--ease); }
+.sheet-head + .post-row { border-top: 0; }
+.post-row .no { justify-content: center; padding: 0; font: 600 14px/1 var(--font-display); color: var(--text3); font-variant-numeric: tabular-nums; transition: background var(--duration-fast) var(--ease), color var(--duration-fast) var(--ease); }
+.post-row h3 { font: 600 17px/1.2 var(--font-display); text-transform: uppercase; padding-top: var(--space-md); padding-bottom: var(--space-md); }
+.post-row .cat { font-size: 13px; color: var(--text2); }
+.post-row .go { justify-content: center; padding: 0; font-size: 18px; }
+.post-row .go i { transition: transform var(--duration-base) var(--ease); }
+.post-row:hover { background: var(--accent-subtle); }
+.post-row:hover .no { background: var(--accent); color: var(--on-accent); }
+.post-row:hover .go i { transform: rotate(45deg); }
+.sheet-foot { border-top: 1.5px solid var(--text1); font: 500 11px/1 var(--font-display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text3); }
+.sheet-foot > * { height: 36px; }
+.sheet-foot > :first-child { grid-column: 1 / 3; }
+.sheet-foot > :nth-child(2) { grid-column: 3 / 5; }
 
 /* ── MARQUEE ─────────────────────────────── */
 .marquee { overflow: hidden; padding: var(--space-lg) 0 var(--space-4xl); }
@@ -231,13 +323,38 @@ img { display: block; max-width: 100%; }
 .contact-info .contact-word { margin-top: auto; padding-top: var(--space-xl); font: 800 88px/0.9 var(--font-display); text-transform: uppercase; color: transparent; -webkit-text-stroke: 1px var(--text2); }
 
 /* ── FOOTER PANEL ─────────────────────────────── */
-.footer { margin: var(--space-md) 0 var(--space-md); border-radius: var(--radius-panel); background: var(--surface1); padding: var(--space-3xl) 0 var(--space-lg); }
+.footer { position: relative; margin: var(--space-md) 0 var(--space-md); border-radius: var(--radius-panel); background: var(--surface1); overflow: hidden; }
+.tape-measure { position: relative; height: 44px; background: var(--accent); color: var(--on-accent); padding-left: 28px; overflow: hidden; box-shadow: inset 0 -1px 0 rgba(31, 28, 23, 0.18); }
+.tape-measure::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 20px; background: linear-gradient(90deg, var(--text2), var(--text3) 60%, var(--text2)); box-shadow: 2px 0 0 rgba(31, 28, 23, 0.25); z-index: 1; }
+.tape-scale { position: absolute; inset: 0 0 0 28px; display: flex; background:
+  repeating-linear-gradient(90deg, var(--on-accent) 0 1.5px, transparent 1.5px 40px) top left / 100% 20px no-repeat,
+  repeating-linear-gradient(90deg, var(--on-accent) 0 1px, transparent 1px 20px) top left / 100% 13px no-repeat,
+  repeating-linear-gradient(90deg, var(--on-accent) 0 1px, transparent 1px 4px) top left / 100% 7px no-repeat; }
+.tape-scale span { flex: none; width: 40px; padding: 22px 0 0 4px; font: 700 13px/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.tape-scale span:nth-child(10n) { color: #C0392B; }
+.tape-label { position: absolute; right: var(--space-lg); top: 50%; transform: translateY(-50%); z-index: 1; padding: 6px 10px; border-radius: var(--radius-control); background: var(--text1); color: var(--accent); font: 600 12px/1 var(--font-display); letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+.tape-label:hover { background: var(--inverse-line); }
+.foot-main { padding-top: var(--space-3xl); }
 .foot-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: var(--space-xl); padding-bottom: var(--space-2xl); border-bottom: 1px solid var(--border-visible); }
 .foot-grid > div > p { color: var(--text2); font-size: 14px; margin-top: var(--space-md); max-width: 36ch; }
 .foot-col h4 { font: 500 13px/1.2 var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text2); margin-bottom: var(--space-md); }
-.foot-col a { display: block; color: var(--text1); text-decoration: none; font-size: 14px; padding: 5px 0; }
+.foot-col a { display: flex; align-items: center; gap: 8px; color: var(--text1); text-decoration: none; font-size: 14px; padding: 5px 0; }
+.foot-col a i { font-size: 16px; color: var(--text2); }
 .foot-col a:hover { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
-.legal { display: flex; justify-content: space-between; gap: var(--space-md); padding-top: var(--space-lg); font-size: 13px; color: var(--text3); flex-wrap: wrap; }
+.legal { display: flex; justify-content: space-between; align-items: center; gap: var(--space-md); padding-top: var(--space-lg); font-size: 13px; color: var(--text3); flex-wrap: wrap; }
+.to-top { display: inline-flex; align-items: center; gap: 10px; color: var(--text1); text-decoration: none; font: 600 13px/1 var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; }
+.to-top i { width: 36px; height: 36px; border-radius: 50%; background: var(--text1); color: var(--background); display: grid; place-items: center; font-size: 16px; transition: transform var(--duration-base) var(--ease); }
+.to-top:hover i { transform: translateY(-3px); }
+.level { position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); height: 60px; margin: var(--space-2xl) var(--space-lg) var(--space-lg); padding: 0 var(--space-lg); border-radius: var(--radius-component); background: linear-gradient(180deg, #3A352D 0%, var(--text1) 55%); color: var(--text4); font: 500 12px/1 var(--font-display); letter-spacing: 0.08em; text-transform: uppercase; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), var(--shadow-2); }
+.level::before, .level::after { content: ""; position: absolute; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: var(--text3); }
+.level::before { left: 10px; } .level::after { right: 10px; }
+.level b { color: var(--inverse-text); font-weight: 600; }
+.vial { position: absolute; left: 50%; top: 50%; width: 240px; height: 28px; transform: translate(-50%, -50%); border-radius: var(--radius-pill); overflow: hidden; background: linear-gradient(180deg, #FFE38A 0%, var(--accent) 55%, #E09A00 100%); box-shadow: inset 0 0 0 1.5px rgba(31, 28, 23, 0.55), inset 0 3px 4px rgba(255, 255, 255, 0.45), 0 0 0 4px #2A2620; }
+.vial::before, .vial::after { content: ""; position: absolute; top: 0; bottom: 0; width: 2px; background: rgba(31, 28, 23, 0.75); z-index: 2; }
+.vial::before { left: calc(50% - 26px); } .vial::after { left: calc(50% + 24px); }
+.bubble { position: absolute; left: 50%; top: 50%; width: 40px; height: 18px; margin: -9px 0 0 -20px; border-radius: 50%; background: radial-gradient(ellipse at 40% 35%, #FFFFFF 0%, #FFF6D6 45%, rgba(255, 246, 214, 0.6) 100%); box-shadow: inset 0 -2px 3px rgba(224, 154, 0, 0.5); transform: translateX(var(--bx, 0px)); transition: transform 900ms cubic-bezier(0.34, 1.56, 0.64, 1); z-index: 1; }
+.level.is-level .lvl-ok { color: var(--accent); }
+.lvl-ok { transition: color var(--duration-base) var(--ease); }
 
 .mobile-cta { display: none; }
 
@@ -269,8 +386,11 @@ img { display: block; max-width: 100%; }
   .prices-head { gap: var(--space-md); }
   .why-head { flex-direction: column; align-items: flex-start; }
   .proj-grid { grid-template-columns: 1fr 1fr; }
+  .blog-grid { grid-template-columns: 1fr; }
+  .post-feature { min-height: 440px; }
   .foot-grid { grid-template-columns: 1fr 1fr; }
   .collage-badge { left: var(--space-md); }
+  .collage { justify-self: center; }
   .hero-tag { display: none; }
 }
 @media (max-width: 639px) {
@@ -278,16 +398,18 @@ img { display: block; max-width: 100%; }
   .container { padding: 0 var(--space-md); }
   .hero { min-height: 640px; margin-top: 8px; }
   .hero::after { background: linear-gradient(0deg, rgba(31, 28, 23, 0.94) 0%, rgba(31, 28, 23, 0.7) 55%, rgba(31, 28, 23, 0.3) 100%); }
-  .topbar { margin: 8px 8px 0; height: 64px; padding: 0 6px 0 var(--space-md); }
+  .topbar { margin: 8px 8px 0; height: 56px; padding: 0 5px 0 var(--space-md); }
   .topbar .btn, .tb-icon, .tb-divider { display: none; }
-  .menu-btn { width: 52px; height: 52px; font-size: 20px; }
-  .hero-word { top: 96px; font-size: 96px; }
+  .menu-btn { width: 46px; height: 46px; font-size: 18px; }
+  .hero-word { top: 80px; font-size: 96px; }
   .hero-body { padding: var(--space-xl) var(--space-md); }
   .hero-cta .btn { width: 100%; justify-content: space-between; }
   .stats { gap: var(--space-lg) var(--space-md); padding: var(--space-2xl) 0 var(--space-3xl); }
   .stat p { display: none; }
-  .collage { height: 420px; }
   .collage-badge { display: none; }
+  .collage { padding-left: 0; }
+  .dim-x { left: 0; }
+  .dim-y { display: none; }
   .quote-card { flex-direction: column; align-items: flex-start; }
   .panel { padding: var(--space-3xl) 0; }
   .svc-grid, .proj-grid, .price-tabs { grid-template-columns: 1fr; }
@@ -297,6 +419,18 @@ img { display: block; max-width: 100%; }
   .proj-head { flex-direction: column; align-items: flex-start; }
   .proj { aspect-ratio: 4 / 5; }
   .projects { padding: var(--space-3xl) 0; }
+  .blog { padding: var(--space-3xl) 0; }
+  .tape-label { right: 8px; padding: 5px 8px; font-size: 11px; }
+  .foot-main { padding-top: var(--space-2xl); }
+  .foot-grid > div:first-child { grid-column: 1 / -1; }
+  .level { margin: var(--space-xl) var(--space-sm) var(--space-sm); padding: 0 var(--space-md); height: 56px; }
+  .level > span:not(.vial) { display: none; }
+  .vial { width: min(240px, 70%); }
+  .sheet-row { grid-template-columns: 44px 1fr 44px; }
+  .sheet-row .cat { display: none; }
+  .sheet-foot { grid-template-columns: 1fr auto; }
+  .sheet-foot > :first-child, .sheet-foot > :nth-child(2) { grid-column: auto; }
+  .post-feature .post-body { padding: var(--space-lg); }
   .marquee { padding: 0 0 var(--space-3xl); }
   .turnkey { flex-direction: column; align-items: flex-start; }
   .contact { margin-top: var(--space-3xl); }
@@ -377,28 +511,48 @@ img { display: block; max-width: 100%; }
         </div>
       </div>
       <div class="collage">
-        <figure><img src="assets/palm-wallpaper-panels.jpg" alt="Обои с пальмовыми листьями и стеновые панели"><div class="tape"></div></figure>
-        <figure><img src="assets/herringbone-install.jpg" alt="Укладка паркета ёлочкой"></figure>
-        <figure><img src="assets/wall-moldings.jpg" alt="Стена с молдингами в процессе отделки"></figure>
+        <div class="dim dim-x" aria-hidden="true"><span style="flex:1.3"><b>4 200</b></span><span style="flex:1"><b>3 200</b></span></div>
+        <div class="dim dim-y" aria-hidden="true"><span style="flex:1.8"><b>5 400</b></span><span style="flex:1"><b>3 000</b></span></div>
+        <div class="plan">
+          <figure class="room r-living"><img src="assets/living-room.jpg" alt="Гостиная после ремонта"><figcaption><span>01</span>Гостиная</figcaption></figure>
+          <figure class="room r-bath"><img src="assets/gold-bathtub.jpg" alt="Ванная с золотой ванной"><figcaption><span>02</span>Ванная</figcaption></figure>
+          <figure class="room r-kids"><img src="assets/kids-room-moldings.jpg" alt="Детская с молдингами"><figcaption><span>03</span>Детская</figcaption></figure>
+          <figure class="room r-kitchen"><img src="assets/kitchen.jpg" alt="Кухня после ремонта"><figcaption><span>04</span>Кухня</figcaption></figure>
+          <span class="laser" aria-hidden="true"></span>
+        </div>
+        <div class="plan-note"><span>План · М 1:50</span><span>Только наши объекты</span></div>
         <div class="collage-badge"><i class="icon icon-file-check"></i><span><b>Договор и ИП</b>Гарантия на работы</span></div>
       </div>
     </section>
   </div>
 
   <!-- SERVICES -->
-  <section class="panel panel-light">
+  <section class="panel panel-light services">
+    <svg class="sketch" viewBox="0 0 520 380" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true">
+      <path d="M260 340 L433 240 L260 140 L87 240 Z"/>
+      <path d="M87 240 L87 110 L260 10 L260 140 M260 10 L433 110 L433 240"/>
+      <path class="thin" d="M216.8 315 L389.8 215 M173.5 290 L346.5 190 M130.3 265 L303.3 165 M303.3 315 L130.3 215 M346.5 290 L173.5 190 M389.8 265 L216.8 165"/>
+      <path d="M312 125 L372.5 160 L372.5 100 L312 65 Z M342 142.5 L342 82.5 M312 95 L372.5 130"/>
+      <path d="M147.5 205 L147.5 110 L190.8 85 L190.8 180"/>
+      <path class="thin" d="M147.5 205 Q175 215 190.8 180"/>
+      <path d="M277 350 L450 250 M272 341 L282 359 M445 241 L455 259"/>
+      <text transform="translate(356 314) rotate(-30)">4 200</text>
+      <path d="M66 240 L66 110 M60 240 L72 240 M60 110 L72 110"/>
+      <text transform="translate(60 196) rotate(-90)">2 700</text>
+      <text x="300" y="30">Разрез · М 1:50</text>
+    </svg>
     <div class="container">
       <div class="section-head">
         <div class="eyebrow center">Услуги</div>
         <h2 class="h2">Все виды отделочных<br>и строительных работ</h2>
       </div>
       <div class="svc-grid">
-        <article class="svc"><div class="svc-top"><span class="svc-ico"><i class="icon icon-house"></i></span><h3>Ремонт<br>под ключ</h3></div><p>С нуля до заселения: черновые работы, инженерка, чистовая отделка.</p><div class="svc-foot"><span class="svc-price">после замера</span><i class="icon icon-arrow-up-right"></i></div></article>
-        <article class="svc is-active"><div class="svc-top"><span class="svc-ico"><i class="icon icon-layers"></i></span><h3>Полы</h3></div><p>Стяжка, наливной пол, ламинат, паркет, кварцвинил ёлочкой на клей.</p><div class="svc-foot"><span class="svc-price">от<b>1&#8239;500</b>тг/м²</span><i class="icon icon-arrow-up-right"></i></div></article>
-        <article class="svc"><div class="svc-top"><span class="svc-ico"><i class="icon icon-paint-roller"></i></span><h3>Стены<br>и обои</h3></div><p>Гипсовая штукатурка, левкас под покраску, обои, фотообои, стеклохолст.</p><div class="svc-foot"><span class="svc-price">от<b>1&#8239;000</b>тг/м²</span><i class="icon icon-arrow-up-right"></i></div></article>
-        <article class="svc"><div class="svc-top"><span class="svc-ico"><i class="icon icon-paintbrush"></i></span><h3>Фрески<br>и декор</h3></div><p>Фрески, шёлк, песок, арт-бетон, травертин и другие покрытия.</p><div class="svc-foot"><span class="svc-price">от<b>3&#8239;500</b>тг/м²</span><i class="icon icon-arrow-up-right"></i></div></article>
-        <article class="svc"><div class="svc-top"><span class="svc-ico"><i class="icon icon-square-dashed"></i></span><h3>ГКЛ<br>и потолки</h3></div><p>Перегородки, стены, потолки, в том числе под парящий профиль.</p><div class="svc-foot"><span class="svc-price">от<b>2&#8239;700</b>тг/м²</span><i class="icon icon-arrow-up-right"></i></div></article>
-        <article class="svc"><div class="svc-top"><span class="svc-ico"><i class="icon icon-plug-zap"></i></span><h3>Электрика<br>и сантехника</h3></div><p>Черновая и чистовая. Трассы по уровню, пока их не закрыли стены.</p><div class="svc-foot"><span class="svc-price">по договорённости</span><i class="icon icon-arrow-up-right"></i></div></article>
+        <article class="svc"><span class="svc-no">01</span><div class="svc-top"><span class="svc-ico"><i class="icon icon-house"></i></span><h3>Ремонт<br>под ключ</h3></div><p>С нуля до заселения: черновые работы, инженерка, чистовая отделка.</p><div class="svc-foot"><span class="svc-price">после замера</span><i class="icon icon-arrow-up-right"></i></div></article>
+        <article class="svc is-active"><span class="svc-no">02</span><div class="svc-top"><span class="svc-ico"><i class="icon icon-layers"></i></span><h3>Полы</h3></div><p>Стяжка, наливной пол, ламинат, паркет, кварцвинил ёлочкой на клей.</p><div class="svc-foot"><span class="svc-price">от<b>1&#8239;500</b>тг/м²</span><i class="icon icon-arrow-up-right"></i></div></article>
+        <article class="svc"><span class="svc-no">03</span><div class="svc-top"><span class="svc-ico"><i class="icon icon-paint-roller"></i></span><h3>Стены<br>и обои</h3></div><p>Гипсовая штукатурка, левкас под покраску, обои, фотообои, стеклохолст.</p><div class="svc-foot"><span class="svc-price">от<b>1&#8239;000</b>тг/м²</span><i class="icon icon-arrow-up-right"></i></div></article>
+        <article class="svc"><span class="svc-no">04</span><div class="svc-top"><span class="svc-ico"><i class="icon icon-paintbrush"></i></span><h3>Фрески<br>и декор</h3></div><p>Фрески, шёлк, песок, арт-бетон, травертин и другие покрытия.</p><div class="svc-foot"><span class="svc-price">от<b>3&#8239;500</b>тг/м²</span><i class="icon icon-arrow-up-right"></i></div></article>
+        <article class="svc"><span class="svc-no">05</span><div class="svc-top"><span class="svc-ico"><i class="icon icon-square-dashed"></i></span><h3>ГКЛ<br>и потолки</h3></div><p>Перегородки, стены, потолки, в том числе под парящий профиль.</p><div class="svc-foot"><span class="svc-price">от<b>2&#8239;700</b>тг/м²</span><i class="icon icon-arrow-up-right"></i></div></article>
+        <article class="svc"><span class="svc-no">06</span><div class="svc-top"><span class="svc-ico"><i class="icon icon-plug-zap"></i></span><h3>Электрика<br>и сантехника</h3></div><p>Черновая и чистовая. Трассы по уровню, пока их не закрыли стены.</p><div class="svc-foot"><span class="svc-price">по договорённости</span><i class="icon icon-arrow-up-right"></i></div></article>
       </div>
       <div class="panel-foot"><a class="btn btn-primary" href="#">Весь прайс<span class="chip"><i class="icon icon-arrow-right"></i></span></a></div>
     </div>
@@ -473,6 +627,36 @@ img { display: block; max-width: 100%; }
     </div>
   </section>
 
+  <!-- BLOG -->
+  <section class="blog">
+    <div class="container">
+      <div class="proj-head">
+        <div><div class="eyebrow">Блог</div><h2 class="h2">Ремонт по слоям:<br>что скрыто под отделкой</h2></div>
+        <a class="link" href="#">Все статьи <i class="icon icon-arrow-right"></i></a>
+      </div>
+      <div class="blog-grid">
+        <a class="post-feature" href="#">
+          <img src="assets/self-leveling-floor.jpg" alt="Залитый наливной пол" loading="lazy">
+          <div class="post-body">
+            <span class="post-tag">Полы</span>
+            <h3>Наливной пол с перепадом 2&nbsp;мм: как мы готовим основание</h3>
+            <p>Демпферная лента, грунт в два слоя, маяки и заливка. Пошагово, с фото с нашего объекта.</p>
+            <span class="link">Читать статью <i class="icon icon-arrow-right"></i></span>
+          </div>
+          <span class="tape"></span>
+        </a>
+        <div class="post-sheet">
+          <div class="sheet-row sheet-head"><span>№</span><span>Статья</span><span>Раздел</span><span></span></div>
+          <a class="sheet-row post-row" href="#"><span class="no">02</span><h3>Кварцвинил ёлочкой на клей: этапы монтажа</h3><span class="cat">Полы</span><span class="go"><i class="icon icon-arrow-up-right"></i></span></a>
+          <a class="sheet-row post-row" href="#"><span class="no">03</span><h3>Фрески: какая подготовка стен нужна до монтажа</h3><span class="cat">Стены и декор</span><span class="go"><i class="icon icon-arrow-up-right"></i></span></a>
+          <a class="sheet-row post-row" href="#"><span class="no">04</span><h3>Электрика до чистовой: что прячется за красивым интерьером</h3><span class="cat">Инженерка</span><span class="go"><i class="icon icon-arrow-up-right"></i></span></a>
+          <a class="sheet-row post-row" href="#"><span class="no">05</span><h3>Из чего складывается смета ремонта в Алматы</h3><span class="cat">Цены</span><span class="go"><i class="icon icon-arrow-up-right"></i></span></a>
+          <div class="sheet-row sheet-foot" aria-hidden="true"><span>Coolstroy · Алматы · блог</span><span>Лист 1 из 3</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- CONTACT -->
   <section class="contact on-dark">
     <form class="contact-form" onsubmit="return false">
@@ -497,14 +681,23 @@ img { display: block; max-width: 100%; }
 
   <!-- FOOTER -->
   <footer class="footer">
-    <div class="container">
-      <div class="foot-grid">
-        <div><a class="logo" href="#"><img src="assets/logo-avatar.jpg" alt=""><span>COOLSTROY</span></a><p>Строительная компания. Ремонт квартир, домов и коммерческих помещений в Алматы.</p></div>
-        <div class="foot-col"><h4>Услуги</h4><a href="#">Ремонт под ключ</a><a href="#">Полы</a><a href="#">Стены и декор</a><a href="#">Электрика и сантехника</a></div>
-        <div class="foot-col"><h4>Компания</h4><a href="#">Готовые работы</a><a href="#">Прайс</a><a href="#">О нас</a></div>
-        <div class="foot-col"><h4>Связь</h4><a href="#">WhatsApp</a><a href="#">Instagram</a><a href="#">+7 771 981 00 51</a></div>
+    <div class="tape-measure" aria-hidden="true"><div class="tape-scale"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span>31</span><span>32</span><span>33</span><span>34</span><span>35</span><span>36</span><span>37</span><span>38</span><span>39</span><span>40</span><span>41</span><span>42</span><span>43</span><span>44</span><span>45</span><span>46</span><span>47</span><span>48</span><span>49</span><span>50</span><span>51</span><span>52</span><span>53</span><span>54</span><span>55</span><span>56</span><span>57</span><span>58</span><span>59</span><span>60</span></div></div>
+    <a class="tape-label" href="#">Замер бесплатно<i class="icon icon-arrow-right"></i></a>
+    <div class="foot-main">
+      <div class="container">
+        <div class="foot-grid">
+          <div><a class="logo" href="#"><img src="assets/logo-avatar.jpg" alt=""><span>COOLSTROY</span></a><p>Строительная компания. Ремонт квартир, домов и коммерческих помещений в Алматы.</p></div>
+          <div class="foot-col"><h4>Услуги</h4><a href="#">Ремонт под ключ</a><a href="#">Полы</a><a href="#">Стены и декор</a><a href="#">Электрика и сантехника</a></div>
+          <div class="foot-col"><h4>Компания</h4><a href="#">Готовые работы</a><a href="#">Прайс</a><a href="#">Блог</a><a href="#">О нас</a></div>
+          <div class="foot-col"><h4>Связь</h4><a href="#"><i class="icon icon-message-circle"></i>WhatsApp</a><a href="#"><i class="icon icon-instagram"></i>Instagram</a><a href="#"><i class="icon icon-phone"></i>+7 771 981 00 51</a><a href="#"><i class="icon icon-map-pin"></i>Алматы</a></div>
+        </div>
+        <div class="legal"><span>© 2026 Coolstroy, ИП · Алматы, Казахстан</span><a class="to-top" href="#">Наверх<i class="icon icon-arrow-up"></i></a></div>
       </div>
-      <div class="legal"><span>© 2026 Coolstroy, ИП</span><span>Алматы, Казахстан</span></div>
+      <div class="level is-level" aria-hidden="true">
+        <span class="lvl-ok">Сделано ровно</span>
+        <span class="vial"><span class="bubble"></span></span>
+        <span><b>±2 мм</b> по всей плоскости</span>
+      </div>
     </div>
   </footer>
 </div>
@@ -521,6 +714,26 @@ img { display: block; max-width: 100%; }
 
 <script>
 document.querySelectorAll('a:not(.view-link)').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+</script>
+<script>
+(() => {
+  const footer = document.querySelector('.footer');
+  const level = document.querySelector('.level');
+  const bubble = document.querySelector('.bubble');
+  if (!footer || !bubble || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const MAX = 96;
+  footer.addEventListener('mousemove', (e) => {
+    const r = footer.getBoundingClientRect();
+    const dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
+    const x = Math.max(-MAX, Math.min(MAX, -dx * MAX));
+    bubble.style.setProperty('--bx', x.toFixed(1) + 'px');
+    level.classList.toggle('is-level', Math.abs(x) < 14);
+  });
+  footer.addEventListener('mouseleave', () => {
+    bubble.style.setProperty('--bx', '0px');
+    level.classList.add('is-level');
+  });
+})();
 </script>
 </body>
 </html>
