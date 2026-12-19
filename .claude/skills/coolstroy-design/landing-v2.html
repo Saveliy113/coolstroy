@@ -26,6 +26,8 @@
   --ease: cubic-bezier(0.2, 0, 0, 1); --duration-fast: 150ms; --duration-base: 200ms;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+section[id] { scroll-margin-top: 88px; }
 body { background: var(--background); color: var(--text1); font: 400 16px/1.55 var(--font-body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 img { display: block; max-width: 100%; }
 .shell { max-width: 1360px; margin: 0 auto; padding: 0 var(--space-md); }
@@ -349,9 +351,9 @@ img { display: block; max-width: 100%; }
 .ci b { font: 600 18px/1.2 var(--font-display); font-variant-numeric: tabular-nums; }
 .contact-info .contact-word { margin-top: auto; padding-top: var(--space-xl); font: 800 88px/0.9 var(--font-display); text-transform: uppercase; color: transparent; -webkit-text-stroke: 1px var(--text2); }
 
-/* ── FOOTER PANEL ─────────────────────────────── */
-.footer { position: relative; margin: var(--space-md) 0 var(--space-md); border-radius: var(--radius-panel); background: var(--surface1); overflow: hidden; }
-.tape-measure { position: relative; height: 44px; background: var(--accent); color: var(--on-accent); padding-left: 28px; overflow: hidden; box-shadow: inset 0 -1px 0 rgba(31, 28, 23, 0.18); }
+/* ── SCROLL TAPE DIVIDER ──────────────────────── */
+.tape-track { position: relative; margin: var(--space-md) 0; height: 44px; border-radius: var(--radius-control); background: var(--surface2); overflow: hidden; box-shadow: inset 0 1px 2px rgba(31, 28, 23, 0.08); }
+.tape-measure { position: relative; height: 44px; background: var(--accent); color: var(--on-accent); padding-left: 28px; overflow: hidden; box-shadow: inset 0 -1px 0 rgba(31, 28, 23, 0.18); clip-path: inset(0 calc((1 - var(--tape-p, 1)) * 92%) 0 0); will-change: clip-path; }
 .tape-measure::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 20px; background: linear-gradient(90deg, var(--text2), var(--text3) 60%, var(--text2)); box-shadow: 2px 0 0 rgba(31, 28, 23, 0.25); z-index: 1; }
 .tape-scale { position: absolute; inset: 0 0 0 28px; display: flex; background:
   repeating-linear-gradient(90deg, var(--on-accent) 0 1.5px, transparent 1.5px 40px) top left / 100% 20px no-repeat,
@@ -359,20 +361,23 @@ img { display: block; max-width: 100%; }
   repeating-linear-gradient(90deg, var(--on-accent) 0 1px, transparent 1px 4px) top left / 100% 7px no-repeat; }
 .tape-scale span { flex: none; width: 40px; padding: 22px 0 0 4px; font: 700 13px/1 var(--font-display); font-variant-numeric: tabular-nums; }
 .tape-scale span:nth-child(10n) { color: #C0392B; }
-.tape-label { position: absolute; right: var(--space-lg); top: 22px; transform: translateY(-50%); z-index: 1; padding: 6px 10px; border-radius: var(--radius-control); background: var(--text1); color: var(--accent); font: 600 12px/1 var(--font-display); letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
-.tape-label:hover { background: var(--inverse-line); }
+/* ── FOOTER PANEL ─────────────────────────────── */
+.footer { position: relative; margin: var(--space-md) 0 var(--space-md); }
 .foot-main { padding-top: var(--space-3xl); }
-.foot-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: var(--space-xl); padding-bottom: var(--space-2xl); border-bottom: 1px solid var(--border-visible); }
-.foot-grid > div > p { color: var(--text2); font-size: 14px; margin-top: var(--space-md); max-width: 36ch; }
+.foot-grid { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-2xl); padding-bottom: var(--space-md); }
+.foot-brand { max-width: 36ch; }
+.foot-brand > p { color: var(--text2); font-size: 14px; margin-top: var(--space-md); }
+.foot-nav { display: flex; gap: var(--space-3xl); text-align: right; }
 .foot-col h4 { font: 500 13px/1.2 var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text2); margin-bottom: var(--space-md); }
-.foot-col a { display: flex; align-items: center; gap: 8px; color: var(--text1); text-decoration: none; font-size: 14px; padding: 5px 0; }
+.foot-col a { display: flex; align-items: center; justify-content: flex-end; gap: 8px; color: var(--text1); text-decoration: none; font-size: 14px; padding: 5px 0; }
 .foot-col a i { font-size: 16px; color: var(--text2); }
 .foot-col a:hover { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
-.legal { display: flex; justify-content: space-between; align-items: center; gap: var(--space-md); padding-top: var(--space-lg); font-size: 13px; color: var(--text3); flex-wrap: wrap; }
+.legal { display: flex; justify-content: flex-end; align-items: center; gap: var(--space-md); padding-top: var(--space-lg); font-size: 13px; color: var(--text3); flex-wrap: wrap; }
+.foot-top-row { display: flex; justify-content: flex-end; padding-top: var(--space-sm); }
 .to-top { display: inline-flex; align-items: center; gap: 10px; color: var(--text1); text-decoration: none; font: 600 13px/1 var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; }
 .to-top i { width: 36px; height: 36px; border-radius: 50%; background: var(--text1); color: var(--background); display: grid; place-items: center; font-size: 16px; transition: transform var(--duration-base) var(--ease); }
 .to-top:hover i { transform: translateY(-3px); }
-.level { position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); height: 60px; margin: var(--space-2xl) var(--space-lg) var(--space-lg); padding: 0 var(--space-lg); border-radius: var(--radius-component); background: linear-gradient(180deg, #3A352D 0%, var(--text1) 55%); color: var(--text4); font: 500 12px/1 var(--font-display); letter-spacing: 0.08em; text-transform: uppercase; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), var(--shadow-2); }
+.level { position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); height: 60px; margin: 0; padding: 0 var(--space-lg); border-radius: var(--radius-component); background: linear-gradient(180deg, #3A352D 0%, var(--text1) 55%); color: var(--text4); font: 500 12px/1 var(--font-display); letter-spacing: 0.08em; text-transform: uppercase; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), var(--shadow-2); }
 .level::before, .level::after { content: ""; position: absolute; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: var(--text3); }
 .level::before { left: 10px; } .level::after { right: 10px; }
 .level b { color: var(--inverse-text); font-weight: 600; }
@@ -417,7 +422,7 @@ img { display: block; max-width: 100%; }
   .proj-grid { grid-template-columns: 1fr 1fr; }
   .blog-grid { grid-template-columns: 1fr; }
   .post-feature { min-height: 440px; }
-  .foot-grid { grid-template-columns: 1fr 1fr; }
+  .foot-grid { flex-wrap: wrap; }
   .collage-badge { left: var(--space-md); }
   .collage { justify-self: center; }
   .hero-tag { display: none; }
@@ -451,7 +456,9 @@ img { display: block; max-width: 100%; }
   .blog { padding: var(--space-3xl) 0; }
   .tape-label { right: 8px; padding: 5px 8px; font-size: 11px; }
   .foot-main { padding-top: var(--space-2xl); }
-  .foot-grid > div:first-child { grid-column: 1 / -1; }
+  .foot-grid { flex-direction: column; }
+  .foot-nav { text-align: left; gap: var(--space-2xl); }
+  .foot-col a { justify-content: flex-start; }
   .level { margin: var(--space-xl) var(--space-sm) var(--space-sm); padding: 0 var(--space-md); height: 56px; }
   .lvl-brand { display: none; }
   .vial { position: relative; left: auto; top: auto; transform: none; width: auto; flex: 1; max-width: 140px; }
@@ -483,19 +490,19 @@ img { display: block; max-width: 100%; }
 <div class="shell">
 
   <!-- HERO -->
-  <section class="hero">
+  <section class="hero" id="top">
     <img class="hero-bg" src="assets/mountain-fresco.jpg" alt="Гостиная с фреской: горный пейзаж с золотыми вершинами">
     <header class="topbar glass">
-      <a class="logo" href="#"><img src="assets/logo-avatar.jpg" alt=""><span>COOLSTROY</span></a>
+      <a class="logo" href="#top"><img src="assets/logo-avatar.jpg" alt=""><span>COOLSTROY</span></a>
       <span class="tb-divider"></span>
       <div class="socials">
-        <a href="#" aria-label="WhatsApp"><i class="icon icon-message-circle"></i></a>
-        <a href="#" aria-label="Instagram"><i class="icon icon-instagram"></i></a>
+        <a href="https://wa.me/77719810051" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="icon icon-message-circle"></i></a>
+        <a href="https://www.instagram.com/coolstroy_ala_kz/" target="_blank" rel="noopener" aria-label="Instagram"><i class="icon icon-instagram"></i></a>
       </div>
-      <nav class="nav"><a href="services/index.html">Услуги<i class="icon icon-chevron-down"></i></a><a href="#">Работы</a><a href="#">Прайс</a><a href="#">О нас</a><a href="#">Контакты</a></nav>
+      <nav class="nav"><a href="services/index.html">Услуги<i class="icon icon-chevron-down"></i></a><a href="#works">Работы</a><a href="#prices">Прайс</a><a href="#about">О нас</a><a href="#contact">Контакты</a></nav>
       <div class="topbar-right">
-        <a class="tb-icon" href="#" aria-label="Позвонить: +7 771 981 00 51" title="+7 771 981 00 51"><i class="icon icon-phone"></i></a>
-        <a class="btn btn-primary btn-pill" href="#">Вызвать на замер<span class="chip"><i class="icon icon-arrow-up-right"></i></span></a>
+        <a class="tb-icon" href="tel:+77719810051" aria-label="Позвонить: +7 771 981 00 51" title="+7 771 981 00 51"><i class="icon icon-phone"></i></a>
+        <a class="btn btn-primary btn-pill" href="#contact">Вызвать на замер<span class="chip"><i class="icon icon-arrow-up-right"></i></span></a>
         <button class="menu-btn" aria-label="Меню"><i class="icon icon-grip"></i></button>
       </div>
     </header>
@@ -506,8 +513,8 @@ img { display: block; max-width: 100%; }
         <h1>Ремонт<br><span class="mark">под ключ</span><br>без халтуры</h1>
         <p>Квартиры, частные дома, коттеджи и коммерческие помещения. Работаем по договору, как ИП, с гарантией.</p>
         <div class="hero-cta on-dark">
-          <a class="btn btn-primary" href="#">Написать в WhatsApp<span class="chip"><i class="icon icon-message-circle"></i></span></a>
-          <a class="btn btn-ghost" href="#">Смотреть работы<span class="chip"><i class="icon icon-arrow-down"></i></span></a>
+          <a class="btn btn-primary" href="https://wa.me/77719810051" target="_blank" rel="noopener">Написать в WhatsApp<span class="chip"><i class="icon icon-message-circle"></i></span></a>
+          <a class="btn btn-ghost" href="#works">Смотреть работы<span class="chip"><i class="icon icon-arrow-down"></i></span></a>
         </div>
       </div>
     </div>
@@ -526,7 +533,7 @@ img { display: block; max-width: 100%; }
 
   <!-- ABOUT -->
   <div class="container">
-    <section class="about">
+    <section class="about" id="about">
       <div class="side-word" aria-hidden="true">О нас</div>
       <div>
         <div class="eyebrow">Кто мы</div>
@@ -542,8 +549,8 @@ img { display: block; max-width: 100%; }
           <div class="who"><img src="assets/logo-avatar.jpg" alt=""><div><b>Эммануил</b><span>Руководитель</span></div></div>
         </div>
         <div class="about-actions">
-          <a class="btn btn-ghost" href="#">Подробнее<span class="chip"><i class="icon icon-arrow-right"></i></span></a>
-          <a class="call" href="#"><i class="icon icon-phone"></i><span><small>Звоните или пишите</small><b>+7&nbsp;771&nbsp;981&nbsp;00&nbsp;51</b></span></a>
+          <a class="btn btn-ghost" href="#why">Подробнее<span class="chip"><i class="icon icon-arrow-right"></i></span></a>
+          <a class="call" href="tel:+77719810051"><i class="icon icon-phone"></i><span><small>Звоните или пишите</small><b>+7&nbsp;771&nbsp;981&nbsp;00&nbsp;51</b></span></a>
         </div>
       </div>
       <div class="collage">
@@ -562,8 +569,13 @@ img { display: block; max-width: 100%; }
     </section>
   </div>
 
+  <!-- TAPE MEASURE DIVIDER -->
+  <div class="tape-track" aria-hidden="true">
+    <div class="tape-measure"><div class="tape-scale"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span>31</span><span>32</span><span>33</span><span>34</span><span>35</span><span>36</span><span>37</span><span>38</span><span>39</span><span>40</span><span>41</span><span>42</span><span>43</span><span>44</span><span>45</span><span>46</span><span>47</span><span>48</span><span>49</span><span>50</span><span>51</span><span>52</span><span>53</span><span>54</span><span>55</span><span>56</span><span>57</span><span>58</span><span>59</span><span>60</span></div></div>
+  </div>
+
   <!-- SERVICES -->
-  <section class="panel panel-light services">
+  <section class="panel panel-light services" id="services">
     <svg class="sketch" viewBox="0 0 520 380" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true">
       <path d="M260 340 L433 240 L260 140 L87 240 Z"/>
       <path d="M87 240 L87 110 L260 10 L260 140 M260 10 L433 110 L433 240"/>
@@ -590,12 +602,12 @@ img { display: block; max-width: 100%; }
         <article class="svc"><span class="svc-no">05</span><div class="svc-top"><span class="svc-ico"><i class="icon icon-square-dashed"></i></span><h3>ГКЛ<br>и потолки</h3></div><p>Перегородки, стены, потолки, в том числе под парящий профиль.</p><div class="svc-foot"><span class="svc-price">от<b>2&#8239;700</b>тг/м²</span><i class="icon icon-arrow-up-right"></i></div></article>
         <article class="svc"><span class="svc-no">06</span><div class="svc-top"><span class="svc-ico"><i class="icon icon-plug-zap"></i></span><h3>Электрика<br>и сантехника</h3></div><p>Черновая и чистовая. Трассы по уровню, пока их не закрыли стены.</p><div class="svc-foot"><span class="svc-price">по договорённости</span><i class="icon icon-arrow-up-right"></i></div></article>
       </div>
-      <div class="panel-foot"><a class="btn btn-primary" href="#">Весь прайс<span class="chip"><i class="icon icon-arrow-right"></i></span></a></div>
+      <div class="panel-foot"><a class="btn btn-primary" href="#prices">Весь прайс<span class="chip"><i class="icon icon-arrow-right"></i></span></a></div>
     </div>
   </section>
 
   <!-- WHY (dark) -->
-  <section class="panel panel-dark on-dark" style="margin-top: var(--space-md)">
+  <section class="panel panel-dark on-dark" id="why" style="margin-top: var(--space-md)">
     <div class="container why">
       <div class="why-head">
         <div><div class="eyebrow">Почему мы</div><h2 class="h2">То, что скрывается<br>за красивым интерьером</h2></div>
@@ -615,11 +627,11 @@ img { display: block; max-width: 100%; }
   </section>
 
   <!-- PROJECTS -->
-  <section class="projects">
+  <section class="projects" id="works">
     <div class="container">
       <div class="proj-head">
         <div><div class="eyebrow">Готовые работы</div><h2 class="h2">Здесь только наши объекты</h2></div>
-        <a class="link" href="#">Все работы в Instagram <i class="icon icon-arrow-up-right"></i></a>
+        <a class="link" href="https://www.instagram.com/coolstroy_ala_kz/" target="_blank" rel="noopener">Все работы в Instagram <i class="icon icon-arrow-up-right"></i></a>
       </div>
     </div>
     <div class="curve" aria-label="Галерея работ, можно листать">
@@ -636,12 +648,12 @@ img { display: block; max-width: 100%; }
   </div>
 
   <!-- PRICES -->
-  <section class="panel panel-light">
+  <section class="panel panel-light" id="prices">
     <div class="container">
       <div class="prices-head">
         <div><div class="eyebrow">Прайс</div><h2 class="h2">Цены за работу,<br>без материалов</h2></div>
         <div><p class="lead">Цены «от» по прайсу компании. Итоговую стоимость считаем после замера: она зависит от состояния объекта.</p>
-        <a class="btn btn-primary" href="#">Рассчитать мой ремонт<span class="chip"><i class="icon icon-calculator"></i></span></a></div>
+        <a class="btn btn-primary" href="app-screen.html">Рассчитать мой ремонт<span class="chip"><i class="icon icon-calculator"></i></span></a></div>
       </div>
       <div class="price-tabs">
         <div class="price-card">
@@ -658,20 +670,20 @@ img { display: block; max-width: 100%; }
           <div class="price-row"><span>Монтаж фрески</span><span class="leader"></span><span class="from">от</span><span class="num">6&#8239;000</span><span class="unit">тг/м²</span></div>
           <div class="price-row"><span>Перегородка ГКЛ</span><span class="leader"></span><span class="from">от</span><span class="num">3&#8239;000</span><span class="unit">тг/м²</span></div>
         </div>
-        <div class="turnkey"><div><b>Под ключ, после замера</b><span>Приедем, замерим, составим смету по пунктам.</span></div><a class="link" href="#">Как мы считаем <i class="icon icon-arrow-right"></i></a></div>
+        <div class="turnkey"><div><b>Под ключ, после замера</b><span>Приедем, замерим, составим смету по пунктам.</span></div><a class="link" href="#contact">Как мы считаем <i class="icon icon-arrow-right"></i></a></div>
       </div>
     </div>
   </section>
 
   <!-- BLOG -->
-  <section class="blog">
+  <section class="blog" id="blog">
     <div class="container">
       <div class="proj-head">
         <div><div class="eyebrow">Блог</div><h2 class="h2">Ремонт по слоям:<br>что скрыто под отделкой</h2></div>
         <a class="link" href="#">Все статьи <i class="icon icon-arrow-right"></i></a>
       </div>
       <div class="blog-grid">
-        <a class="post-feature" href="#">
+        <a class="post-feature" href="services/nalivnoy-pol.html">
           <img src="assets/self-leveling-floor.jpg" alt="Залитый наливной пол" loading="lazy">
           <div class="post-body">
             <span class="post-tag">Полы</span>
@@ -683,10 +695,10 @@ img { display: block; max-width: 100%; }
         </a>
         <div class="post-sheet">
           <div class="sheet-row sheet-head"><span>№</span><span>Статья</span><span>Раздел</span><span></span></div>
-          <a class="sheet-row post-row" href="#"><span class="no">02</span><h3>Кварцвинил ёлочкой на клей: этапы монтажа</h3><span class="cat">Полы</span><span class="go"><i class="icon icon-arrow-up-right"></i></span></a>
-          <a class="sheet-row post-row" href="#"><span class="no">03</span><h3>Фрески: какая подготовка стен нужна до монтажа</h3><span class="cat">Стены и декор</span><span class="go"><i class="icon icon-arrow-up-right"></i></span></a>
-          <a class="sheet-row post-row" href="#"><span class="no">04</span><h3>Электрика до чистовой: что прячется за красивым интерьером</h3><span class="cat">Инженерка</span><span class="go"><i class="icon icon-arrow-up-right"></i></span></a>
-          <a class="sheet-row post-row" href="#"><span class="no">05</span><h3>Из чего складывается смета ремонта в Алматы</h3><span class="cat">Цены</span><span class="go"><i class="icon icon-arrow-up-right"></i></span></a>
+          <a class="sheet-row post-row" href="services/kvartsvinil-yolochkoy.html"><span class="no">02</span><h3>Кварцвинил ёлочкой на клей: этапы монтажа</h3><span class="cat">Полы</span><span class="go"><i class="icon icon-arrow-up-right"></i></span></a>
+          <a class="sheet-row post-row" href="services/freski-i-dekor.html"><span class="no">03</span><h3>Фрески: какая подготовка стен нужна до монтажа</h3><span class="cat">Стены и декор</span><span class="go"><i class="icon icon-arrow-up-right"></i></span></a>
+          <a class="sheet-row post-row" href="#why"><span class="no">04</span><h3>Электрика до чистовой: что прячется за красивым интерьером</h3><span class="cat">Инженерка</span><span class="go"><i class="icon icon-arrow-up-right"></i></span></a>
+          <a class="sheet-row post-row" href="#prices"><span class="no">05</span><h3>Из чего складывается смета ремонта в Алматы</h3><span class="cat">Цены</span><span class="go"><i class="icon icon-arrow-up-right"></i></span></a>
           <div class="sheet-row sheet-foot" aria-hidden="true"><span>Coolstroy · Алматы · блог</span><span>Лист 1 из 3</span></div>
         </div>
       </div>
@@ -694,7 +706,7 @@ img { display: block; max-width: 100%; }
   </section>
 
   <!-- CONTACT -->
-  <section class="contact on-dark">
+  <section class="contact on-dark" id="contact">
     <form class="contact-form" onsubmit="return false">
       <div class="eyebrow">Заявка</div>
       <h2 class="h2">Вызвать на замер</h2>
@@ -707,38 +719,25 @@ img { display: block; max-width: 100%; }
     <div class="contact-info">
       <div class="eyebrow">Контакты</div>
       <h2 class="h2">Начнём<br>с замера</h2>
-      <a class="ci" href="#"><i class="icon icon-message-circle"></i><span><small>WhatsApp</small><b>Написать сейчас</b></span></a>
-      <a class="ci" href="#"><i class="icon icon-phone"></i><span><small>Телефон, Эммануил</small><b>+7&nbsp;771&nbsp;981&nbsp;00&nbsp;51</b></span></a>
-      <a class="ci" href="#"><i class="icon icon-map-pin"></i><span><small>География</small><b>Алматы</b></span></a>
-      <a class="ci" href="#"><i class="icon icon-instagram"></i><span><small>Instagram</small><b>@coolstroy_ala_kz</b></span></a>
+      <a class="ci" href="https://wa.me/77719810051" target="_blank" rel="noopener"><i class="icon icon-message-circle"></i><span><small>WhatsApp</small><b>Написать сейчас</b></span></a>
+      <a class="ci" href="tel:+77719810051"><i class="icon icon-phone"></i><span><small>Телефон, Эммануил</small><b>+7&nbsp;771&nbsp;981&nbsp;00&nbsp;51</b></span></a>
+      <a class="ci" href="#contact"><i class="icon icon-map-pin"></i><span><small>География</small><b>Алматы</b></span></a>
+      <a class="ci" href="https://www.instagram.com/coolstroy_ala_kz/" target="_blank" rel="noopener"><i class="icon icon-instagram"></i><span><small>Instagram</small><b>@coolstroy_ala_kz</b></span></a>
       <div class="contact-word" aria-hidden="true">Coolstroy</div>
     </div>
   </section>
 
   <!-- FOOTER -->
   <footer class="footer">
-    <div class="tape-measure" aria-hidden="true"><div class="tape-scale"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span>31</span><span>32</span><span>33</span><span>34</span><span>35</span><span>36</span><span>37</span><span>38</span><span>39</span><span>40</span><span>41</span><span>42</span><span>43</span><span>44</span><span>45</span><span>46</span><span>47</span><span>48</span><span>49</span><span>50</span><span>51</span><span>52</span><span>53</span><span>54</span><span>55</span><span>56</span><span>57</span><span>58</span><span>59</span><span>60</span></div></div>
-    <a class="tape-label" href="#">Замер бесплатно<i class="icon icon-arrow-right"></i></a>
-    <div class="foot-main">
-      <div class="container">
-        <div class="foot-grid">
-          <div><a class="logo" href="#"><img src="assets/logo-avatar.jpg" alt=""><span>COOLSTROY</span></a><p>Строительная компания. Ремонт квартир, домов и коммерческих помещений в Алматы.</p></div>
-          <div class="foot-col"><h4>Услуги</h4><a href="#">Ремонт под ключ</a><a href="#">Полы</a><a href="#">Стены и декор</a><a href="#">Электрика и сантехника</a></div>
-          <div class="foot-col"><h4>Компания</h4><a href="#">Готовые работы</a><a href="#">Прайс</a><a href="#">Блог</a><a href="#">О нас</a></div>
-          <div class="foot-col"><h4>Связь</h4><a href="#"><i class="icon icon-message-circle"></i>WhatsApp</a><a href="#"><i class="icon icon-instagram"></i>Instagram</a><a href="#"><i class="icon icon-phone"></i>+7 771 981 00 51</a><a href="#"><i class="icon icon-map-pin"></i>Алматы</a></div>
-        </div>
-        <div class="legal"><span>© 2026 Coolstroy, ИП · Алматы, Казахстан</span><a class="to-top" href="#">Наверх<i class="icon icon-arrow-up"></i></a></div>
-      </div>
-      <div class="level is-level">
-        <span class="lvl-brand" aria-hidden="true">Coolstroy · Алматы</span>
-        <span class="vial" aria-hidden="true"><span class="bubble"></span></span>
-        <a class="lvl-cta" href="https://wa.me/77719810051"><i class="icon icon-message-circle"></i>Написать в WhatsApp</a>
-      </div>
+    <div class="level is-level">
+      <span class="lvl-brand">© 2026 Coolstroy · Алматы, Казахстан</span>
+      <span class="vial" aria-hidden="true"><span class="bubble"></span></span>
+      <span class="lvl-brand">Все права защищены</span>
     </div>
   </footer>
 </div>
 
-<div class="mobile-cta"><a class="btn btn-primary" href="#">Написать в WhatsApp<span class="chip"><i class="icon icon-message-circle"></i></span></a></div>
+<div class="mobile-cta"><a class="btn btn-primary" href="https://wa.me/77719810051" target="_blank" rel="noopener">Написать в WhatsApp<span class="chip"><i class="icon icon-message-circle"></i></span></a></div>
 
 <nav class="view-bar">
   <a class="view-link" href="preview.html">Preview</a>
@@ -749,7 +748,35 @@ img { display: block; max-width: 100%; }
 </nav>
 
 <script>
-document.querySelectorAll('a:not(.view-link)').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+document.querySelectorAll('a[href="#"]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+</script>
+<script>
+(() => {
+  /* scroll-driven tape measure */
+  const track = document.querySelector('.tape-track');
+  const tape = track && track.querySelector('.tape-measure');
+  if (track && tape) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      tape.style.setProperty('--tape-p', '1');
+    } else {
+      let ticking = false;
+      const updateTape = () => {
+        const r = track.getBoundingClientRect();
+        const vh = innerHeight;
+        // starts unrolling when entering bottom (0.92 * vh), fully unrolled at ~0.35 * vh
+        const p = Math.max(0, Math.min(1, (vh * 0.92 - r.top) / (vh * 0.57)));
+        tape.style.setProperty('--tape-p', p.toFixed(4));
+        ticking = false;
+      };
+      const onScroll = () => {
+        if (!ticking) { ticking = true; requestAnimationFrame(updateTape); }
+      };
+      addEventListener('scroll', onScroll, { passive: true });
+      addEventListener('resize', onScroll, { passive: true });
+      updateTape();
+    }
+  }
+})();
 </script>
 <script>
 (() => {
