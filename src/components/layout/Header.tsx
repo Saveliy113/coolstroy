@@ -1,0 +1,198 @@
+"use client";
+
+import { useState, useEffect } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight, Grip, Phone, X } from "lucide-react";
+import { CONTACTS, MAIN_INFO, MENU } from "@/content/content";
+
+function WhatsAppIcon({ size = 18 }: { size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
+      <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1Zm0 0a5 5 0 0 0 5 5m0 0h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1Z" />
+    </svg>
+  );
+}
+
+export function Header() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const phoneHref = `tel:${CONTACTS.mobilePhone.replace(/\s+/g, "")}`;
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  return (
+    <header className="fixed top-2 sm:top-3 left-1/2 z-50 w-[min(1296px,calc(100%-16px))] sm:w-[min(1296px,calc(100%-32px))] -translate-x-1/2">
+      <div
+        className="relative flex h-16 items-center gap-4 lg:gap-6 rounded-pill pl-5 pr-1.5 text-text-1 backdrop-blur-[14px] backdrop-saturate-[170%]"
+        style={{
+          background: "rgba(250, 248, 244, 0.72)",
+          boxShadow:
+            "inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 -1px 0 rgba(255, 255, 255, 0.25), 0 10px 30px rgba(31, 28, 23, 0.14)",
+        }}
+      >
+        <Link
+          href="/#top"
+          className="flex shrink-0 items-center gap-2.5 text-inherit no-underline"
+        >
+          <Image
+            src="/images/logo-avatar.jpg"
+            alt={MAIN_INFO.companyName}
+            width={34}
+            height={34}
+            className="h-[34px] w-[34px] rounded-full object-cover"
+          />
+          <span className="font-display text-[20px] font-bold leading-none uppercase tracking-[0.01em]">
+            {MAIN_INFO.companyName}
+          </span>
+        </Link>
+
+        <span
+          aria-hidden="true"
+          className="hidden sm:block h-7 w-px shrink-0 bg-text-1/15"
+        />
+
+        <div className="hidden sm:flex shrink-0 items-center gap-1">
+          <a
+            href={CONTACTS.whatsappLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="WhatsApp"
+            className="grid h-[34px] w-[34px] place-items-center rounded-full text-text-1 transition-colors duration-150 ease-mech hover:bg-white/60"
+          >
+            <WhatsAppIcon size={18} />
+          </a>
+          <a
+            href={CONTACTS.instagramLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+            className="grid h-[34px] w-[34px] place-items-center rounded-full text-text-1 transition-colors duration-150 ease-mech hover:bg-white/60"
+          >
+            <svg
+              width={18}
+              height={18}
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+              <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+            </svg>
+          </a>
+        </div>
+
+        <nav
+          aria-label="Основное меню"
+          className="hidden lg:flex ml-auto items-center gap-6"
+        >
+          {MENU.map((item) => (
+            <Link
+              key={item.link}
+              href={item.link}
+              className="whitespace-nowrap border-b-2 border-transparent py-2 font-body text-[15px] font-medium leading-none text-text-1 transition-colors duration-150 ease-mech hover:border-accent"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="ml-auto lg:ml-2 flex items-center gap-2 sm:gap-3">
+          <a
+            href={phoneHref}
+            aria-label={`Позвонить: ${CONTACTS.mobilePhone}`}
+            title={CONTACTS.mobilePhone}
+            className="hidden sm:grid h-10 w-10 place-items-center rounded-full text-text-1 transition-colors duration-150 ease-mech hover:bg-white/60"
+          >
+            <Phone size={18} strokeWidth={2} />
+          </a>
+
+          <Link
+            href="/#contact"
+            className="hidden sm:inline-flex h-11 items-center gap-3 whitespace-nowrap rounded-pill bg-accent pl-5 pr-[5px] font-display text-[14px] font-semibold uppercase leading-none tracking-[0.05em] text-on-accent transition-colors duration-150 ease-mech hover:bg-accent-hover active:translate-y-px"
+          >
+            Связаться
+            <span className="grid h-[34px] w-[34px] place-items-center rounded-full bg-on-accent text-accent">
+              <ArrowUpRight size={16} strokeWidth={2} />
+            </span>
+          </Link>
+
+          <button
+            type="button"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-label={menuOpen ? "Закрыть меню" : "Открыть меню"}
+            aria-expanded={menuOpen}
+            className="lg:hidden grid h-[48px] w-[48px] shrink-0 cursor-pointer place-items-center rounded-full bg-text-1 text-background transition-colors duration-150 ease-mech hover:bg-inverse-line"
+          >
+            {menuOpen ? (
+              <X size={20} strokeWidth={2} />
+            ) : (
+              <Grip size={20} strokeWidth={2} />
+            )}
+          </button>
+        </div>
+      </div>
+
+      {menuOpen && (
+        <div
+          className="lg:hidden mt-2 rounded-panel border border-border bg-background/95 p-4 backdrop-blur-[14px]"
+          style={{ boxShadow: "var(--shadow-2)" }}
+        >
+          <nav aria-label="Мобильное меню" className="flex flex-col">
+            {MENU.map((item) => (
+              <Link
+                key={item.link}
+                href={item.link}
+                onClick={() => setMenuOpen(false)}
+                className="border-b border-border py-3 font-display text-[18px] font-semibold uppercase tracking-[0.04em] text-text-1 last:border-b-0"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+
+          <div className="mt-4 flex flex-wrap items-center gap-2 pt-2 border-t border-border">
+            <a
+              href={CONTACTS.whatsappLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-control bg-accent px-4 font-display text-[14px] font-semibold uppercase tracking-[0.04em] text-on-accent"
+            >
+              <WhatsAppIcon size={18} />
+              WhatsApp
+            </a>
+            <a
+              href={phoneHref}
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-control border-[1.5px] border-text-1 px-4 font-display text-[14px] font-semibold uppercase tracking-[0.04em] text-text-1"
+            >
+              <Phone size={18} strokeWidth={2} />
+              Позвонить
+            </a>
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}

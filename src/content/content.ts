@@ -9,7 +9,6 @@ export const MENU: NavItemI[] = [
     { label: "Наши работы", link: "/#portfolio" },
     { label: "Прайс", link: "/#price" },
     { label: "Блог", link: "/#blog" },
-    { label: "Связаться", link: "/#contact" }
 ]
 
 export const MAIN_INFO = {
