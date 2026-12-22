@@ -6,25 +6,6 @@ import Link from "next/link";
 import { ArrowUpRight, Grip, Phone, X } from "lucide-react";
 import { CONTACTS, MAIN_INFO, MENU } from "@/content/content";
 
-function WhatsAppIcon({ size = 18 }: { size?: number }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
-      <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1Zm0 0a5 5 0 0 0 5 5m0 0h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1Z" />
-    </svg>
-  );
-}
-
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -77,7 +58,10 @@ export function Header() {
             aria-label="WhatsApp"
             className="grid h-[34px] w-[34px] place-items-center rounded-full text-text-1 transition-colors duration-150 ease-mech hover:bg-white/60"
           >
-            <WhatsAppIcon size={18} />
+            <span
+              aria-hidden="true"
+              className="inline-block h-[18px] w-[18px] bg-current mask-[url('/icons/whatsapp.svg')] mask-contain mask-center mask-no-repeat"
+            />
           </a>
           <a
             href={CONTACTS.instagramLink}
@@ -180,7 +164,10 @@ export function Header() {
               rel="noopener noreferrer"
               className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-control bg-accent px-4 font-display text-[14px] font-semibold uppercase tracking-[0.04em] text-on-accent"
             >
-              <WhatsAppIcon size={18} />
+              <span
+                aria-hidden="true"
+                className="inline-block h-[18px] w-[18px] bg-current mask-[url('/icons/whatsapp.svg')] mask-contain mask-center mask-no-repeat"
+              />
               WhatsApp
             </a>
             <a

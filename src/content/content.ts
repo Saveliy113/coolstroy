@@ -21,5 +21,4 @@ export const CONTACTS = {
     mobilePhone: "+7 771 981 0051",
     whatsappLink: "https://wa.me/77719810051",
     instagramLink: "https://www.instagram.com/coolstroy_ala_kz/",
-
-}
+};
