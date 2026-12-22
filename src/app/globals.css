@@ -113,3 +113,27 @@ body {
   color: var(--text1);
   font-family: var(--font-body);
 }
+
+section[id] {
+  scroll-margin-top: 88px;
+}
+
+@keyframes laser-sweep {
+  from {
+    top: 8%;
+  }
+  to {
+    top: 90%;
+  }
+}
+
+.animate-laser-sweep {
+  animation: laser-sweep 7s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-laser-sweep {
+    animation: none;
+    top: 46%;
+  }
+}
