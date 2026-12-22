@@ -1,5 +1,11 @@
 import { Hero } from "@/components/sections/Hero";
+import { StatsBar } from "@/components/sections/StatsBar";
 
 export default function Home() {
-  return <Hero />;
+  return (
+    <>
+      <Hero />
+      <StatsBar />
+    </>
+  );
 }

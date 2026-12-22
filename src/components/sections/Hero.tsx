@@ -29,7 +29,7 @@ export function Hero() {
         <div className="relative z-10 flex flex-1 items-end px-md py-xl sm:p-3xl">
           <div className="max-w-[640px]">
             <p className="mb-md flex items-center gap-sm font-display text-[13px] font-medium uppercase leading-[1.2] tracking-[0.06em] text-surface-3 before:h-0.5 before:w-6 before:shrink-0 before:bg-accent">
-              Строительная компания · С 2022 года
+              Строительная компания
             </p>
 
             <h1 className="mb-lg font-display text-[clamp(48px,7vw,96px)] font-bold uppercase leading-[0.95]">
