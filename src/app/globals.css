@@ -137,3 +137,170 @@ section[id] {
     top: 46%;
   }
 }
+
+/* Scroll-driven tape measure divider */
+.tape-measure {
+  clip-path: inset(0 calc((1 - var(--tape-p, 1)) * 92%) 0 0);
+  will-change: clip-path;
+}
+
+.tape-measure::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 20px;
+  background: linear-gradient(90deg, var(--text2), var(--text3) 60%, var(--text2));
+  box-shadow: 2px 0 0 rgba(31, 28, 23, 0.25);
+  z-index: 1;
+}
+
+.tape-scale {
+  position: absolute;
+  inset: 0 0 0 28px;
+  display: flex;
+  background:
+    repeating-linear-gradient(90deg, var(--on-accent) 0 1.5px, transparent 1.5px 40px) top left / 100% 20px no-repeat,
+    repeating-linear-gradient(90deg, var(--on-accent) 0 1px, transparent 1px 20px) top left / 100% 13px no-repeat,
+    repeating-linear-gradient(90deg, var(--on-accent) 0 1px, transparent 1px 4px) top left / 100% 7px no-repeat;
+}
+
+.tape-scale span {
+  flex: none;
+  width: 40px;
+  padding: 22px 0 0 4px;
+  font: 700 13px/1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.tape-scale span:nth-child(10n) {
+  color: #c0392b;
+}
+
+/* Self-drawing architectural sketch */
+.sketch .thin {
+  stroke-width: 0.75;
+  stroke-dasharray: 3 4;
+}
+
+.sketch text {
+  fill: currentColor;
+  stroke: none;
+  font: 500 11px var(--font-display);
+  letter-spacing: 0.08em;
+}
+
+.sketch .draw {
+  transition: stroke-dashoffset 2.4s cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+.sketch .thin,
+.sketch text {
+  opacity: 0;
+  transition: opacity 1.2s var(--ease) 1.6s;
+}
+
+.sketch.is-drawn .thin,
+.sketch.is-drawn text {
+  opacity: 1;
+}
+
+/* Service cards & corner registration marks */
+.svc {
+  position: relative;
+  --mark: var(--surface3);
+}
+
+.svc::before {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  pointer-events: none;
+  transition: inset var(--duration-base) var(--ease);
+  background:
+    linear-gradient(var(--mark), var(--mark)) top left / 12px 1.5px no-repeat,
+    linear-gradient(var(--mark), var(--mark)) top left / 1.5px 12px no-repeat,
+    linear-gradient(var(--mark), var(--mark)) top right / 12px 1.5px no-repeat,
+    linear-gradient(var(--mark), var(--mark)) top right / 1.5px 12px no-repeat,
+    linear-gradient(var(--mark), var(--mark)) bottom left / 12px 1.5px no-repeat,
+    linear-gradient(var(--mark), var(--mark)) bottom left / 1.5px 12px no-repeat,
+    linear-gradient(var(--mark), var(--mark)) bottom right / 12px 1.5px no-repeat,
+    linear-gradient(var(--mark), var(--mark)) bottom right / 1.5px 12px no-repeat;
+}
+
+.svc:hover,
+.svc.is-active {
+  z-index: 2;
+  background: var(--inverse-bg);
+  color: var(--inverse-text);
+  border-color: var(--inverse-bg);
+  --mark: var(--accent);
+}
+
+.svc:hover::before,
+.svc.is-active::before {
+  inset: -11px;
+}
+
+.svc:hover .svc-desc,
+.svc.is-active .svc-desc,
+.svc:hover .svc-price,
+.svc.is-active .svc-price {
+  color: var(--text4);
+}
+
+.svc:hover .svc-price b,
+.svc.is-active .svc-price b {
+  color: var(--inverse-text);
+}
+
+.svc:hover .svc-foot,
+.svc.is-active .svc-foot {
+  border-top-color: var(--inverse-line);
+}
+
+.svc:hover .svc-ico,
+.svc.is-active .svc-ico {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.svc:hover .svc-no,
+.svc.is-active .svc-no {
+  color: var(--accent);
+}
+
+.svc-grid:hover .svc.is-active:not(:hover) {
+  z-index: 1;
+  background: var(--background);
+  color: var(--text1);
+  border-color: var(--border);
+  --mark: var(--surface3);
+}
+
+.svc-grid:hover .svc.is-active:not(:hover)::before {
+  inset: -7px;
+}
+
+.svc-grid:hover .svc.is-active:not(:hover) .svc-desc,
+.svc-grid:hover .svc.is-active:not(:hover) .svc-price {
+  color: var(--text2);
+}
+
+.svc-grid:hover .svc.is-active:not(:hover) .svc-price b {
+  color: var(--text1);
+}
+
+.svc-grid:hover .svc.is-active:not(:hover) .svc-foot {
+  border-top-color: var(--border);
+}
+
+.svc-grid:hover .svc.is-active:not(:hover) .svc-ico {
+  background: var(--accent-subtle);
+  color: var(--text1);
+}
+
+.svc-grid:hover .svc.is-active:not(:hover) .svc-no {
+  color: var(--text3);
+}
