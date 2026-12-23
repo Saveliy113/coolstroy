@@ -304,3 +304,63 @@ section[id] {
 .svc-grid:hover .svc.is-active:not(:hover) .svc-no {
   color: var(--text3);
 }
+
+/* Curved 3D projects gallery */
+.curve {
+  perspective: 1400px;
+  touch-action: pan-y;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+}
+
+.curve-stage {
+  transform-style: preserve-3d;
+}
+
+.curve-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 220px;
+  aspect-ratio: 3 / 4;
+  margin: -146.67px 0 0 -110px;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+@media (min-width: 640px) {
+  .curve-card {
+    width: 300px;
+    margin: -200px 0 0 -150px;
+  }
+}
+
+.curve-card img {
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+/* Marquee divider */
+@keyframes mq {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.mq-row {
+  animation: mq 48s linear infinite;
+}
+
+.mq-row.rev {
+  animation-direction: reverse;
+  animation-duration: 56s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mq-row {
+    animation: none;
+  }
+}
