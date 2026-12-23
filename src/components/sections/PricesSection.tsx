@@ -31,7 +31,7 @@ export function PricesSection() {
               </p>
               <div className="flex flex-wrap items-center gap-lg">
                 <Link
-                  href="/#contact"
+                  href="/prais#calculator"
                   className="group inline-flex h-[52px] items-center gap-md whitespace-nowrap rounded-control bg-accent pl-lg pr-1.5 font-display text-[15px] font-semibold uppercase leading-none tracking-[0.05em] text-on-accent transition-colors duration-150 ease-mech hover:bg-accent-hover active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-1"
                 >
                   Рассчитать мой ремонт
@@ -82,7 +82,7 @@ export function PricesSection() {
                 </span>
               </div>
               <Link
-                href="/#contact"
+                href="/prais#how-we-calculate"
                 className="inline-flex shrink-0 items-center gap-1.5 border-b-2 border-accent pb-1 font-display text-[15px] font-semibold uppercase leading-none tracking-[0.04em] text-text-1 no-underline transition-colors duration-150 ease-mech hover:text-accent-ink"
               >
                 Как мы считаем
