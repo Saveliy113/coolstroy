@@ -1,4 +1,4 @@
-import { MapPin, MessageCircle, Phone } from "lucide-react";
+import { MapPin, Phone } from "lucide-react";
 import { CONTACTS, MAIN_INFO } from "@/content/content";
 import { Container } from "@/components/layout/Container";
 import { ContactForm } from "@/components/ui/ContactForm";
@@ -30,7 +30,12 @@ export function ContactSection() {
               value="Написать сейчас"
               href={CONTACTS.whatsappLink}
               external
-              icon={<MessageCircle size={20} strokeWidth={2} />}
+              icon={
+                <span
+                  aria-hidden="true"
+                  className="inline-block h-5 w-5 bg-current mask-[url('/icons/whatsapp.svg')] mask-contain mask-center mask-no-repeat"
+                />
+              }
             />
             <ContactRow
               label="Телефон, Эммануил"

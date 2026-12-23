@@ -39,10 +39,7 @@ export interface ServiceItem {
   priceNote: string;
   heroImage: string;
   heroAlt: string;
-  laserLabel?: string;
   dims: [string, string];
-  specTitle: string;
-  specSubtitle: string;
   facts: [ServiceFactItem, ServiceFactItem, ServiceFactItem];
   proseHeading: string;
   proseParagraphs: string[];

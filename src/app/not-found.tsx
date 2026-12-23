@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, MessageCircle } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { CONTACTS } from "@/content/content";
 import { Container } from "@/components/layout/Container";
 
@@ -47,7 +47,10 @@ export default function NotFound() {
             >
               Написать в WhatsApp
               <span className="grid h-10 w-10 shrink-0 place-items-center rounded-control bg-text-1 text-background transition-transform duration-200 ease-mech group-hover:translate-x-[3px]">
-                <MessageCircle size={18} strokeWidth={2} />
+                <span
+                  aria-hidden="true"
+                  className="inline-block h-[18px] w-[18px] bg-current mask-[url('/icons/whatsapp.svg')] mask-contain mask-center mask-no-repeat"
+                />
               </span>
             </a>
           </div>

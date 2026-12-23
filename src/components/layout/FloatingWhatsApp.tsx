@@ -1,4 +1,3 @@
-import { MessageCircle } from "lucide-react";
 import { CONTACTS } from "@/content/content";
 
 export function FloatingWhatsApp() {
@@ -12,7 +11,10 @@ export function FloatingWhatsApp() {
       >
         Написать в WhatsApp
         <span className="grid h-10 w-10 shrink-0 place-items-center rounded-control bg-on-accent text-accent">
-          <MessageCircle size={18} strokeWidth={2} />
+          <span
+            aria-hidden="true"
+            className="inline-block h-[18px] w-[18px] bg-current mask-[url('/icons/whatsapp.svg')] mask-contain mask-center mask-no-repeat"
+          />
         </span>
       </a>
     </div>

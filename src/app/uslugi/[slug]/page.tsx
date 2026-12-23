@@ -2,12 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  MessageCircle,
-  Phone,
-} from "lucide-react";
+import { ArrowRight, ArrowUpRight, Phone } from "lucide-react";
 import { CONTACTS } from "@/content/content";
 import {
   SERVICES,
@@ -70,10 +65,6 @@ export default async function ServicePage({ params }: ServicePageProps) {
         {/* Hero */}
         <section className="grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] items-center gap-2xl pb-3xl">
           <div>
-            <p className="mb-md flex items-center gap-sm font-display text-[13px] font-medium uppercase leading-[1.2] tracking-[0.06em] text-text-2 before:h-0.5 before:w-6 before:shrink-0 before:bg-accent">
-              Услуга · Алматы
-            </p>
-
             <h1 className="mb-lg font-display text-[clamp(40px,5.4vw,72px)] font-bold uppercase leading-[0.95]">
               {service.h1}
             </h1>
@@ -122,7 +113,10 @@ export default async function ServicePage({ params }: ServicePageProps) {
               >
                 Написать в WhatsApp
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-control bg-text-1 text-background transition-transform duration-200 ease-mech group-hover:translate-x-[3px]">
-                  <MessageCircle size={18} strokeWidth={2} />
+                  <span
+                    aria-hidden="true"
+                    className="inline-block h-[18px] w-[18px] bg-current mask-[url('/icons/whatsapp.svg')] mask-contain mask-center mask-no-repeat"
+                  />
                 </span>
               </a>
             </div>
@@ -161,27 +155,6 @@ export default async function ServicePage({ params }: ServicePageProps) {
                 sizes="(max-width: 1023px) 100vw, 480px"
                 className="rounded-component object-cover"
               />
-
-              {service.laserLabel && (
-                <span
-                  aria-hidden="true"
-                  className="animate-laser-sweep pointer-events-none absolute -left-[14px] -right-[14px] top-[8%] z-10 h-0.5 bg-accent shadow-[0_0_6px_1px_var(--accent),0_0_22px_3px_rgba(254,177,1,0.45)]"
-                >
-                  <span className="absolute -left-[5px] -top-1 h-2.5 w-2.5 rounded-full bg-accent shadow-[0_0_0_3px_var(--text1)]" />
-                  <span className="absolute right-0 -top-[26px] whitespace-nowrap rounded-control bg-text-1 px-[7px] py-1 font-display text-[11px] font-semibold leading-none tracking-[0.06em] text-accent">
-                    {service.laserLabel}
-                  </span>
-                </span>
-              )}
-            </div>
-
-            <div className="absolute bottom-7 left-2 z-20 rounded-component bg-text-1 px-[18px] py-[14px] text-inverse-text shadow-float">
-              <b className="block font-display text-[34px] font-extrabold uppercase leading-none text-accent">
-                {service.specTitle}
-              </b>
-              <span className="text-[13px] text-text-4">
-                {service.specSubtitle}
-              </span>
             </div>
           </div>
         </section>
@@ -431,7 +404,6 @@ export default async function ServicePage({ params }: ServicePageProps) {
               </h2>
               <p className="text-text-4">
                 Приедем на объект, всё осмотрим и составим смету по пунктам.
-                Работаем по договору, от ИП.
               </p>
             </div>
 
@@ -454,7 +426,10 @@ export default async function ServicePage({ params }: ServicePageProps) {
               >
                 WhatsApp
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-control bg-inverse-text text-text-1 transition-transform duration-200 ease-mech group-hover:translate-x-[3px]">
-                  <MessageCircle size={18} strokeWidth={2} />
+                  <span
+                    aria-hidden="true"
+                    className="inline-block h-[18px] w-[18px] bg-current mask-[url('/icons/whatsapp.svg')] mask-contain mask-center mask-no-repeat"
+                  />
                 </span>
               </a>
             </div>
