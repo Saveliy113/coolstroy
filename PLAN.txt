@@ -1,17 +1,14 @@
 COOLSTROY — ПЛАН РАЗРАБОТКИ САЙТА
 ===================================
 
-Что уже готово (главная страница):
-- Layout: плавающий Header, Footer (SpiritLevel), мобильная кнопка FloatingWhatsApp
-- Секции главной: Hero -> StatsBar -> About -> TapeMeasure -> ServicesGrid -> WhySection -> CasesGrid -> Marquee -> PricesSection -> BlogSection -> ContactSection
+Что уже готово:
+- Главная страница: плавающий Header, Footer (SpiritLevel), FloatingWhatsApp + все 11 секций (Hero -> ContactSection)
+- Внутренний каркас: Breadcrumbs, страница 404 (not-found.tsx), отступ под Header через Container
 - Контент и ассеты: public/icons/, public/images/ (hero, about, why, cases)
 
 Оставшиеся этапы:
 
-1. Подготовка под внутренние страницы
-   - Настроить верхний отступ для внутренних маршрутов (под фиксированный Header)
-   - Сверстать страницу 404 (not-found.tsx) в дизайн-системе
-   - Почистить неиспользуемые пустые папки (src/app/portfolio, src/app/zhk)
+1. Подготовка под внутренние страницы — ГОТОВО
 
 2. Услуги (/uslugi и /uslugi/[slug])
    - Каталог всех услуг по макету .claude/skills/coolstroy-design/services/index.html
@@ -24,10 +21,12 @@ COOLSTROY — ПЛАН РАЗРАБОТКИ САЙТА
    - Полный прайс по всем разделам из instagram/highlights/3-prais/prais.md
    - Привязать кнопки «Рассчитать мой ремонт» и «Как мы считаем» в PricesSection
 
-4. Блог (/blog и /blog/[slug])
-   - Вынести статьи из статичной вёрстки в источник данных (MDX-файлы в src/content/blog/ или CMS через единый слой src/lib/blog.ts)
+4. Блог (/blog и /blog/[slug]) + Sanity CMS
+   - Подключить Sanity (русскоязычная схема статей, обложка, рубрика, черновик/опубликовано, главная статья; ноль нагрузки на 1 ГБ VPS)
+   - Настроить вебхук /api/revalidate для мгновенного обновления статей на сайте после публикации
+   - Единый слой получения статей src/lib/blog.ts
    - Страница списка всех статей /blog (фильтрация по категориям, пагинация при росте числа статей)
-   - Страница статьи /blog/[slug] (generateStaticParams, generateMetadata)
+   - Страница статьи /blog/[slug] (generateMetadata, PortableText)
    - Подключить динамические данные (1 главная + 4 последних) в BlogSection на главной
 
 5. Отправка заявок (/api/lead -> Telegram)
