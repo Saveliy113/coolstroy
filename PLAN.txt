@@ -1,0 +1,42 @@
+COOLSTROY — ПЛАН РАЗРАБОТКИ САЙТА
+===================================
+
+Что уже готово (главная страница):
+- Layout: плавающий Header, Footer (SpiritLevel), мобильная кнопка FloatingWhatsApp
+- Секции главной: Hero -> StatsBar -> About -> TapeMeasure -> ServicesGrid -> WhySection -> CasesGrid -> Marquee -> PricesSection -> BlogSection -> ContactSection
+- Контент и ассеты: public/icons/, public/images/ (hero, about, why, cases)
+
+Оставшиеся этапы:
+
+1. Подготовка под внутренние страницы
+   - Настроить верхний отступ для внутренних маршрутов (под фиксированный Header)
+   - Сверстать страницу 404 (not-found.tsx) в дизайн-системе
+   - Почистить неиспользуемые пустые папки (src/app/portfolio, src/app/zhk)
+
+2. Услуги (/uslugi и /uslugi/[slug])
+   - Каталог всех услуг по макету .claude/skills/coolstroy-design/services/index.html
+   - Детальные SEO-страницы услуг (ремонт под ключ, наливной пол, кварцвинил ёлочкой, поклейка обоев, фрески и декор + остальные услуги из прайса)
+   - Подключить реальные ссылки с карточек ServicesGrid на /uslugi/[slug]
+
+3. Калькулятор сметы и расчёт ремонта (/calculator или /smeta)
+   - Интерактивный калькулятор по макету .claude/skills/coolstroy-design/app-screen.html (площадь, тип ремонта, выбор работ, объёмы, расчёт «от ... тг»)
+   - Блок «Как мы рассчитываем стоимость ремонта» на этой же странице
+   - Полный прайс по всем разделам из instagram/highlights/3-prais/prais.md
+   - Привязать кнопки «Рассчитать мой ремонт» и «Как мы считаем» в PricesSection
+
+4. Блог (/blog и /blog/[slug])
+   - Вынести статьи из статичной вёрстки в источник данных (MDX-файлы в src/content/blog/ или CMS через единый слой src/lib/blog.ts)
+   - Страница списка всех статей /blog (фильтрация по категориям, пагинация при росте числа статей)
+   - Страница статьи /blog/[slug] (generateStaticParams, generateMetadata)
+   - Подключить динамические данные (1 главная + 4 последних) в BlogSection на главной
+
+5. Отправка заявок (/api/lead -> Telegram)
+   - Реализовать API route src/app/api/lead/route.ts
+   - Подключить отправку заявок в Telegram-бота (src/lib/telegram.ts)
+   - Связать ContactForm и отправку сметы из калькулятора с /api/lead
+
+6. Финальная SEO-обвязка и полировка
+   - Настроить sitemap.ts и robots.ts
+   - Добавить metadata, OpenGraph, canonical и микроразметку (LocalBusiness / Service / Article)
+   - Заменить стандартный public/favicon.ico на логотип Coolstroy
+   - Проверка адаптива, скорости (LCP) и всех ссылок перед продом

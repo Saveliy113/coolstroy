@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Roboto_Condensed, Golos_Text } from "next/font/google";
-import { Header } from "@/components/layout/Header";
+import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
 import { Footer } from "@/components/layout/Footer";
+import { Header } from "@/components/layout/Header";
 import "./globals.css";
 
 const robotoCondensed = Roboto_Condensed({
@@ -31,10 +32,11 @@ export default function RootLayout({
       lang="ru"
       className={`${robotoCondensed.variable} ${golosText.variable} h-full scroll-smooth antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-background text-text-1 font-body overflow-x-hidden">
+      <body className="min-h-full flex flex-col bg-background text-text-1 font-body overflow-x-hidden pb-[76px] sm:pb-0">
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
+        <FloatingWhatsApp />
       </body>
     </html>
   );
