@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CheckCircle2, Send } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import { CONTACTS } from "@/content/content";
 
 export function ContactForm() {
@@ -10,15 +10,20 @@ export function ContactForm() {
   const [objectType, setObjectType] = useState("Квартира");
   const [submitted, setSubmitted] = useState(false);
 
+  const whatsappText = encodeURIComponent(
+    `Здравствуйте! Хочу договориться о выезде и осмотре.\nИмя: ${name || "не указано"}\nТелефон: ${phone}\nОбъект: ${objectType}`,
+  );
+
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!phone.trim()) return;
     setSubmitted(true);
+    window.open(
+      `${CONTACTS.whatsappLink}?text=${whatsappText}`,
+      "_blank",
+      "noopener,noreferrer",
+    );
   };
-
-  const whatsappText = encodeURIComponent(
-    `Здравствуйте! Хочу договориться о выезде и осмотре.\nИмя: ${name || "не указано"}\nТелефон: ${phone}\nОбъект: ${objectType}`,
-  );
 
   return (
     <form
@@ -107,7 +112,10 @@ export function ContactForm() {
       >
         Отправить заявку
         <span className="grid h-10 w-10 shrink-0 place-items-center rounded-control bg-on-accent text-accent transition-transform duration-200 ease-mech group-hover:translate-x-[3px]">
-          <Send size={18} strokeWidth={2} />
+          <span
+            aria-hidden="true"
+            className="inline-block h-[18px] w-[18px] bg-current mask-[url('/icons/whatsapp.svg')] mask-contain mask-center mask-no-repeat"
+          />
         </span>
       </button>
 
@@ -119,14 +127,14 @@ export function ContactForm() {
             className="mt-0.5 shrink-0 text-success"
           />
           <div>
-            <p className="font-medium">Заявка принята, скоро свяжемся.</p>
+            <p className="font-medium">Заявка сформирована, открываем WhatsApp.</p>
             <a
               href={`${CONTACTS.whatsappLink}?text=${whatsappText}`}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-1 inline-block border-b border-accent text-[13px] text-accent no-underline"
             >
-              Или сразу продублировать в WhatsApp
+              Открыть чат в WhatsApp ещё раз
             </a>
           </div>
         </div>
