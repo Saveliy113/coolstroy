@@ -29,15 +29,25 @@ export function PricesSection() {
                 Цены «от» по прайсу компании. Итоговую стоимость считаем после
                 осмотра: она зависит от состояния объекта.
               </p>
-              <Link
-                href="/#contact"
-                className="group inline-flex h-[52px] items-center gap-md whitespace-nowrap rounded-control bg-accent pl-lg pr-1.5 font-display text-[15px] font-semibold uppercase leading-none tracking-[0.05em] text-on-accent transition-colors duration-150 ease-mech hover:bg-accent-hover active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-1"
-              >
-                Рассчитать мой ремонт
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-control bg-on-accent text-accent transition-transform duration-200 ease-mech group-hover:translate-x-[3px]">
-                  <Calculator size={18} strokeWidth={2} />
-                </span>
-              </Link>
+              <div className="flex flex-wrap items-center gap-lg">
+                <Link
+                  href="/#contact"
+                  className="group inline-flex h-[52px] items-center gap-md whitespace-nowrap rounded-control bg-accent pl-lg pr-1.5 font-display text-[15px] font-semibold uppercase leading-none tracking-[0.05em] text-on-accent transition-colors duration-150 ease-mech hover:bg-accent-hover active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-1"
+                >
+                  Рассчитать мой ремонт
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-control bg-on-accent text-accent transition-transform duration-200 ease-mech group-hover:translate-x-[3px]">
+                    <Calculator size={18} strokeWidth={2} />
+                  </span>
+                </Link>
+
+                <Link
+                  href="/prais"
+                  className="inline-flex items-center gap-1.5 border-b-2 border-accent pb-1 font-display text-[15px] font-semibold uppercase leading-none tracking-[0.04em] text-text-1 no-underline transition-colors duration-150 ease-mech hover:text-accent-ink"
+                >
+                  Весь прайс
+                  <ArrowRight size={16} strokeWidth={2} />
+                </Link>
+              </div>
             </div>
           </div>
 

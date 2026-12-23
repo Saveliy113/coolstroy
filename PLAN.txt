@@ -6,19 +6,17 @@ COOLSTROY — ПЛАН РАЗРАБОТКИ САЙТА
 - Внутренний каркас: Breadcrumbs, страница 404 (not-found.tsx), отступ под Header через Container
 - Контент и ассеты: public/icons/, public/images/ (hero, about, why, cases)
 
+- Услуги и прайс: страницы /uslugi/[slug] (7 услуг), редирект /uslugi -> /#services, полный прайс /prais
+
 Оставшиеся этапы:
 
 1. Подготовка под внутренние страницы — ГОТОВО
 
-2. Услуги (/uslugi и /uslugi/[slug])
-   - Каталог всех услуг по макету .claude/skills/coolstroy-design/services/index.html
-   - Детальные SEO-страницы услуг (ремонт под ключ, наливной пол, кварцвинил ёлочкой, поклейка обоев, фрески и декор + остальные услуги из прайса)
-   - Подключить реальные ссылки с карточек ServicesGrid на /uslugi/[slug]
+2. Услуги (/uslugi/[slug]) и полный прайс (/prais) — ГОТОВО
 
 3. Калькулятор сметы и расчёт ремонта (/calculator или /smeta)
    - Интерактивный калькулятор по макету .claude/skills/coolstroy-design/app-screen.html (площадь, тип ремонта, выбор работ, объёмы, расчёт «от ... тг»)
    - Блок «Как мы рассчитываем стоимость ремонта» на этой же странице
-   - Полный прайс по всем разделам из instagram/highlights/3-prais/prais.md
    - Привязать кнопки «Рассчитать мой ремонт» и «Как мы считаем» в PricesSection
 
 4. Блог (/blog и /blog/[slug]) + Sanity CMS

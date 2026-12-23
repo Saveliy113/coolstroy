@@ -45,6 +45,7 @@ export function ServicesGrid() {
               icon={<House size={24} strokeWidth={2} />}
               description="С нуля до заселения: черновые работы, инженерка, чистовая отделка."
               priceAmount={"50\u202F000"}
+              href="/uslugi/remont-pod-klyuch"
             />
             <ServiceCard
               number="02"
@@ -52,6 +53,7 @@ export function ServicesGrid() {
               icon={<Layers size={24} strokeWidth={2} />}
               description="Стяжка, наливной пол, ламинат, паркет, кварцвинил ёлочкой на клей."
               priceAmount={"1\u202F500"}
+              href="/uslugi/nalivnoy-pol"
               active
             />
             <ServiceCard
@@ -65,6 +67,7 @@ export function ServicesGrid() {
               icon={<PaintRoller size={24} strokeWidth={2} />}
               description="Гипсовая штукатурка, левкас под покраску, обои, фотообои, стеклохолст."
               priceAmount={"1\u202F000"}
+              href="/uslugi/poklejka-oboev"
             />
             <ServiceCard
               number="04"
@@ -77,6 +80,7 @@ export function ServicesGrid() {
               icon={<Paintbrush size={24} strokeWidth={2} />}
               description="Фрески, шёлк, песок, арт-бетон, травертин и другие покрытия."
               priceAmount={"3\u202F500"}
+              href="/uslugi/freski-i-dekor"
             />
             <ServiceCard
               number="05"
@@ -89,6 +93,7 @@ export function ServicesGrid() {
               icon={<SquareDashed size={24} strokeWidth={2} />}
               description="Перегородки, стены, потолки, в том числе под парящий профиль."
               priceAmount={"2\u202F700"}
+              href="/uslugi/gkl-i-potolki"
             />
             <ServiceCard
               number="06"
@@ -101,12 +106,13 @@ export function ServicesGrid() {
               icon={<PlugZap size={24} strokeWidth={2} />}
               description="Черновая и чистовая. Трассы по уровню, пока их не закрыли стены."
               priceNote="по договорённости"
+              href="/uslugi/elektrika-i-santehnika"
             />
           </div>
 
           <div className="mt-2xl flex justify-center">
             <Link
-              href="/#price"
+              href="/prais"
               className="group inline-flex h-[52px] items-center gap-md whitespace-nowrap rounded-control bg-accent pl-lg pr-1.5 font-display text-[15px] font-semibold uppercase leading-none tracking-[0.05em] text-on-accent transition-colors duration-150 ease-mech hover:bg-accent-hover active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-1"
             >
               Весь прайс
