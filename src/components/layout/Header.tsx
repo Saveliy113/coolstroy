@@ -31,7 +31,12 @@ export function Header() {
         }}
       >
         <Link
-          href="/#top"
+          href="/"
+          onClick={() => {
+            if (window.location.pathname === "/") {
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+          }}
           className="flex shrink-0 items-center gap-2.5 text-inherit no-underline"
         >
           <Image
