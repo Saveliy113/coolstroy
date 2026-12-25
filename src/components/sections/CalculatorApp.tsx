@@ -44,7 +44,7 @@ export function CalculatorApp() {
   const [customQtyIds, setCustomQtyIds] = useState<Record<string, boolean>>({});
   const [activeWorkId, setActiveWorkId] = useState<string>("self-leveling");
 
-  // Lead form state (React Hook Form + Zod)
+  // Lead form state
   const [submitted, setSubmitted] = useState(false);
   const {
     register,
