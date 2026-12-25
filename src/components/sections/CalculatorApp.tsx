@@ -35,9 +35,7 @@ export function CalculatorApp() {
   const [objectKind, setObjectKind] = useState("Квартира");
   const [stage, setStage] = useState<RepairStage>("turnkey");
   const [search, setSearch] = useState("");
-  const [checked, setChecked] = useState<Record<string, boolean>>(() =>
-    buildInitialChecked("turnkey"),
-  );
+  const [checked, setChecked] = useState<Record<string, boolean>>({});
   const [quantities, setQuantities] = useState<Record<string, number>>(() =>
     buildInitialQuantities(64),
   );

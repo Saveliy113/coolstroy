@@ -22,11 +22,11 @@ export function Header() {
   return (
     <header className="fixed top-2 sm:top-3 left-1/2 z-50 w-[min(1296px,calc(100%-16px))] sm:w-[min(1296px,calc(100%-32px))] -translate-x-1/2">
       <div
-        className="relative flex h-16 items-center gap-4 lg:gap-6 rounded-pill pl-5 pr-1.5 text-text-1 backdrop-blur-[14px] backdrop-saturate-[170%]"
+        className="relative flex h-16 items-center gap-4 lg:gap-6 rounded-[24px] sm:rounded-pill pl-5 pr-1.5 text-text-1 backdrop-blur-[16px] backdrop-saturate-[170%]"
         style={{
-          background: "rgba(250, 248, 244, 0.72)",
+          background: "rgba(250, 248, 244, 0.88)",
           boxShadow:
-            "inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 -1px 0 rgba(255, 255, 255, 0.25), 0 10px 30px rgba(31, 28, 23, 0.14)",
+            "inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(255, 255, 255, 0.25), 0 10px 30px rgba(31, 28, 23, 0.14)",
         }}
       >
         <Link
