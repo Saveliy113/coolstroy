@@ -49,7 +49,7 @@ export function About() {
             </p>
             <div className="flex shrink-0 items-center gap-2.5">
               <Image
-                src="/images/emmanuil.png"
+                src="/images/emmanuil.webp"
                 alt="Эммануил"
                 width={44}
                 height={44}
@@ -132,28 +132,28 @@ export function About() {
             <PhotoTile
               code="01"
               label="Гостиная"
-              src="/images/about/living-room.jpg"
+              src="/images/about/living-room.webp"
               alt="Гостиная после ремонта"
               className="col-start-1 row-start-1 row-end-3"
             />
             <PhotoTile
               code="02"
               label="Ванная"
-              src="/images/about/gold-bathtub.jpg"
+              src="/images/about/gold-bathtub.webp"
               alt="Ванная с золотой ванной"
               className="col-start-2 row-start-1"
             />
             <PhotoTile
               code="03"
               label="Детская"
-              src="/images/about/kids-room-moldings.jpg"
+              src="/images/about/kids-room-moldings.webp"
               alt="Детская с молдингами"
               className="col-start-2 row-start-2 row-end-4"
             />
             <PhotoTile
               code="04"
               label="Кухня"
-              src="/images/about/kitchen.jpg"
+              src="/images/about/kitchen.webp"
               alt="Кухня после ремонта"
               className="col-start-1 row-start-3"
             />

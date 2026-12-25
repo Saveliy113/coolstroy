@@ -13,7 +13,7 @@ export const SERVICES: ServiceItem[] = [
     priceAmount: "50\u202F000",
     priceUnit: "тг/м²",
     priceNote: "Ориентир по прайсу. Точную смету составляем после осмотра",
-    heroImage: "/images/cases/kitchen.jpg",
+    heroImage: "/images/cases/kitchen.webp",
     heroAlt: "Кухня после ремонта под ключ: графитовые фасады и дерево",
     dims: ["4 200", "3 600"],
     facts: [
@@ -55,22 +55,22 @@ export const SERVICES: ServiceItem[] = [
     ],
     gallery: [
       {
-        src: "/images/cases/kitchen.jpg",
+        src: "/images/cases/kitchen.webp",
         alt: "Кухня с графитовыми фасадами",
         caption: "Кухня",
       },
       {
-        src: "/images/cases/living-room.jpg",
+        src: "/images/cases/living-room.webp",
         alt: "Гостиная после ремонта",
         caption: "Гостиная",
       },
       {
-        src: "/images/cases/gold-bathtub.jpg",
+        src: "/images/cases/gold-bathtub.webp",
         alt: "Ванная комната",
         caption: "Ванная",
       },
       {
-        src: "/images/services/wiring.jpg",
+        src: "/images/services/wiring.webp",
         alt: "Электромонтаж до закрытия стен",
         caption: "Электрика",
       },
@@ -156,7 +156,7 @@ export const SERVICES: ServiceItem[] = [
     priceAmount: "1\u202F500",
     priceUnit: "тг/м²",
     priceNote: "Работа, без материалов. Точная цена после осмотра",
-    heroImage: "/images/cases/self-leveling-floor.jpg",
+    heroImage: "/images/cases/self-leveling-floor.webp",
     heroAlt: "Залитый наливной пол на объекте",
     dims: ["5 400", "3 200"],
     facts: [
@@ -199,22 +199,22 @@ export const SERVICES: ServiceItem[] = [
     ],
     gallery: [
       {
-        src: "/images/cases/self-leveling-floor.jpg",
+        src: "/images/cases/self-leveling-floor.webp",
         alt: "Наливной пол после заливки",
         caption: "Заливка",
       },
       {
-        src: "/images/services/floor-prep.jpg",
+        src: "/images/services/floor-prep.webp",
         alt: "Подготовка основания к заливке",
         caption: "Подготовка",
       },
       {
-        src: "/images/services/laser-level.jpg",
+        src: "/images/services/laser-level.webp",
         alt: "Лазерный уровень на объекте",
         caption: "Контроль",
       },
       {
-        src: "/images/services/herringbone-install.jpg",
+        src: "/images/services/herringbone-install.webp",
         alt: "Укладка кварцвинила ёлочкой на наливной пол",
         caption: "Финиш: ёлочка",
       },
@@ -298,7 +298,7 @@ export const SERVICES: ServiceItem[] = [
     priceAmount: "5\u202F000",
     priceUnit: "тг/м²",
     priceNote: "На клей, работа без материалов. Без поклейки — от 3\u202F000 тг/м²",
-    heroImage: "/images/services/herringbone-install.jpg",
+    heroImage: "/images/services/herringbone-install.webp",
     heroAlt: "Укладка кварцвинила ёлочкой на клей",
     dims: ["4 200", "3 600"],
     facts: [
@@ -340,22 +340,22 @@ export const SERVICES: ServiceItem[] = [
     ],
     gallery: [
       {
-        src: "/images/services/herringbone-install.jpg",
+        src: "/images/services/herringbone-install.webp",
         alt: "Укладка ёлочкой в процессе",
         caption: "Укладка",
       },
       {
-        src: "/images/cases/herringbone-floor.jpg",
+        src: "/images/cases/herringbone-floor.webp",
         alt: "Готовый пол ёлочкой",
         caption: "Готовый пол",
       },
       {
-        src: "/images/cases/kitchen.jpg",
+        src: "/images/cases/kitchen.webp",
         alt: "Кухня с полом ёлочкой",
         caption: "Кухня",
       },
       {
-        src: "/images/cases/self-leveling-floor.jpg",
+        src: "/images/cases/self-leveling-floor.webp",
         alt: "Наливной пол под укладку",
         caption: "Основание",
       },
@@ -434,7 +434,7 @@ export const SERVICES: ServiceItem[] = [
     priceAmount: "1\u202F000",
     priceUnit: "тг/м²",
     priceNote: "Работа, без материалов. Со стыковкой рисунка — от 1\u202F200 тг/м²",
-    heroImage: "/images/cases/palm-wallpaper-panels.jpg",
+    heroImage: "/images/cases/palm-wallpaper-panels.webp",
     heroAlt: "Обои с пальмовыми листьями и стеновые панели",
     dims: ["3 800", "2 700"],
     facts: [
@@ -476,22 +476,22 @@ export const SERVICES: ServiceItem[] = [
     ],
     gallery: [
       {
-        src: "/images/cases/palm-wallpaper-panels.jpg",
+        src: "/images/cases/palm-wallpaper-panels.webp",
         alt: "Обои с пальмами и стеновые панели",
         caption: "Тропики",
       },
       {
-        src: "/images/cases/plaid-study.jpg",
+        src: "/images/cases/plaid-study.webp",
         alt: "Кабинет с обоями в клетку",
         caption: "Клетка",
       },
       {
-        src: "/images/cases/kids-room-moldings.jpg",
+        src: "/images/cases/kids-room-moldings.webp",
         alt: "Детская с молдингами и покраской",
         caption: "Детская",
       },
       {
-        src: "/images/cases/wall-moldings.jpg",
+        src: "/images/cases/wall-moldings.webp",
         alt: "Стена с молдингами",
         caption: "Молдинги",
       },
@@ -561,7 +561,7 @@ export const SERVICES: ServiceItem[] = [
     priceAmount: "3\u202F500",
     priceUnit: "тг/м²",
     priceNote: "Декоративные покрытия. Монтаж фрески — от 6\u202F000 тг/м²",
-    heroImage: "/images/cases/mountain-fresco.jpg",
+    heroImage: "/images/cases/mountain-fresco.webp",
     heroAlt: "Гостиная с фреской: горный пейзаж с золотыми вершинами",
     dims: ["4 600", "2 800"],
     facts: [
@@ -598,22 +598,22 @@ export const SERVICES: ServiceItem[] = [
     ],
     gallery: [
       {
-        src: "/images/cases/mountain-fresco.jpg",
+        src: "/images/cases/mountain-fresco.webp",
         alt: "Фреска с горным пейзажем в гостиной",
         caption: "Фреска",
       },
       {
-        src: "/images/cases/palm-wallpaper-panels.jpg",
+        src: "/images/cases/palm-wallpaper-panels.webp",
         alt: "Фотообои с пальмами",
         caption: "Фотообои",
       },
       {
-        src: "/images/cases/wall-moldings.jpg",
+        src: "/images/cases/wall-moldings.webp",
         alt: "Подготовка стены с молдингами",
         caption: "Подготовка",
       },
       {
-        src: "/images/cases/living-room.jpg",
+        src: "/images/cases/living-room.webp",
         alt: "Гостиная после ремонта",
         caption: "Гостиная",
       },
@@ -672,7 +672,7 @@ export const SERVICES: ServiceItem[] = [
     priceAmount: "2\u202F700",
     priceUnit: "тг/м²",
     priceNote: "Стена из ГКЛ (1 слой), без материалов. Точная смета после осмотра",
-    heroImage: "/images/cases/living-room.jpg",
+    heroImage: "/images/cases/living-room.webp",
     heroAlt: "Гостиная с ровным потолком ГКЛ и отделкой",
     dims: ["4 400", "2 700"],
     facts: [
@@ -710,22 +710,22 @@ export const SERVICES: ServiceItem[] = [
     ],
     gallery: [
       {
-        src: "/images/cases/living-room.jpg",
+        src: "/images/cases/living-room.webp",
         alt: "Гостиная с потолком и скрытой подсветкой",
         caption: "Потолок",
       },
       {
-        src: "/images/services/wiring.jpg",
+        src: "/images/services/wiring.webp",
         alt: "Разводка электрики под потолок ГКЛ",
         caption: "Подсветка",
       },
       {
-        src: "/images/cases/kids-room-moldings.jpg",
+        src: "/images/cases/kids-room-moldings.webp",
         alt: "Стены и потолок в детской",
         caption: "Отделка",
       },
       {
-        src: "/images/services/tools-dewalt.jpg",
+        src: "/images/services/tools-dewalt.webp",
         alt: "Профессиональный инструмент на объекте",
         caption: "Инструмент",
       },
@@ -801,7 +801,7 @@ export const SERVICES: ServiceItem[] = [
     h1: "Электрика и\u00A0сантехника",
     lead: "Черновой и чистовой монтаж инженерных систем в квартирах, частных домах и коммерческих объектах. Трассы ведём строго по уровню до закрытия стенами и потолком.",
     priceNote: "Стоимость зависит от проекта и точек. Считаем после осмотра",
-    heroImage: "/images/why/conduits.jpg",
+    heroImage: "/images/why/conduits.webp",
     heroAlt: "Аккуратная разводка электрики в гофре под потолком",
     dims: ["3 600", "2 800"],
     facts: [
@@ -839,22 +839,22 @@ export const SERVICES: ServiceItem[] = [
     ],
     gallery: [
       {
-        src: "/images/why/conduits.jpg",
+        src: "/images/why/conduits.webp",
         alt: "Разводка электрики в гофре по потолку",
         caption: "Электрика",
       },
       {
-        src: "/images/why/heated-floor.jpg",
+        src: "/images/why/heated-floor.webp",
         alt: "Монтаж водяного тёплого пола",
         caption: "Тёплый пол",
       },
       {
-        src: "/images/services/wiring.jpg",
+        src: "/images/services/wiring.webp",
         alt: "Прокладка кабелей в помещении",
         caption: "Трассы",
       },
       {
-        src: "/images/cases/gold-bathtub.jpg",
+        src: "/images/cases/gold-bathtub.webp",
         alt: "Чистовая установка сантехники",
         caption: "Сантехника",
       },

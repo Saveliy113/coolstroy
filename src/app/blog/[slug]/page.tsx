@@ -128,7 +128,8 @@ async function BlogArticleContent({
             src={post.coverImage.src}
             alt={post.coverImage.alt}
             fill
-            priority
+            preload
+            fetchPriority="high"
             sizes="(max-width: 780px) 100vw, 780px"
             className="object-cover"
           />

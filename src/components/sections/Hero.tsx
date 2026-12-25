@@ -12,7 +12,7 @@ export function Hero() {
         className="relative mt-2 sm:mt-4 flex min-h-[640px] sm:min-h-[680px] flex-col overflow-hidden rounded-panel bg-inverse pt-16 sm:pt-20 text-inverse-text"
       >
         <Image
-          src="/images/hero/mountain-fresco.jpg"
+          src="/images/hero/mountain-fresco.webp"
           alt="Гостиная с фреской: горный пейзаж с золотыми вершинами"
           fill
           preload

@@ -33,70 +33,70 @@ export function CasesGrid() {
 
         <CurvedGallery>
           <ProjectCard
-            src="/images/cases/kitchen.jpg"
+            src="/images/cases/kitchen.webp"
             alt="Кухня с графитовыми фасадами и деревом"
             tag="Кухня"
             title="Графит и дерево"
             description="Отделка, освещение, полы ёлочкой"
           />
           <ProjectCard
-            src="/images/cases/kids-room-moldings.jpg"
+            src="/images/cases/kids-room-moldings.webp"
             alt="Детская с молдингами"
             tag="Детская"
             title="Молдинги и покраска"
             description="Стеновые панели, покраска, паркет"
           />
           <ProjectCard
-            src="/images/cases/plaid-study.jpg"
+            src="/images/cases/plaid-study.webp"
             alt="Кабинет с обоями в клетку"
             tag="Кабинет"
             title="Обои в клетку"
             description="Поклейка со стыковкой рисунка"
           />
           <ProjectCard
-            src="/images/cases/mountain-fresco.jpg"
+            src="/images/cases/mountain-fresco.webp"
             alt="Гостиная с фреской"
             tag="Гостиная"
             title="Фреска «Горы»"
             description="Подготовка стены, монтаж фрески"
           />
           <ProjectCard
-            src="/images/cases/gold-bathtub.jpg"
+            src="/images/cases/gold-bathtub.webp"
             alt="Ванная с золотой ванной"
             tag="Ванная"
             title="Золото и камень"
             description="Отделка ванной комнаты"
           />
           <ProjectCard
-            src="/images/cases/herringbone-floor.jpg"
+            src="/images/cases/herringbone-floor.webp"
             alt="Пол ёлочкой"
             tag="Полы"
             title="Ёлочка на клей"
             description="Наливной пол и кварцвинил"
           />
           <ProjectCard
-            src="/images/cases/palm-wallpaper-panels.jpg"
+            src="/images/cases/palm-wallpaper-panels.webp"
             alt="Обои с пальмами и панели"
             tag="Спальня"
             title="Тропики"
             description="Фотообои и стеновые панели"
           />
           <ProjectCard
-            src="/images/cases/living-room.jpg"
+            src="/images/cases/living-room.webp"
             alt="Гостиная после ремонта"
             tag="Гостиная"
             title="Светлая гостиная"
             description="Ремонт под ключ"
           />
           <ProjectCard
-            src="/images/cases/wall-moldings.jpg"
+            src="/images/cases/wall-moldings.webp"
             alt="Стена с молдингами"
             tag="Стены"
             title="Молдинги"
             description="Разметка и монтаж молдингов"
           />
           <ProjectCard
-            src="/images/cases/self-leveling-floor.jpg"
+            src="/images/cases/self-leveling-floor.webp"
             alt="Наливной пол"
             tag="Полы"
             title="Наливной пол"

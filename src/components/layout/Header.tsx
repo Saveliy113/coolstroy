@@ -34,7 +34,7 @@ export function Header() {
           className="flex shrink-0 items-center gap-2.5 text-inherit no-underline"
         >
           <Image
-            src="/images/logo-avatar.jpg"
+            src="/images/logo-avatar.webp"
             alt={MAIN_INFO.companyName}
             width={34}
             height={34}

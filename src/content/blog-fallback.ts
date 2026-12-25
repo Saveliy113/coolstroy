@@ -43,7 +43,7 @@ export const FALLBACK_POSTS: BlogPost[] = [
     featured: true,
     category: { title: "Полы", slug: "poly" },
     coverImage: {
-      src: "/images/cases/self-leveling-floor.jpg",
+      src: "/images/cases/self-leveling-floor.webp",
       alt: "Залитый наливной пол на объекте в Алматы",
     },
     readingMinutes: 4,
@@ -66,7 +66,7 @@ export const FALLBACK_POSTS: BlogPost[] = [
       {
         _type: "localImage",
         _key: "img-prep",
-        src: "/images/services/floor-prep.jpg",
+        src: "/images/services/floor-prep.webp",
         alt: "Подготовка основания перед укладкой напольного покрытия",
         caption: "Подготовка и обеспыливание основания перед выравниванием.",
       },
@@ -92,7 +92,7 @@ export const FALLBACK_POSTS: BlogPost[] = [
     featured: false,
     category: { title: "Полы", slug: "poly" },
     coverImage: {
-      src: "/images/cases/herringbone-floor.jpg",
+      src: "/images/cases/herringbone-floor.webp",
       alt: "Кварцвинил уложенный ёлочкой на объекте",
     },
     readingMinutes: 4,
@@ -114,7 +114,7 @@ export const FALLBACK_POSTS: BlogPost[] = [
       {
         _type: "localImage",
         _key: "img-herringbone",
-        src: "/images/services/herringbone-install.jpg",
+        src: "/images/services/herringbone-install.webp",
         alt: "Процесс укладки кварцвинила ёлочкой",
         caption: "Вывод рисунка по лазерной разметке и подгонка стыков.",
       },
@@ -129,7 +129,7 @@ export const FALLBACK_POSTS: BlogPost[] = [
     featured: false,
     category: { title: "Стены и декор", slug: "steny-i-dekor" },
     coverImage: {
-      src: "/images/hero/mountain-fresco.jpg",
+      src: "/images/hero/mountain-fresco.webp",
       alt: "Фреска с горным пейзажем на стене гостиной",
     },
     readingMinutes: 3,
@@ -161,7 +161,7 @@ export const FALLBACK_POSTS: BlogPost[] = [
     featured: false,
     category: { title: "Инженерка", slug: "inzhenerka" },
     coverImage: {
-      src: "/images/why/conduits.jpg",
+      src: "/images/why/conduits.webp",
       alt: "Проложенные кабельные трассы в гофре по потолку",
     },
     readingMinutes: 4,
@@ -180,7 +180,7 @@ export const FALLBACK_POSTS: BlogPost[] = [
       {
         _type: "localImage",
         _key: "img-wiring",
-        src: "/images/services/wiring.jpg",
+        src: "/images/services/wiring.webp",
         alt: "Черновая разводка электрики и сборка щита",
         caption: "Разводка трасс по уровню до начала малярных работ.",
       },
@@ -195,7 +195,7 @@ export const FALLBACK_POSTS: BlogPost[] = [
     featured: false,
     category: { title: "Цены", slug: "tseny" },
     coverImage: {
-      src: "/images/cases/living-room.jpg",
+      src: "/images/cases/living-room.webp",
       alt: "Готовая гостиная после ремонта под ключ",
     },
     readingMinutes: 4,

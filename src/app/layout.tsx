@@ -10,12 +10,14 @@ const robotoCondensed = Roboto_Condensed({
   variable: "--font-roboto-condensed",
   subsets: ["latin", "cyrillic"],
   weight: ["500", "600", "700", "800"],
+  display: "swap",
 });
 
 const golosText = Golos_Text({
   variable: "--font-golos-text",
   subsets: ["latin", "cyrillic"],
   weight: ["400", "500", "600"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -36,7 +38,7 @@ export const metadata: Metadata = {
       "Ремонт квартир, домов и коммерческих помещений под ключ в Алматы.",
     images: [
       {
-        url: "/images/blog-placeholder.jpg",
+        url: "/images/blog-placeholder.webp",
         width: 1200,
         height: 675,
         alt: "Coolstroy — ремонт квартир и домов в Алматы",
@@ -48,7 +50,7 @@ export const metadata: Metadata = {
     title: "Coolstroy: ремонт квартир и домов в Алматы",
     description:
       "Ремонт квартир, домов и коммерческих помещений под ключ в Алматы.",
-    images: ["/images/blog-placeholder.jpg"],
+    images: ["/images/blog-placeholder.webp"],
   },
 };
 

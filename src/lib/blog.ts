@@ -73,7 +73,7 @@ function mapSanitySummary(
   const coverUrl =
     (raw.coverImage
       ? urlForSanityImage(raw.coverImage, { width: 1200, quality: 85 })
-      : null) ?? "/images/blog-placeholder.jpg";
+      : null) ?? "/images/blog-placeholder.webp";
 
   return {
     slug: raw.slug,

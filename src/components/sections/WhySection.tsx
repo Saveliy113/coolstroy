@@ -32,7 +32,7 @@ export function WhySection() {
           <div className="relative h-[380px] sm:h-[520px]">
             <figure className="absolute left-0 top-0 h-[78%] w-[62%] overflow-hidden rounded-component border-4 border-inverse bg-inverse-raised">
               <Image
-                src="/images/why/heated-floor.jpg"
+                src="/images/why/heated-floor.webp"
                 alt="Монтаж водяного тёплого пола"
                 fill
                 sizes="(max-width: 640px) 60vw, 340px"
@@ -45,7 +45,7 @@ export function WhySection() {
 
             <figure className="absolute right-0 bottom-0 h-[60%] w-[52%] overflow-hidden rounded-component border-4 border-inverse bg-inverse-raised">
               <Image
-                src="/images/why/conduits.jpg"
+                src="/images/why/conduits.webp"
                 alt="Разводка электрики в гофре под потолком"
                 fill
                 sizes="(max-width: 640px) 50vw, 280px"

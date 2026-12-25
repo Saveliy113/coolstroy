@@ -31,5 +31,5 @@ COOLSTROY — ПЛАН РАЗРАБОТКИ САЙТА
 6. Финальная SEO-обвязка и полировка
    - [x] Настроен динамический src/app/sitemap.ts (главная, /prais, /uslugi/[slug], /blog, /blog/[slug]) и src/app/robots.ts
    - [x] Добавлены metadataBase (https://coolstroy.kz), OpenGraph, Twitter Card, canonical и JSON-LD микроразметка (HomeAndConstructionBusiness / Service / FAQPage / Article)
-   - [ ] Заменить стандартный public/favicon.ico на логотип Coolstroy
+   - [x] Заменён стандартный public/favicon.ico на логотип Coolstroy (+ добавлены src/app/icon.png и src/app/apple-icon.png)
    - [ ] Проверка адаптива, скорости (LCP) и всех ссылок перед продом
