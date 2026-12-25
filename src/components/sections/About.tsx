@@ -49,11 +49,11 @@ export function About() {
             </p>
             <div className="flex shrink-0 items-center gap-2.5">
               <Image
-                src="/images/logo-avatar.jpg"
+                src="/images/emmanuil.png"
                 alt="Эммануил"
                 width={44}
                 height={44}
-                className="h-11 w-11 rounded-full object-cover"
+                className="h-11 w-11 rounded-full object-cover object-top"
               />
               <div>
                 <b className="block font-body text-[14px] font-semibold leading-[1.2]">
