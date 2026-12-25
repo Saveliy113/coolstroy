@@ -1,6 +1,5 @@
 import { cacheLife, cacheTag } from "next/cache";
 import type { PortableTextBlock } from "@portabletext/types";
-import { FALLBACK_POSTS } from "@/content/blog-fallback";
 import {
   getSanityClient,
   isSanityConfigured,
@@ -100,10 +99,7 @@ export async function getBlogPosts(): Promise<BlogPostSummary[]> {
 
   const client = getSanityClient();
   if (!client) {
-    return FALLBACK_POSTS.map(({ body: _body, ...summary }) => {
-      void _body;
-      return summary;
-    });
+    return [];
   }
 
   try {
@@ -120,10 +116,7 @@ export async function getBlogPosts(): Promise<BlogPostSummary[]> {
       .map(mapSanitySummary)
       .filter((item): item is BlogPostSummary => item !== null);
   } catch {
-    return FALLBACK_POSTS.map(({ body: _body, ...summary }) => {
-      void _body;
-      return summary;
-    });
+    return [];
   }
 }
 
@@ -176,7 +169,7 @@ export async function getBlogPostBySlug(
 
   const client = getSanityClient();
   if (!client) {
-    return FALLBACK_POSTS.find((post) => post.slug === slug) ?? null;
+    return null;
   }
 
   try {
@@ -197,7 +190,7 @@ export async function getBlogPostBySlug(
       body,
     };
   } catch {
-    return FALLBACK_POSTS.find((post) => post.slug === slug) ?? null;
+    return null;
   }
 }
 
@@ -208,14 +201,14 @@ export async function getBlogPostSlugs(): Promise<string[]> {
 
   const client = getSanityClient();
   if (!client) {
-    return FALLBACK_POSTS.map((post) => post.slug);
+    return [];
   }
 
   try {
     const rows = await client.fetch<{ slug: string }[]>(POST_SLUGS_QUERY);
     return rows.map((row) => row.slug).filter(Boolean);
   } catch {
-    return FALLBACK_POSTS.map((post) => post.slug);
+    return [];
   }
 }
 
