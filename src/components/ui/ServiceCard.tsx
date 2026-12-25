@@ -12,6 +12,7 @@ export interface ServiceCardProps {
   priceUnit?: string;
   priceNote?: string;
   href?: string;
+  ariaLabel?: string;
   active?: boolean;
 }
 
@@ -24,6 +25,7 @@ export function ServiceCard({
   priceUnit = "тг/м²",
   priceNote,
   href,
+  ariaLabel,
   active = false,
 }: ServiceCardProps) {
   return (
@@ -36,7 +38,7 @@ export function ServiceCard({
       {href && (
         <Link
           href={href}
-          aria-label="Подробнее об услуге"
+          aria-label={ariaLabel ?? "Подробнее об услуге"}
           className="absolute inset-0 z-10 rounded-[inherit]"
         />
       )}

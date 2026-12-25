@@ -106,7 +106,7 @@ export function ContactForm() {
                 errors.phone ? "border-error" : "border-text-2",
               )}
             >
-              <span className="select-none font-body text-[16px] text-text-3">
+              <span className="select-none font-body text-[16px] text-text-4">
                 +7
               </span>
               <input

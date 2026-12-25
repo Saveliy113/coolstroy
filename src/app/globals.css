@@ -12,7 +12,7 @@
   --border-visible: #D6CEC0;
   --text1: #1F1C17;
   --text2: #6B6458;
-  --text3: #857C6C;
+  --text3: #786F60;
   --text4: #ADA493;
   --accent: #FEB101;
   --accent-hover: #E59F00;
@@ -120,21 +120,22 @@ section[id] {
 
 @keyframes laser-sweep {
   from {
-    top: 8%;
+    transform: translateY(0);
   }
   to {
-    top: 90%;
+    transform: translateY(100%);
   }
 }
 
 .animate-laser-sweep {
   animation: laser-sweep 7s ease-in-out infinite alternate;
+  will-change: transform;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .animate-laser-sweep {
     animation: none;
-    top: 46%;
+    transform: translateY(46%);
   }
 }
 

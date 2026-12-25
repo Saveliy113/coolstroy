@@ -160,11 +160,13 @@ export function About() {
 
             <span
               aria-hidden="true"
-              className="animate-laser-sweep pointer-events-none absolute -left-[14px] -right-[14px] top-[8%] z-10 h-0.5 bg-accent shadow-[0_0_6px_1px_var(--accent),0_0_22px_3px_rgba(254,177,1,0.45)]"
+              className="animate-laser-sweep pointer-events-none absolute -left-[14px] -right-[14px] top-[8%] bottom-[10%] z-10"
             >
-              <span className="absolute -left-[5px] -top-1 h-2.5 w-2.5 rounded-full bg-accent shadow-[0_0_0_3px_var(--text1)]" />
-              <span className="absolute right-0 -top-[26px] whitespace-nowrap rounded-control bg-text-1 px-[7px] py-1 font-display text-[11px] font-semibold leading-none tracking-[0.06em] text-accent">
-                ±2 мм
+              <span className="relative block h-0.5 w-full bg-accent shadow-[0_0_6px_1px_var(--accent),0_0_22px_3px_rgba(254,177,1,0.45)]">
+                <span className="absolute -left-[5px] -top-1 h-2.5 w-2.5 rounded-full bg-accent shadow-[0_0_0_3px_var(--text1)]" />
+                <span className="absolute right-0 -top-[26px] whitespace-nowrap rounded-control bg-text-1 px-[7px] py-1 font-display text-[11px] font-semibold leading-none tracking-[0.06em] text-accent">
+                  ±2 мм
+                </span>
               </span>
             </span>
           </div>

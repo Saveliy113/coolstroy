@@ -46,6 +46,7 @@ export function ServicesGrid() {
               description="С нуля до заселения: черновые работы, инженерка, чистовая отделка."
               priceAmount={"50\u202F000"}
               href="/uslugi/remont-pod-klyuch"
+              ariaLabel="Подробнее об услуге: Ремонт под ключ"
             />
             <ServiceCard
               number="02"
@@ -54,6 +55,7 @@ export function ServicesGrid() {
               description="Стяжка, наливной пол, ламинат, паркет, кварцвинил ёлочкой на клей."
               priceAmount={"1\u202F500"}
               href="/uslugi/nalivnoy-pol"
+              ariaLabel="Подробнее об услуге: Полы"
               active
             />
             <ServiceCard
@@ -68,6 +70,7 @@ export function ServicesGrid() {
               description="Гипсовая штукатурка, левкас под покраску, обои, фотообои, стеклохолст."
               priceAmount={"1\u202F000"}
               href="/uslugi/poklejka-oboev"
+              ariaLabel="Подробнее об услуге: Стены и обои"
             />
             <ServiceCard
               number="04"
@@ -81,6 +84,7 @@ export function ServicesGrid() {
               description="Фрески, шёлк, песок, арт-бетон, травертин и другие покрытия."
               priceAmount={"3\u202F500"}
               href="/uslugi/freski-i-dekor"
+              ariaLabel="Подробнее об услуге: Фрески и декор"
             />
             <ServiceCard
               number="05"
@@ -94,6 +98,7 @@ export function ServicesGrid() {
               description="Перегородки, стены, потолки, в том числе под парящий профиль."
               priceAmount={"2\u202F700"}
               href="/uslugi/gkl-i-potolki"
+              ariaLabel="Подробнее об услуге: ГКЛ и потолки"
             />
             <ServiceCard
               number="06"
@@ -107,6 +112,7 @@ export function ServicesGrid() {
               description="Черновая и чистовая. Трассы по уровню, пока их не закрыли стены."
               priceNote="по договорённости"
               href="/uslugi/elektrika-i-santehnika"
+              ariaLabel="Подробнее об услуге: Электрика и сантехника"
             />
           </div>
 

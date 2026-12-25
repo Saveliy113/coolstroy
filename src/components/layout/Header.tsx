@@ -84,7 +84,7 @@ export function Header() {
         >
           <Image
             src="/images/logo-avatar.webp"
-            alt={MAIN_INFO.companyName}
+            alt=""
             width={34}
             height={34}
             className="h-[34px] w-[34px] rounded-full object-cover"
