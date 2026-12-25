@@ -442,21 +442,6 @@ export function CalculatorApp() {
           </p>
         )}
 
-        <div className="mb-md rounded-component border border-success/30 bg-success-bg/70 p-3">
-          <div className="mb-1.5 flex items-center justify-between gap-2">
-            <span className="font-display text-[11px] font-semibold uppercase tracking-[0.06em] text-success-ink">
-              Превью сообщения в WhatsApp
-            </span>
-            <span
-              aria-hidden="true"
-              className="inline-block h-3.5 w-3.5 bg-success mask-[url('/icons/whatsapp.svg')] mask-contain mask-center mask-no-repeat"
-            />
-          </div>
-          <p className="whitespace-pre-line font-body text-[12px] leading-[1.45] text-text-1">
-            {rawWhatsappMessage}
-          </p>
-        </div>
-
         <a
           href={whatsappUrl}
           target="_blank"
