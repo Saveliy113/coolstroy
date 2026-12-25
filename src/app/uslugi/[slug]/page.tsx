@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, ArrowUpRight, Phone } from "lucide-react";
 import { CONTACTS } from "@/content/content";
+import { buildWhatsappUrl } from "@/lib/forms";
 import {
   SERVICES,
   getRelatedServices,
@@ -123,7 +124,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
               </Link>
 
               <a
-                href={CONTACTS.whatsappLink}
+                href={buildWhatsappUrl(`Здравствуйте! Интересует услуга «${service.shortTitle}» в Алматы (пишу с сайта coolstroy.kz).`)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group inline-flex h-[52px] w-full sm:w-auto items-center justify-between sm:justify-start gap-md whitespace-nowrap rounded-control bg-transparent pl-lg pr-1.5 font-display text-[15px] font-semibold uppercase leading-none tracking-[0.05em] text-text-1 shadow-[inset_0_0_0_1.5px_var(--text1)] transition-colors duration-150 ease-mech hover:bg-surface-1 active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-1"
@@ -436,7 +437,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
               </a>
 
               <a
-                href={CONTACTS.whatsappLink}
+                href={buildWhatsappUrl(`Здравствуйте! Интересует услуга «${service.shortTitle}» в Алматы (пишу с сайта coolstroy.kz).`)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group inline-flex h-[52px] w-full sm:w-auto items-center justify-between sm:justify-start gap-md whitespace-nowrap rounded-control bg-transparent pl-lg pr-1.5 font-display text-[15px] font-semibold uppercase leading-none tracking-[0.05em] text-inverse-text shadow-[inset_0_0_0_1.5px_var(--inverse-text)] transition-colors duration-150 ease-mech hover:bg-white/10 active:translate-y-px"

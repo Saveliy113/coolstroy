@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown } from "lucide-react";
-import { CONTACTS } from "@/content/content";
 import { Container } from "@/components/layout/Container";
+import { buildWhatsappUrl } from "@/lib/forms";
 
 export function Hero() {
   return (
@@ -48,7 +48,7 @@ export function Hero() {
 
             <div className="flex flex-wrap gap-md">
               <a
-                href={CONTACTS.whatsappLink}
+                href={buildWhatsappUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group inline-flex h-[52px] w-full sm:w-auto items-center justify-between sm:justify-start gap-md whitespace-nowrap rounded-control bg-accent pl-lg pr-1.5 font-display text-[15px] font-semibold uppercase leading-none tracking-[0.05em] text-on-accent transition-colors duration-150 ease-mech hover:bg-accent-hover active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-inverse-text"

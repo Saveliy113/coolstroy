@@ -57,6 +57,9 @@ export const calculatorLeadSchema = z.object({
 
 export type CalculatorLeadValues = z.infer<typeof calculatorLeadSchema>;
 
-export function buildWhatsappUrl(message: string): string {
+export const DEFAULT_WHATSAPP_MESSAGE =
+  "Здравствуйте! Хочу проконсультироваться по ремонту в Алматы (пишу с сайта coolstroy.kz).";
+
+export function buildWhatsappUrl(message: string = DEFAULT_WHATSAPP_MESSAGE): string {
   return `${CONTACTS.whatsappLink}?text=${encodeURIComponent(message)}`;
 }

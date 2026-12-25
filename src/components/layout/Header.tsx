@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Grip, Phone, X } from "lucide-react";
 import { CONTACTS, MAIN_INFO, MENU } from "@/content/content";
+import { buildWhatsappUrl } from "@/lib/forms";
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -52,7 +53,7 @@ export function Header() {
 
         <div className="hidden sm:flex shrink-0 items-center gap-1">
           <a
-            href={CONTACTS.whatsappLink}
+            href={buildWhatsappUrl()}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="WhatsApp"
@@ -164,7 +165,7 @@ export function Header() {
 
           <div className="mt-4 flex flex-wrap items-center gap-2 pt-2 border-t border-border">
             <a
-              href={CONTACTS.whatsappLink}
+              href={buildWhatsappUrl()}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-control bg-accent px-4 font-display text-[14px] font-semibold uppercase tracking-[0.04em] text-on-accent"

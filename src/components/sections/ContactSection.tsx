@@ -1,5 +1,6 @@
 import { MapPin, Phone } from "lucide-react";
 import { CONTACTS, MAIN_INFO } from "@/content/content";
+import { buildWhatsappUrl } from "@/lib/forms";
 import { Container } from "@/components/layout/Container";
 import { ContactForm } from "@/components/ui/ContactForm";
 import { ContactRow } from "@/components/ui/ContactRow";
@@ -28,7 +29,7 @@ export function ContactSection() {
             <ContactRow
               label="WhatsApp"
               value="Написать сейчас"
-              href={CONTACTS.whatsappLink}
+              href={buildWhatsappUrl()}
               external
               icon={
                 <span

@@ -121,14 +121,35 @@ export function CalculatorApp() {
     })
     .join("\n");
 
-  const whatsappMessage = encodeURIComponent(
-    `Здравствуйте! Рассчитал смету на сайте:\nОбъект: ${objectKind}, ${area} м² (${stage === "rough" ? "Черновой" : stage === "finish" ? "Чистовой" : "Под ключ"})\n${name ? `Имя: ${name}\n` : ""}${phone ? `Телефон: +7 ${phone}\n` : ""}Удобно на осмотр: ${visitDay}\n\nВыбранные работы:\n${selectedSummaryLines || "Пока не выбраны"}\n\nОриентир: от ${formatNumber(totalAmount)} тг`,
-  );
+  const rawWhatsappMessage = [
+    "Здравствуйте! Рассчитал смету на сайте coolstroy.kz:",
+    `Объект: ${objectKind}, ${area} м² (${stage === "rough" ? "Черновой" : stage === "finish" ? "Чистовой" : "Под ключ"})`,
+    ...(name ? [`Имя: ${name}`] : []),
+    ...(phone ? [`Телефон: +7 ${phone}`] : []),
+    `Удобно на осмотр: ${visitDay}`,
+    "",
+    "Выбранные работы:",
+    selectedSummaryLines || "Пока не выбраны",
+    "",
+    `Ориентир: от ${formatNumber(totalAmount)} тг`,
+  ].join("\n");
+  const whatsappUrl = buildWhatsappUrl(rawWhatsappMessage);
 
   const onLeadSubmit = (values: CalculatorLeadValues) => {
     setSubmitted(true);
     const url = buildWhatsappUrl(
-      `Здравствуйте! Рассчитал смету на сайте:\nОбъект: ${objectKind}, ${area} м² (${stage === "rough" ? "Черновой" : stage === "finish" ? "Чистовой" : "Под ключ"})\n${values.name ? `Имя: ${values.name}\n` : ""}Телефон: +7 ${values.phone}\nУдобно на осмотр: ${values.visitDay}\n\nВыбранные работы:\n${selectedSummaryLines || "Пока не выбраны"}\n\nОриентир: от ${formatNumber(totalAmount)} тг`,
+      [
+        "Здравствуйте! Рассчитал смету на сайте coolstroy.kz:",
+        `Объект: ${objectKind}, ${area} м² (${stage === "rough" ? "Черновой" : stage === "finish" ? "Чистовой" : "Под ключ"})`,
+        ...(values.name ? [`Имя: ${values.name}`] : []),
+        `Телефон: +7 ${values.phone}`,
+        `Удобно на осмотр: ${values.visitDay}`,
+        "",
+        "Выбранные работы:",
+        selectedSummaryLines || "Пока не выбраны",
+        "",
+        `Ориентир: от ${formatNumber(totalAmount)} тг`,
+      ].join("\n"),
     );
     window.open(url, "_blank", "noopener,noreferrer");
   };
@@ -421,8 +442,23 @@ export function CalculatorApp() {
           </p>
         )}
 
+        <div className="mb-md rounded-component border border-success/30 bg-success-bg/70 p-3">
+          <div className="mb-1.5 flex items-center justify-between gap-2">
+            <span className="font-display text-[11px] font-semibold uppercase tracking-[0.06em] text-success-ink">
+              Превью сообщения в WhatsApp
+            </span>
+            <span
+              aria-hidden="true"
+              className="inline-block h-3.5 w-3.5 bg-success mask-[url('/icons/whatsapp.svg')] mask-contain mask-center mask-no-repeat"
+            />
+          </div>
+          <p className="whitespace-pre-line font-body text-[12px] leading-[1.45] text-text-1">
+            {rawWhatsappMessage}
+          </p>
+        </div>
+
         <a
-          href={`${CONTACTS.whatsappLink}?text=${whatsappMessage}`}
+          href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="group mb-lg flex h-[52px] w-full items-center justify-between gap-md rounded-control bg-accent pl-lg pr-1.5 font-display text-[15px] font-semibold uppercase leading-none tracking-[0.05em] text-on-accent transition-colors duration-150 ease-mech hover:bg-accent-hover active:translate-y-px"
@@ -594,7 +630,7 @@ export function CalculatorApp() {
                   Заявка сохранена, скоро свяжемся для осмотра.
                 </p>
                 <a
-                  href={`${CONTACTS.whatsappLink}?text=${whatsappMessage}`}
+                  href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-1 inline-block border-b border-current font-medium no-underline"

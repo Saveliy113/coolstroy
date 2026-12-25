@@ -13,6 +13,7 @@ import {
   SquareDashed,
 } from "lucide-react";
 import { CONTACTS } from "@/content/content";
+import { buildWhatsappUrl } from "@/lib/forms";
 import { Container } from "@/components/layout/Container";
 import { CalculatorApp } from "@/components/sections/CalculatorApp";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -368,7 +369,7 @@ export default function PricePage() {
             </Link>
 
             <a
-              href={CONTACTS.whatsappLink}
+              href={buildWhatsappUrl("Здравствуйте! Посмотрел прайс на coolstroy.kz, хочу уточнить стоимость ремонта.")}
               target="_blank"
               rel="noopener noreferrer"
               className="group inline-flex h-[52px] w-full sm:w-auto items-center justify-between sm:justify-start gap-md whitespace-nowrap rounded-control bg-transparent pl-lg pr-1.5 font-display text-[15px] font-semibold uppercase leading-none tracking-[0.05em] text-inverse-text shadow-[inset_0_0_0_1.5px_var(--inverse-text)] transition-colors duration-150 ease-mech hover:bg-white/10 active:translate-y-px"
