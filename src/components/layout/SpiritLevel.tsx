@@ -32,7 +32,7 @@ export function SpiritLevel({ leftLabel, rightLabel }: SpiritLevelProps) {
       ref={barRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative flex min-h-[60px] flex-col sm:flex-row items-center justify-between gap-2 sm:gap-4 rounded-component px-6 py-3 sm:py-0 font-display text-[12px] font-medium uppercase leading-none tracking-[0.08em] text-text-4"
+      className="relative flex min-h-[60px] flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 rounded-component px-6 py-4 md:py-0 font-display text-[12px] font-medium uppercase leading-none tracking-[0.08em] text-text-4"
       style={{
         background: "linear-gradient(180deg, #3A352D 0%, var(--text1) 55%)",
         boxShadow: "inset 0 1px 0 rgba(255, 255, 255, 0.08), var(--shadow-2)",
@@ -51,7 +51,7 @@ export function SpiritLevel({ leftLabel, rightLabel }: SpiritLevelProps) {
 
       <span
         aria-hidden="true"
-        className="hidden md:block absolute left-1/2 top-1/2 h-7 w-[240px] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-pill"
+        className="relative md:absolute md:left-1/2 md:top-1/2 h-7 w-[220px] sm:w-[240px] md:-translate-x-1/2 md:-translate-y-1/2 overflow-hidden rounded-pill"
         style={{
           background:
             "linear-gradient(180deg, #FFE38A 0%, var(--accent) 55%, #E09A00 100%)",

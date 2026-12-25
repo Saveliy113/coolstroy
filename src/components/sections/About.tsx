@@ -97,7 +97,7 @@ export function About() {
         <div className="relative isolate w-full max-w-[480px] justify-self-center lg:justify-self-end pt-[36px] sm:pl-[36px]">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-6 -right-8 -bottom-8 left-0 -z-10 [background-image:linear-gradient(var(--border-visible)_1px,transparent_1px),linear-gradient(90deg,var(--border-visible)_1px,transparent_1px)] [background-size:24px_24px] [mask-image:radial-gradient(closest-side,#000_72%,transparent)]"
+            className="pointer-events-none absolute -top-6 right-0 sm:-right-8 -bottom-8 left-0 -z-10 [background-image:linear-gradient(var(--border-visible)_1px,transparent_1px),linear-gradient(90deg,var(--border-visible)_1px,transparent_1px)] [background-size:24px_24px] [mask-image:radial-gradient(closest-side,#000_72%,transparent)]"
           />
 
           <div
