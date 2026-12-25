@@ -9,7 +9,7 @@ export function Hero() {
     <Container size="shell">
       <section
         id="top"
-        className="relative mt-2 sm:mt-4 flex min-h-[640px] sm:min-h-[680px] flex-col overflow-hidden rounded-panel bg-inverse pt-16 sm:pt-20 text-inverse-text"
+        className="relative mt-[80px] sm:mt-4 flex min-h-[600px] sm:min-h-[680px] flex-col overflow-hidden rounded-panel bg-inverse pt-6 sm:pt-20 text-inverse-text"
       >
         <Image
           src="/images/hero/mountain-fresco.webp"

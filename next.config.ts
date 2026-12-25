@@ -11,8 +11,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   compress: true,
   images: {
-    formats: ["image/webp"],
-    minimumCacheTTL: 31536000,
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: "https",

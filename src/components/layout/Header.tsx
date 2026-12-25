@@ -97,6 +97,19 @@ export function Header() {
 
         <div className="ml-auto lg:ml-2 flex items-center gap-2 sm:gap-3">
           <a
+            href={CONTACTS.instagramLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+            className="grid sm:hidden h-10 w-10 place-items-center rounded-full text-text-1 transition-colors duration-150 ease-mech hover:bg-white/60 active:scale-95"
+          >
+            <span
+              aria-hidden="true"
+              className="inline-block h-[19px] w-[19px] bg-current mask-[url('/icons/instagram.svg')] mask-contain mask-center mask-no-repeat"
+            />
+          </a>
+
+          <a
             href={phoneHref}
             aria-label={`Позвонить: ${CONTACTS.mobilePhone}`}
             title={CONTACTS.mobilePhone}
