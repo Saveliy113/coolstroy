@@ -51,12 +51,13 @@ export async function POST(request: NextRequest) {
     console.warn("[revalidate] Failed to parse webhook JSON body:", error);
   }
 
-  revalidateTag("blog", "max");
+  revalidateTag("blog", { expire: 0 });
   revalidatePath("/", "page");
   revalidatePath("/blog", "page");
+  revalidatePath("/sitemap.xml");
 
   if (slug) {
-    revalidateTag(`blog:${slug}`, "max");
+    revalidateTag(`blog:${slug}`, { expire: 0 });
     revalidatePath(`/blog/${slug}`, "page");
   } else {
     revalidatePath("/blog/[slug]", "page");
