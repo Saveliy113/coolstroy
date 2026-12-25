@@ -15,6 +15,7 @@ import {
   getBlogPostSlugs,
   getBlogPosts,
 } from "@/lib/blog";
+import { buildArticleJsonLd } from "@/lib/seo";
 
 interface BlogPostPageProps {
   params: Promise<{ slug: string }>;
@@ -39,9 +40,13 @@ export async function generateMetadata({
   return {
     title: `${post.title} | Блог Coolstroy`,
     description: post.excerpt,
+    alternates: {
+      canonical: `/blog/${post.slug}`,
+    },
     openGraph: {
       title: post.title,
       description: post.excerpt,
+      url: `/blog/${post.slug}`,
       type: "article",
       publishedTime: post.publishedAt,
       images: [post.coverImage.src],
@@ -73,12 +78,17 @@ async function BlogArticleContent({
     .slice(0, 3);
 
   const formattedDate = formatBlogDate(post.publishedAt);
+  const articleJsonLd = buildArticleJsonLd(post);
   const whatsappText = encodeURIComponent(
     `Здравствуйте! Прочитал статью «${post.title}», хочу обсудить ремонт в Алматы.`,
   );
 
   return (
     <Container>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
       <Breadcrumbs
         items={[
           { label: "Главная", href: "/" },

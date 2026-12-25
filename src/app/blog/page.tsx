@@ -11,6 +11,15 @@ export const metadata: Metadata = {
   title: "Блог о ремонте квартир и домов в Алматы | Coolstroy",
   description:
     "Технология работ по слоям, разбор смет, подготовка оснований, укладка кварцвинила и монтаж электрики на наших объектах в Алматы.",
+  alternates: {
+    canonical: "/blog",
+  },
+  openGraph: {
+    title: "Блог о ремонте квартир и домов в Алматы | Coolstroy",
+    description:
+      "Технология работ по слоям, разбор смет и советы с наших объектов в Алматы.",
+    url: "/blog",
+  },
 };
 
 export default async function BlogPage() {

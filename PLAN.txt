@@ -26,13 +26,10 @@ COOLSTROY — ПЛАН РАЗРАБОТКИ САЙТА
    - [x] Подключены динамические данные (1 главная + 4 последних) в BlogSection на главной
    - [ ] Настройка окружения Sanity: создать проект на sanity.io, прописать NEXT_PUBLIC_SANITY_PROJECT_ID и SANITY_REVALIDATE_SECRET в .env.local, задеплоить studio/ и подключить webhook на /api/revalidate
 
-5. Отправка заявок (/api/lead -> Telegram)
-   - [ ] Реализовать API route src/app/api/lead/route.ts
-   - [ ] Подключить отправку заявок в Telegram-бота (src/lib/telegram.ts)
-   - [ ] При необходимости связать ContactForm и отправку сметы из калькулятора с /api/lead (сейчас обе формы сразу открывают WhatsApp — решить, дублировать ли заявки в Telegram)
+5. Отправка заявок — ГОТОВО (решение: заявки отправляются напрямую в WhatsApp без Telegram / /api/lead)
 
 6. Финальная SEO-обвязка и полировка
-   - [ ] Настроить динамический src/app/sitemap.ts (главная, /prais, /uslugi/[slug], /blog, /blog/[slug]) и src/app/robots.ts
-   - [ ] Добавить metadata, OpenGraph, canonical и JSON-LD микроразметку (LocalBusiness / Service / Article)
+   - [x] Настроен динамический src/app/sitemap.ts (главная, /prais, /uslugi/[slug], /blog, /blog/[slug]) и src/app/robots.ts
+   - [x] Добавлены metadataBase (https://coolstroy.kz), OpenGraph, Twitter Card, canonical и JSON-LD микроразметка (HomeAndConstructionBusiness / Service / FAQPage / Article)
    - [ ] Заменить стандартный public/favicon.ico на логотип Coolstroy
    - [ ] Проверка адаптива, скорости (LCP) и всех ссылок перед продом

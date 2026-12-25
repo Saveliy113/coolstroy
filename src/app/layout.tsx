@@ -3,6 +3,7 @@ import { Roboto_Condensed, Golos_Text } from "next/font/google";
 import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { SITE_NAME, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
 const robotoCondensed = Roboto_Condensed({
@@ -18,8 +19,37 @@ const golosText = Golos_Text({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Coolstroy: ремонт квартир и домов в Алматы",
-  description: "Ремонт под ключ в Алматы.",
+  description:
+    "Строительная компания Coolstroy в Алматы: ремонт квартир, домов и коммерческих помещений под ключ, полы, стены, декор, электрика и сантехника.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "ru_KZ",
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    title: "Coolstroy: ремонт квартир и домов в Алматы",
+    description:
+      "Ремонт квартир, домов и коммерческих помещений под ключ в Алматы.",
+    images: [
+      {
+        url: "/images/blog-placeholder.jpg",
+        width: 1200,
+        height: 675,
+        alt: "Coolstroy — ремонт квартир и домов в Алматы",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Coolstroy: ремонт квартир и домов в Алматы",
+    description:
+      "Ремонт квартир, домов и коммерческих помещений под ключ в Алматы.",
+    images: ["/images/blog-placeholder.jpg"],
+  },
 };
 
 export default function RootLayout({

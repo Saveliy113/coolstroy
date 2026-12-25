@@ -13,6 +13,7 @@ import { Container } from "@/components/layout/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
 import { PriceRow } from "@/components/ui/PriceRow";
+import { buildFaqJsonLd, buildServiceJsonLd } from "@/lib/seo";
 
 interface ServicePageProps {
   params: Promise<{ slug: string }>;
@@ -32,9 +33,13 @@ export async function generateMetadata({
   return {
     title: service.metaTitle,
     description: service.metaDescription,
+    alternates: {
+      canonical: `/uslugi/${service.slug}`,
+    },
     openGraph: {
       title: service.metaTitle,
       description: service.metaDescription,
+      url: `/uslugi/${service.slug}`,
       images: [service.heroImage],
     },
   };
@@ -50,9 +55,21 @@ export default async function ServicePage({ params }: ServicePageProps) {
 
   const related = getRelatedServices(service.relatedSlugs);
   const phoneHref = `tel:${CONTACTS.mobilePhone.replace(/\s+/g, "")}`;
+  const serviceJsonLd = buildServiceJsonLd(service);
+  const faqJsonLd = buildFaqJsonLd(service);
 
   return (
     <div className="pt-24 sm:pt-28">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
+      />
+      {faqJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        />
+      )}
       <Container>
         <Breadcrumbs
           items={[

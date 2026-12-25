@@ -23,6 +23,15 @@ export const metadata: Metadata = {
   title: "Прайс на ремонт и калькулятор сметы в Алматы | Coolstroy",
   description:
     "Открытый прайс-лист и онлайн-калькулятор ремонта в Алматы: полы, малярные работы, обои, фрески, декор, ГКЛ, столярка, электрика и расчёт сметы под ключ.",
+  alternates: {
+    canonical: "/prais",
+  },
+  openGraph: {
+    title: "Прайс на ремонт и калькулятор сметы в Алматы | Coolstroy",
+    description:
+      "Открытый прайс-лист и онлайн-калькулятор ремонта в Алматы.",
+    url: "/prais",
+  },
 };
 
 export default function PricePage() {

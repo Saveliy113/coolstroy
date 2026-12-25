@@ -9,10 +9,19 @@ import { StatsBar } from "@/components/sections/StatsBar";
 import { WhySection } from "@/components/sections/WhySection";
 import { Marquee } from "@/components/ui/Marquee";
 import { TapeMeasure } from "@/components/ui/TapeMeasure";
+import { buildLocalBusinessJsonLd } from "@/lib/seo";
 
 export default function Home() {
+  const localBusinessJsonLd = buildLocalBusinessJsonLd();
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(localBusinessJsonLd),
+        }}
+      />
       <Hero />
       <StatsBar />
       <About />
