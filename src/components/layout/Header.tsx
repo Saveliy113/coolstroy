@@ -3,12 +3,17 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import { ArrowUpRight, Grip, Phone, X } from "lucide-react";
 import { CONTACTS, MAIN_INFO, MENU } from "@/content/content";
 import { buildWhatsappUrl } from "@/lib/forms";
 
+const SCROLL_TARGET_KEY = "coolstroy_scroll_target";
+
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const pathname = usePathname();
+  const router = useRouter();
 
   const phoneHref = `tel:${CONTACTS.mobilePhone.replace(/\s+/g, "")}`;
 
@@ -19,6 +24,44 @@ export function Header() {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
+
+  useEffect(() => {
+    if (pathname !== "/") return;
+    const targetId = sessionStorage.getItem(SCROLL_TARGET_KEY);
+    if (!targetId) return;
+    sessionStorage.removeItem(SCROLL_TARGET_KEY);
+    requestAnimationFrame(() => {
+      document.getElementById(targetId)?.scrollIntoView({ behavior: "smooth" });
+    });
+  }, [pathname]);
+
+  const handleAnchorClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string,
+  ) => {
+    if (
+      !href.startsWith("/#") ||
+      e.button !== 0 ||
+      e.metaKey ||
+      e.ctrlKey ||
+      e.shiftKey ||
+      e.altKey
+    ) {
+      return;
+    }
+    const targetId = href.slice(2);
+    if (!targetId) return;
+
+    e.preventDefault();
+    setMenuOpen(false);
+
+    if (pathname === "/") {
+      document.getElementById(targetId)?.scrollIntoView({ behavior: "smooth" });
+    } else {
+      sessionStorage.setItem(SCROLL_TARGET_KEY, targetId);
+      router.push("/");
+    }
+  };
 
   return (
     <header className="fixed top-2 sm:top-3 left-1/2 z-50 w-[min(1296px,calc(100%-16px))] sm:w-[min(1296px,calc(100%-32px))] -translate-x-1/2">
@@ -94,6 +137,7 @@ export function Header() {
             <Link
               key={item.link}
               href={item.link}
+              onClick={(e) => handleAnchorClick(e, item.link)}
               className="whitespace-nowrap border-b-2 border-transparent py-2 font-body text-[15px] font-medium leading-none text-text-1 transition-colors duration-150 ease-mech hover:border-accent"
             >
               {item.label}
@@ -126,6 +170,7 @@ export function Header() {
 
           <Link
             href="/#contact"
+            onClick={(e) => handleAnchorClick(e, "/#contact")}
             className="hidden sm:inline-flex h-11 items-center gap-3 whitespace-nowrap rounded-pill bg-accent pl-5 pr-[5px] font-display text-[14px] font-semibold uppercase leading-none tracking-[0.05em] text-on-accent transition-colors duration-150 ease-mech hover:bg-accent-hover active:translate-y-px"
           >
             Связаться
@@ -160,7 +205,10 @@ export function Header() {
               <Link
                 key={item.link}
                 href={item.link}
-                onClick={() => setMenuOpen(false)}
+                onClick={(e) => {
+                  handleAnchorClick(e, item.link);
+                  setMenuOpen(false);
+                }}
                 className="border-b border-border py-3 font-display text-[18px] font-semibold uppercase tracking-[0.04em] text-text-1 last:border-b-0"
               >
                 {item.label}
