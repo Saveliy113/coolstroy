@@ -38,9 +38,9 @@ export const metadata: Metadata = {
       "Ремонт квартир, домов и коммерческих помещений под ключ в Алматы.",
     images: [
       {
-        url: "/images/blog-placeholder.webp",
+        url: "/images/og-cover.jpg",
         width: 1200,
-        height: 675,
+        height: 630,
         alt: "Coolstroy — ремонт квартир и домов в Алматы",
       },
     ],
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     title: "Coolstroy: ремонт квартир и домов в Алматы",
     description:
       "Ремонт квартир, домов и коммерческих помещений под ключ в Алматы.",
-    images: ["/images/blog-placeholder.webp"],
+    images: ["/images/og-cover.jpg"],
   },
 };
 
