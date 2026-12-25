@@ -17,21 +17,22 @@ COOLSTROY — ПЛАН РАЗРАБОТКИ САЙТА
 
 3. Калькулятор сметы и расчёт ремонта (/prais#calculator) — ГОТОВО
 
-4. Блог (/blog и /blog/[slug]) + Sanity CMS
-   - Подключить Sanity (русскоязычная схема статей, обложка, рубрика, черновик/опубликовано, главная статья; ноль нагрузки на 1 ГБ VPS)
-   - Настроить вебхук /api/revalidate для мгновенного обновления статей на сайте после публикации
-   - Единый слой получения статей src/lib/blog.ts
-   - Страница списка всех статей /blog (фильтрация по категориям, пагинация при росте числа статей)
-   - Страница статьи /blog/[slug] (generateMetadata, PortableText)
-   - Подключить динамические данные (1 главная + 4 последних) в BlogSection на главной
+4. Блог (/blog и /blog/[slug]) + Sanity CMS — КОД ГОТОВ (осталась настройка аккаунта и окружения)
+   - [x] Вынесена отдельная Sanity Studio в папку studio/ (русскоязычная схема статей и рубрик, обложка, главная статья; ноль нагрузки на 1 ГБ VPS)
+   - [x] Настроен вебхук /api/revalidate для мгновенного обновления статей на сайте после публикации
+   - [x] Единый слой получения статей src/lib/blog.ts (с кэшированием и резервными демо-статьями до подключения Sanity)
+   - [x] Страница списка всех статей /blog (фильтрация по рубрикам, пагинация)
+   - [x] Страница статьи /blog/[slug] (generateMetadata, PortableText)
+   - [x] Подключены динамические данные (1 главная + 4 последних) в BlogSection на главной
+   - [ ] Настройка окружения Sanity: создать проект на sanity.io, прописать NEXT_PUBLIC_SANITY_PROJECT_ID и SANITY_REVALIDATE_SECRET в .env.local, задеплоить studio/ и подключить webhook на /api/revalidate
 
 5. Отправка заявок (/api/lead -> Telegram)
-   - Реализовать API route src/app/api/lead/route.ts
-   - Подключить отправку заявок в Telegram-бота (src/lib/telegram.ts)
-   - Связать ContactForm и отправку сметы из калькулятора с /api/lead
+   - [ ] Реализовать API route src/app/api/lead/route.ts
+   - [ ] Подключить отправку заявок в Telegram-бота (src/lib/telegram.ts)
+   - [ ] При необходимости связать ContactForm и отправку сметы из калькулятора с /api/lead (сейчас обе формы сразу открывают WhatsApp — решить, дублировать ли заявки в Telegram)
 
 6. Финальная SEO-обвязка и полировка
-   - Настроить sitemap.ts и robots.ts
-   - Добавить metadata, OpenGraph, canonical и микроразметку (LocalBusiness / Service / Article)
-   - Заменить стандартный public/favicon.ico на логотип Coolstroy
-   - Проверка адаптива, скорости (LCP) и всех ссылок перед продом
+   - [ ] Настроить динамический src/app/sitemap.ts (главная, /prais, /uslugi/[slug], /blog, /blog/[slug]) и src/app/robots.ts
+   - [ ] Добавить metadata, OpenGraph, canonical и JSON-LD микроразметку (LocalBusiness / Service / Article)
+   - [ ] Заменить стандартный public/favicon.ico на логотип Coolstroy
+   - [ ] Проверка адаптива, скорости (LCP) и всех ссылок перед продом

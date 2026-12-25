@@ -56,11 +56,11 @@ export function Header() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="WhatsApp"
-            className="grid h-[34px] w-[34px] place-items-center rounded-full text-text-1 transition-colors duration-150 ease-mech hover:bg-white/60"
+            className="group grid h-9 w-9 place-items-center rounded-full text-text-1 transition-all duration-200 ease-mech hover:bg-white/80 hover:text-[#25D366] hover:shadow-[0_2px_10px_rgba(37,211,102,0.22)] active:scale-95"
           >
             <span
               aria-hidden="true"
-              className="inline-block h-[18px] w-[18px] bg-current mask-[url('/icons/whatsapp.svg')] mask-contain mask-center mask-no-repeat"
+              className="inline-block h-[18px] w-[18px] bg-current mask-[url('/icons/whatsapp.svg')] mask-contain mask-center mask-no-repeat transition-transform duration-200 ease-mech group-hover:scale-115 motion-reduce:group-hover:scale-100"
             />
           </a>
           <a
@@ -68,12 +68,15 @@ export function Header() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Instagram"
-            className="grid h-[34px] w-[34px] place-items-center rounded-full text-text-1 transition-colors duration-150 ease-mech hover:bg-white/60"
+            className="group grid h-9 w-9 place-items-center rounded-full text-text-1 transition-all duration-200 ease-mech hover:bg-white/80 hover:shadow-[0_2px_10px_rgba(214,36,159,0.22)] active:scale-95"
           >
             <span
               aria-hidden="true"
-              className="inline-block h-[18px] w-[18px] bg-current mask-[url('/icons/instagram.svg')] mask-contain mask-center mask-no-repeat"
-            />
+              className="relative inline-block h-[18px] w-[18px] transition-transform duration-200 ease-mech group-hover:scale-115 motion-reduce:group-hover:scale-100"
+            >
+              <span className="absolute inset-0 bg-text-1 mask-[url('/icons/instagram.svg')] mask-contain mask-center mask-no-repeat transition-opacity duration-200 ease-mech group-hover:opacity-0" />
+              <span className="absolute inset-0 bg-[radial-gradient(circle_at_30%_107%,#fdf497_0%,#fdf497_5%,#fd5949_45%,#d6249f_60%,#285AEB_90%)] mask-[url('/icons/instagram.svg')] mask-contain mask-center mask-no-repeat opacity-0 transition-opacity duration-200 ease-mech group-hover:opacity-100" />
+            </span>
           </a>
         </div>
 
