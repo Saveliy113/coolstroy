@@ -1,7 +1,4 @@
-interface NavItemI {
-    label: string;
-    link: string;
-}
+import type { NavItemI } from "@/types";
 
 export const MENU: NavItemI[] = [
     { label: "О нас", link: "/#about" },

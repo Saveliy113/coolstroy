@@ -1,51 +1,5 @@
-import type { ArbitraryTypedObject, PortableTextBlock } from "@portabletext/types";
-
-export interface BlogCategory {
-  title: string;
-  slug: string;
-}
-
-export interface BlogImage {
-  src: string;
-  alt: string;
-  caption?: string;
-}
-
-export interface BlogCalloutBlock {
-  _type: "callout";
-  _key: string;
-  title?: string;
-  text: string;
-}
-
-export interface BlogInlineImageBlock {
-  _type: "localImage";
-  _key: string;
-  src: string;
-  alt: string;
-  caption?: string;
-}
-
-export type BlogBodyNode =
-  | PortableTextBlock
-  | ArbitraryTypedObject
-  | BlogCalloutBlock
-  | BlogInlineImageBlock;
-
-export interface BlogPostSummary {
-  slug: string;
-  title: string;
-  excerpt: string;
-  publishedAt: string;
-  featured: boolean;
-  category: BlogCategory;
-  coverImage: BlogImage;
-  readingMinutes: number;
-}
-
-export interface BlogPost extends BlogPostSummary {
-  body: BlogBodyNode[];
-}
+import type { PortableTextBlock } from "@portabletext/types";
+import type { BlogCategory, BlogPost } from "@/types";
 
 function p(key: string, text: string): PortableTextBlock {
   return {

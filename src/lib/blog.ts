@@ -1,40 +1,18 @@
 import { cacheLife, cacheTag } from "next/cache";
 import type { PortableTextBlock } from "@portabletext/types";
-import {
-  FALLBACK_POSTS,
-  type BlogBodyNode,
-  type BlogCategory,
-  type BlogPost,
-  type BlogPostSummary,
-} from "@/content/blog-fallback";
+import { FALLBACK_POSTS } from "@/content/blog-fallback";
 import {
   getSanityClient,
   isSanityConfigured,
   urlForSanityImage,
 } from "@/lib/sanity";
-
-interface SanityCategoryRaw {
-  title?: string;
-  slug?: string;
-}
-
-interface SanityImageRaw {
-  _type?: string;
-  asset?: { _ref?: string; _id?: string };
-  alt?: string;
-  caption?: string;
-}
-
-interface SanityPostRaw {
-  slug?: string;
-  title?: string;
-  excerpt?: string;
-  publishedAt?: string;
-  featured?: boolean;
-  category?: SanityCategoryRaw | null;
-  coverImage?: SanityImageRaw | null;
-  body?: BlogBodyNode[];
-}
+import type {
+  BlogBodyNode,
+  BlogCategory,
+  BlogPost,
+  BlogPostSummary,
+  SanityPostRaw,
+} from "@/types";
 
 const POST_SUMMARY_FIELDS = `
   "slug": slug.current,

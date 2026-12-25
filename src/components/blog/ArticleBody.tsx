@@ -1,20 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { PortableText, type PortableTextComponents } from "@portabletext/react";
-import type { SanityImageSource } from "@sanity/image-url";
+import { urlForSanityImage } from "@/lib/sanity";
 import type {
   BlogBodyNode,
   BlogCalloutBlock,
   BlogInlineImageBlock,
-} from "@/content/blog-fallback";
-import { urlForSanityImage } from "@/lib/sanity";
-
-interface SanityInlineImageValue {
-  _type: "image";
-  asset?: SanityImageSource;
-  alt?: string;
-  caption?: string;
-}
+  SanityInlineImageValue,
+} from "@/types";
 
 const portableTextComponents: PortableTextComponents = {
   block: {

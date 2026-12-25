@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { Controller, useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import {
   AlertCircle,
   Check,
@@ -10,165 +12,23 @@ import {
   Search,
   X,
 } from "lucide-react";
+import { CALCULATOR_WORKS as WORKS } from "@/content/calculator";
 import { CONTACTS } from "@/content/content";
-import { cn } from "@/lib/utils";
-
-type RepairStage = "rough" | "finish" | "turnkey";
-
-interface WorkDefinition {
-  id: string;
-  name: string;
-  unit: string;
-  pricePerUnit: number | null;
-  stages: RepairStage[];
-  ratioToArea: number;
-  step: number;
-  defaultNote: string;
-}
-
-const WORKS: WorkDefinition[] = [
-  {
-    id: "screed",
-    name: "Стяжка до 6 см",
-    unit: "м²",
-    pricePerUnit: 3500,
-    stages: ["rough", "turnkey"],
-    ratioToArea: 1,
-    step: 2,
-    defaultNote: "Площадь пола",
-  },
-  {
-    id: "self-leveling",
-    name: "Наливной пол",
-    unit: "м²",
-    pricePerUnit: 1500,
-    stages: ["rough", "finish", "turnkey"],
-    ratioToArea: 1,
-    step: 2,
-    defaultNote: "Площадь пола",
-  },
-  {
-    id: "vinyl-glue",
-    name: "Кварцвинил на клей, ёлочка",
-    unit: "м²",
-    pricePerUnit: 5000,
-    stages: ["finish", "turnkey"],
-    ratioToArea: 0.75,
-    step: 2,
-    defaultNote: "Площадь покрытия",
-  },
-  {
-    id: "laminate",
-    name: "Укладка ламината",
-    unit: "м²",
-    pricePerUnit: 2000,
-    stages: ["finish"],
-    ratioToArea: 0.75,
-    step: 2,
-    defaultNote: "Площадь покрытия",
-  },
-  {
-    id: "plinth",
-    name: "Плинтус из полиуретана",
-    unit: "п.м.",
-    pricePerUnit: 2000,
-    stages: ["finish", "turnkey"],
-    ratioToArea: 1.125,
-    step: 2,
-    defaultNote: "Длина по периметру",
-  },
-  {
-    id: "plaster",
-    name: "Штукатурка гипсовая",
-    unit: "м²",
-    pricePerUnit: 2000,
-    stages: ["rough", "turnkey"],
-    ratioToArea: 2.8,
-    step: 5,
-    defaultNote: "Площадь стен",
-  },
-  {
-    id: "levkas",
-    name: "Левкас полимерный под покраску",
-    unit: "м²",
-    pricePerUnit: 3000,
-    stages: ["finish", "turnkey"],
-    ratioToArea: 2.8,
-    step: 5,
-    defaultNote: "Площадь стен",
-  },
-  {
-    id: "wallpaper",
-    name: "Поклейка обоев (со стыковкой)",
-    unit: "м²",
-    pricePerUnit: 1200,
-    stages: ["finish"],
-    ratioToArea: 2.2,
-    step: 5,
-    defaultNote: "Площадь стен под обои",
-  },
-  {
-    id: "fresco",
-    name: "Монтаж фрески",
-    unit: "м²",
-    pricePerUnit: 6000,
-    stages: [],
-    ratioToArea: 0.2,
-    step: 1,
-    defaultNote: "Площадь акцентной стены",
-  },
-  {
-    id: "gkl-ceiling",
-    name: "Потолок ГКЛ",
-    unit: "м²",
-    pricePerUnit: 3000,
-    stages: ["rough", "turnkey"],
-    ratioToArea: 0.625,
-    step: 2,
-    defaultNote: "Площадь потолка",
-  },
-  {
-    id: "gkl-partition",
-    name: "Перегородка ГКЛ (1 слой)",
-    unit: "м²",
-    pricePerUnit: 3000,
-    stages: ["rough"],
-    ratioToArea: 0.35,
-    step: 2,
-    defaultNote: "Площадь перегородки",
-  },
-  {
-    id: "electrics",
-    name: "Электрика и сантехника",
-    unit: "объект",
-    pricePerUnit: null,
-    stages: ["rough", "turnkey"],
-    ratioToArea: 0,
-    step: 1,
-    defaultNote: "Смета после осмотра",
-  },
-];
-
-function formatNumber(n: number) {
-  return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, "\u202F");
-}
-
-function defaultQuantity(work: WorkDefinition, area: number) {
-  if (work.ratioToArea <= 0) return 1;
-  return Math.max(1, Math.round(area * work.ratioToArea));
-}
-
-function buildInitialChecked(stage: RepairStage): Record<string, boolean> {
-  return Object.fromEntries(
-    WORKS.map((work) => [work.id, work.stages.includes(stage)]),
-  );
-}
-
-function buildInitialQuantities(area: number): Record<string, number> {
-  return Object.fromEntries(
-    WORKS.map((work) => [work.id, defaultQuantity(work, area)]),
-  );
-}
+import {
+  VISIT_DAYS,
+  buildWhatsappUrl,
+  calculatorLeadSchema,
+  formatKzPhoneInput,
+  type CalculatorLeadValues,
+} from "@/lib/forms";
+import {
+  buildInitialChecked,
+  buildInitialQuantities,
+  cn,
+  defaultQuantity,
+  formatNumber,
+} from "@/lib/utils";
+import type { RepairStage, WorkDefinition } from "@/types";
 
 export function CalculatorApp() {
   const [area, setArea] = useState(64);
@@ -184,12 +44,24 @@ export function CalculatorApp() {
   const [customQtyIds, setCustomQtyIds] = useState<Record<string, boolean>>({});
   const [activeWorkId, setActiveWorkId] = useState<string>("self-leveling");
 
-  // Lead form state
-  const [name, setName] = useState("");
-  const [phone, setPhone] = useState("");
-  const [visitDay, setVisitDay] = useState("Завтра");
-  const [phoneError, setPhoneError] = useState("");
+  // Lead form state (React Hook Form + Zod)
   const [submitted, setSubmitted] = useState(false);
+  const {
+    register,
+    control,
+    handleSubmit,
+    watch,
+    formState: { errors, isSubmitting },
+  } = useForm<CalculatorLeadValues>({
+    resolver: zodResolver(calculatorLeadSchema),
+    mode: "onTouched",
+    defaultValues: {
+      name: "",
+      phone: "",
+      visitDay: "Завтра",
+    },
+  });
+  const [name, phone, visitDay] = watch(["name", "phone", "visitDay"]);
 
   const handleAreaChange = (nextArea: number) => {
     setArea(nextArea);
@@ -255,20 +127,12 @@ export function CalculatorApp() {
     `Здравствуйте! Рассчитал смету на сайте:\nОбъект: ${objectKind}, ${area} м² (${stage === "rough" ? "Черновой" : stage === "finish" ? "Чистовой" : "Под ключ"})\n${name ? `Имя: ${name}\n` : ""}${phone ? `Телефон: +7 ${phone}\n` : ""}Удобно на осмотр: ${visitDay}\n\nВыбранные работы:\n${selectedSummaryLines || "Пока не выбраны"}\n\nОриентир: от ${formatNumber(totalAmount)} тг`,
   );
 
-  const handleLeadSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const digits = phone.replace(/\D/g, "");
-    if (digits.length < 10) {
-      setPhoneError("Введите 10 цифр номера после +7");
-      return;
-    }
-    setPhoneError("");
+  const onLeadSubmit = (values: CalculatorLeadValues) => {
     setSubmitted(true);
-    window.open(
-      `${CONTACTS.whatsappLink}?text=${whatsappMessage}`,
-      "_blank",
-      "noopener,noreferrer",
+    const url = buildWhatsappUrl(
+      `Здравствуйте! Рассчитал смету на сайте:\nОбъект: ${objectKind}, ${area} м² (${stage === "rough" ? "Черновой" : stage === "finish" ? "Чистовой" : "Под ключ"})\n${values.name ? `Имя: ${values.name}\n` : ""}Телефон: +7 ${values.phone}\nУдобно на осмотр: ${values.visitDay}\n\nВыбранные работы:\n${selectedSummaryLines || "Пока не выбраны"}\n\nОриентир: от ${formatNumber(totalAmount)} тг`,
     );
+    window.open(url, "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -574,7 +438,11 @@ export function CalculatorApp() {
           </span>
         </a>
 
-        <form onSubmit={handleLeadSubmit} className="border-t border-border pt-lg">
+        <form
+          noValidate
+          onSubmit={handleSubmit(onLeadSubmit)}
+          className="border-t border-border pt-lg"
+        >
           <h2 className="mb-1 font-display text-[22px] font-semibold uppercase leading-[1.1]">
             Записаться на осмотр
           </h2>
@@ -583,50 +451,86 @@ export function CalculatorApp() {
             объекту.
           </p>
 
-          <label className="mb-md block">
-            <span className="mb-1.5 block text-[13px] font-medium text-text-1">
+          <div className="mb-md">
+            <label
+              htmlFor="calc-name"
+              className="mb-1.5 block text-[13px] font-medium text-text-1"
+            >
               Как к вам обращаться
-            </span>
+            </label>
             <input
+              id="calc-name"
               type="text"
-              value={name}
-              onChange={(e) => {
-                setName(e.target.value);
-                setSubmitted(false);
-              }}
+              autoComplete="name"
+              aria-invalid={Boolean(errors.name)}
+              aria-describedby={errors.name ? "calc-name-error" : undefined}
               placeholder="Имя"
-              className="h-12 w-full rounded-control border-[1.5px] border-border-visible bg-white px-md font-body text-[16px] text-text-1 placeholder:text-text-3 outline-none transition-colors duration-150 ease-mech focus:border-text-1 focus:shadow-[0_0_0_3px_var(--accent-subtle)]"
+              className={cn(
+                "h-12 w-full rounded-control border-[1.5px] bg-white px-md font-body text-[16px] text-text-1 placeholder:text-text-3 outline-none transition-colors duration-150 ease-mech focus:border-text-1 focus:shadow-[0_0_0_3px_var(--accent-subtle)]",
+                errors.name ? "border-error" : "border-border-visible",
+              )}
+              {...register("name", {
+                onChange: () => setSubmitted(false),
+              })}
             />
-          </label>
+            {errors.name && (
+              <p
+                id="calc-name-error"
+                role="alert"
+                className="mt-1.5 flex items-center gap-1 text-[12px] text-error-ink"
+              >
+                <AlertCircle size={14} strokeWidth={2} className="text-error" />
+                {errors.name.message}
+              </p>
+            )}
+          </div>
 
           <div className="mb-md">
-            <label htmlFor="calc-phone" className="mb-1.5 block text-[13px] font-medium text-text-1">
+            <label
+              htmlFor="calc-phone"
+              className="mb-1.5 block text-[13px] font-medium text-text-1"
+            >
               Телефон
             </label>
-            <div
-              className={cn(
-                "flex h-12 items-center gap-1.5 rounded-control border-[1.5px] bg-white px-3 transition-colors duration-150 ease-mech focus-within:border-text-1 focus-within:shadow-[0_0_0_3px_var(--accent-subtle)]",
-                phoneError ? "border-error" : "border-border-visible",
+            <Controller
+              control={control}
+              name="phone"
+              render={({ field }) => (
+                <div
+                  className={cn(
+                    "flex h-12 items-center gap-1.5 rounded-control border-[1.5px] bg-white px-3 transition-colors duration-150 ease-mech focus-within:border-text-1 focus-within:shadow-[0_0_0_3px_var(--accent-subtle)]",
+                    errors.phone ? "border-error" : "border-border-visible",
+                  )}
+                >
+                  <span className="text-[15px] text-text-2 select-none">+7</span>
+                  <input
+                    {...field}
+                    id="calc-phone"
+                    type="tel"
+                    inputMode="tel"
+                    autoComplete="tel-national"
+                    aria-invalid={Boolean(errors.phone)}
+                    aria-describedby={
+                      errors.phone ? "calc-phone-error" : undefined
+                    }
+                    placeholder="(777) 123-45-67"
+                    onChange={(e) => {
+                      field.onChange(formatKzPhoneInput(e.target.value));
+                      setSubmitted(false);
+                    }}
+                    className="h-full w-full bg-transparent font-body text-[16px] text-text-1 placeholder:text-text-3 outline-none"
+                  />
+                </div>
               )}
-            >
-              <span className="text-[15px] text-text-2 select-none">+7</span>
-              <input
-                id="calc-phone"
-                type="tel"
-                value={phone}
-                onChange={(e) => {
-                  setPhone(e.target.value);
-                  setPhoneError("");
-                  setSubmitted(false);
-                }}
-                placeholder="(777) 123-45-67"
-                className="h-full w-full bg-transparent font-body text-[16px] text-text-1 placeholder:text-text-3 outline-none"
-              />
-            </div>
-            {phoneError && (
-              <p className="mt-1.5 flex items-center gap-1 text-[12px] text-error-ink">
+            />
+            {errors.phone && (
+              <p
+                id="calc-phone-error"
+                role="alert"
+                className="mt-1.5 flex items-center gap-1 text-[12px] text-error-ink"
+              >
                 <AlertCircle size={14} strokeWidth={2} className="text-error" />
-                {phoneError}
+                {errors.phone.message}
               </p>
             )}
           </div>
@@ -635,29 +539,41 @@ export function CalculatorApp() {
             <span className="mb-1.5 block text-[13px] font-medium text-text-1">
               Когда удобно на осмотр
             </span>
-            <div className="flex flex-wrap gap-2">
-              {["Сегодня", "Завтра", "На выходных"].map((day) => (
-                <button
-                  key={day}
-                  type="button"
-                  onClick={() => setVisitDay(day)}
-                  className={cn(
-                    "inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-pill border px-3 font-body text-[13px] font-medium transition-colors duration-150 ease-mech",
-                    visitDay === day
-                      ? "border-accent bg-accent text-on-accent"
-                      : "border-border-visible bg-background text-text-1 hover:bg-surface-2",
-                  )}
-                >
-                  {visitDay === day && <Check size={14} strokeWidth={2.5} />}
-                  {day}
-                </button>
-              ))}
-            </div>
+            <Controller
+              control={control}
+              name="visitDay"
+              render={({ field }) => (
+                <div className="flex flex-wrap gap-2">
+                  {VISIT_DAYS.map((day) => (
+                    <button
+                      key={day}
+                      type="button"
+                      onClick={() => {
+                        field.onChange(day);
+                        setSubmitted(false);
+                      }}
+                      className={cn(
+                        "inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-pill border px-3 font-body text-[13px] font-medium transition-colors duration-150 ease-mech",
+                        field.value === day
+                          ? "border-accent bg-accent text-on-accent"
+                          : "border-border-visible bg-background text-text-1 hover:bg-surface-2",
+                      )}
+                    >
+                      {field.value === day && (
+                        <Check size={14} strokeWidth={2.5} />
+                      )}
+                      {day}
+                    </button>
+                  ))}
+                </div>
+              )}
+            />
           </div>
 
           <button
             type="submit"
-            className="group flex h-12 w-full cursor-pointer items-center justify-between rounded-control border-[1.5px] border-text-1 bg-transparent pl-lg pr-1.5 font-display text-[15px] font-semibold uppercase leading-none tracking-[0.04em] text-text-1 transition-colors duration-150 ease-mech hover:bg-text-1 hover:text-inverse-text active:translate-y-px"
+            disabled={isSubmitting}
+            className="group flex h-12 w-full cursor-pointer items-center justify-between rounded-control border-[1.5px] border-text-1 bg-transparent pl-lg pr-1.5 font-display text-[15px] font-semibold uppercase leading-none tracking-[0.04em] text-text-1 transition-colors duration-150 ease-mech hover:bg-text-1 hover:text-inverse-text active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
           >
             Отправить заявку в WhatsApp
             <span className="grid h-9 w-9 shrink-0 place-items-center rounded-control bg-text-1 text-background transition-transform duration-200 ease-mech group-hover:translate-x-[3px] group-hover:bg-accent group-hover:text-on-accent">

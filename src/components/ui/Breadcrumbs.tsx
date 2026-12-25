@@ -1,10 +1,6 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
-
-export interface BreadcrumbItem {
-  label: string;
-  href?: string;
-}
+import type { BreadcrumbItem } from "@/types";
 
 export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
   return (

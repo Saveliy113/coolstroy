@@ -54,3 +54,28 @@ export interface ServiceItem {
   faq: ServiceFaqItem[];
   relatedSlugs: [string, string, string];
 }
+
+export interface NavItemI {
+  label: string;
+  link: string;
+}
+
+export interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+export type { RepairStage, WorkDefinition } from "./calculator";
+export type {
+  BlogBodyNode,
+  BlogCalloutBlock,
+  BlogCategory,
+  BlogImage,
+  BlogInlineImageBlock,
+  BlogPost,
+  BlogPostSummary,
+  SanityCategoryRaw,
+  SanityImageRaw,
+  SanityInlineImageValue,
+  SanityPostRaw,
+} from "./blog";

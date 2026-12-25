@@ -4,23 +4,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
-import type { BlogCategory, BlogPostSummary } from "@/content/blog-fallback";
+import { formatShortDate } from "@/lib/utils";
+import type { BlogCategory, BlogPostSummary } from "@/types";
 
 const PAGE_SIZE = 6;
 
 interface BlogCatalogProps {
   posts: BlogPostSummary[];
   categories: BlogCategory[];
-}
-
-function formatShortDate(isoDate: string): string {
-  const date = new Date(isoDate);
-  if (Number.isNaN(date.getTime())) return "";
-  return new Intl.DateTimeFormat("ru-RU", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-  }).format(date);
 }
 
 export function BlogCatalog({ posts, categories }: BlogCatalogProps) {
