@@ -1,0 +1,13 @@
+node_modules
+.next
+out
+.git
+.gitignore
+.env
+.env.*
+studio
+instagram
+PLAN.txt
+README.md
+*.log
+.DS_Store
