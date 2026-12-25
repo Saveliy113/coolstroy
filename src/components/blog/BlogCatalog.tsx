@@ -155,11 +155,13 @@ export function BlogCatalog({ posts, categories }: BlogCatalogProps) {
       )}
 
       {visiblePosts.length === 0 ? (
-        <div className="rounded-component border border-border bg-surface-1 p-xl text-center">
-          <p className="text-[15px] text-text-2">
-            В этой рубрике пока нет статей.
-          </p>
-        </div>
+        !featuredPost && (
+          <div className="rounded-component border border-border bg-surface-1 p-xl text-center">
+            <p className="text-[15px] text-text-2">
+              В этой рубрике пока нет статей.
+            </p>
+          </div>
+        )
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg">
           {visiblePosts.map((post) => (
