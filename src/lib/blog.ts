@@ -18,7 +18,7 @@ const POST_SUMMARY_FIELDS = `
   title,
   excerpt,
   publishedAt,
-  coalesce(featured, false) as featured,
+  "featured": coalesce(featured, false),
   "category": category->{
     title,
     "slug": slug.current
